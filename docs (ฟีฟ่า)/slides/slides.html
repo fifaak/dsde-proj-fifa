@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<title>Bangkok Truck-Ban CCTV</title>
+<title>TruckLens</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
   @page { size: 1920px 1080px; margin: 0; }
@@ -117,16 +117,39 @@
   .members .m .nm { white-space: nowrap; }
   .members .av { flex: 0 0 76px !important; height: 76px !important; }
   .members .av img.face { width: 76px !important; height: 76px !important; }
+  .wordmark { display: flex; align-items: center; gap: 22px; margin-bottom: 10px; }
+  .wordmark img { width: 84px; height: 84px; }
+  .wordmark .wm { font-size: 92px; font-weight: 700; color: #fff; letter-spacing: -.02em; line-height: 1; }
+  .wordmark .wm span { color: var(--red); }
+  .byline { font-size: 22px; color: #8b8d98; font-weight: 600; letter-spacing: .02em; margin: 0 0 34px 106px; }
+  .tagline { font-size: 44px; font-weight: 600; color: #fff; line-height: 1.35; margin-bottom: 18px; }
+  .uni { position: absolute; top: 44px; right: 112px; height: 150px; }
+  .s { padding-bottom: 112px !important; }
+  .s:not(.title)::before { top: 30px !important; }
+  .s:not(.title)::after { top: 34px !important; }
+  .tabs { position: absolute; top: 30px; left: 112px; right: 330px; display: flex; gap: 8px; }
+  .tabs div { flex: 1; font-size: 17px; font-weight: 600; color: #b0b4ba; padding-top: 10px; border-top: 5px solid #e8e8ec; }
+  .tabs div.done { color: var(--muted); border-top-color: #f5b9bb; }
+  .tabs div.now { color: var(--red); border-top-color: var(--red); }
+  .navfoot { position: absolute; left: 112px; right: 112px; bottom: 26px; display: grid; grid-template-columns: 1fr auto 1fr;
+         align-items: center; font-size: 19px; color: var(--muted); border-top: 1px solid #e8e8ec; padding-top: 14px; }
+  .navfoot .now { color: var(--red); font-weight: 600; }
+  .navfoot .nx { text-align: right; }
+  .s .foot { bottom: 76px !important; }
+  .s.title .navfoot { border-top-color: #2c3036; color: #8b8d98; }
+  .unismall { position: absolute; top: 16px; right: 200px; height: 66px; }
 </style>
 </head>
 <body>
 
 <!-- 1 -->
-<section class="s title">
+<section class="s title" data-topic="">
+  <img class="uni" src="img/chula_cp_white.png" alt="Chula Computer Engineering">
   <div class="hero">
     <div>
-      <div class="brand"><img src="img/logo.svg" alt=""><span>DSDEisveryhard · 2110403 DSDE-CEDT</span></div>
-      <h1 style="font-size:66px">ใช้กล้อง CCTV ที่มีอยู่<br>ตรวจรถบรรทุกฝ่าฝืน<br>เวลาห้ามในกรุงเทพฯ</h1>
+      <div class="wordmark"><img src="img/logo.svg" alt=""><div class="wm">Truck<span>Lens</span></div></div>
+      <div class="byline">DSDEisveryhard · 2110403 DSDE-CEDT · Bangkok CCTV Image Analysis</div>
+      <div class="tagline">ใช้กล้อง CCTV ที่มีอยู่ ส่องรถบรรทุก<br>ที่ฝ่าฝืนเวลาห้ามในกรุงเทพฯ</div>
       <div class="sub" style="margin-bottom:44px">61,319 ภาพ · 100 กล้อง · 25–31 สิงหาคม 2569</div>
       <div class="members">
         <div class="m"><div class="av"><img class="face" src="img/avatars/pm.svg" alt=""><span class="badge"><img src="img/icons/target.svg" alt=""></span></div><div><b>ฟีฟ่า</b><span class="nm">Pattaradanai Akkharat</span><span class="id">6833211521</span><span class="rl">PM</span></div></div>
@@ -142,7 +165,7 @@
 </section>
 
 <!-- 2 -->
-<section class="s">
+<section class="s" data-topic="โจทย์" data-sec="0">
   <div class="kicker">โจทย์</div>
   <h1>รถบรรทุกถูกห้ามเข้าเมืองชั่วโมงเร่งด่วน<br>แต่ไม่มีใครรู้ว่าฝ่าฝืนที่ไหน เมื่อไหร่</h1>
   <div class="row">
@@ -168,7 +191,7 @@
 </section>
 
 <!-- 3 -->
-<section class="s">
+<section class="s" data-topic="ข้อมูล" data-sec="0">
   <div class="kicker">ข้อมูล</div>
   <h1>ภาพจากกล้องจราจร กทม. 1 สัปดาห์ + ข้อมูลภายนอก 4 แหล่ง</h1>
   <div class="cards">
@@ -199,7 +222,7 @@
 </section>
 
 <!-- 4 -->
-<section class="s">
+<section class="s" data-topic="Web scraping" data-sec="0">
   <div class="kicker">Required task · Web scraping</div>
   <h1>4 แหล่ง ทุกแหล่งมีสคริปต์รันซ้ำได้</h1>
   <table>
@@ -213,7 +236,7 @@
 </section>
 
 <!-- 5 -->
-<section class="s">
+<section class="s" data-topic="Architecture" data-sec="1">
   <div class="kicker">Architecture · 4 components + web scraping</div>
   <h1>จากภาพดิบถึง dashboard ในคำสั่งเดียว: <code>make all</code></h1>
   <div class="fig" style="flex:1;min-height:0"><img src="img/flow_system.png" alt="pipeline flow"></div>
@@ -228,7 +251,7 @@
 </section>
 
 <!-- 6 -->
-<section class="s">
+<section class="s" data-topic="Data engineering" data-sec="1">
   <div class="kicker">Component 1 · Data engineering</div>
   <h1>Pipeline รันซ้ำได้ ตรวจคุณภาพทุกขั้น</h1>
   <div class="cards">
@@ -252,7 +275,7 @@
 </section>
 
 <!-- 7 -->
-<section class="s">
+<section class="s" data-topic="โมเดล" data-sec="2">
   <div class="kicker">Component 2 · Data science: โมเดล</div>
   <h1 style="font-size:54px;margin-bottom:20px">YOLO เรียกกระบะและรถตู้ว่า “truck” ด้วย จึงต้องมีตัวแยกรถหนักอีกชั้น</h1>
   <div class="fig" style="flex:0 0 440px;margin-bottom:22px"><img src="img/flow_model.png" alt="model training flow"></div>
@@ -267,7 +290,7 @@
 </section>
 
 <!-- 8 -->
-<section class="s">
+<section class="s" data-topic="ความน่าเชื่อถือ" data-sec="2">
   <div class="kicker">Component 2 · Data science: ความน่าเชื่อถือ</div>
   <h1>ราว 1 ใน 3 ที่โมเดลบอกว่าเป็นรถหนักไม่ใช่<br>ใช้จัดลำดับได้ ใช้เป็นหลักฐานรายคันไม่ได้</h1>
   <div class="cards">
@@ -291,7 +314,7 @@
 </section>
 
 <!-- 9 -->
-<section class="s">
+<section class="s" data-topic="เมื่อไหร่" data-sec="3">
   <div class="kicker">Component 4 · Insight 1 · เมื่อไหร่</div>
   <h1>73% ของการฝ่าฝืนอยู่ใน 4 ชั่วโมง:<br>07–09 น. และ 16–18 น.</h1>
   <div class="row">
@@ -308,7 +331,7 @@
 </section>
 
 <!-- 10 -->
-<section class="s">
+<section class="s" data-topic="ที่ไหน" data-sec="3">
   <div class="kicker">Component 4 · Insight 2 · ที่ไหน</div>
   <h1>20 จาก 94 กล้องในเขต ให้ครึ่งหนึ่งของการฝ่าฝืนทั้งหมด</h1>
   <div class="row">
@@ -319,7 +342,7 @@
 </section>
 
 <!-- 11 -->
-<section class="s">
+<section class="s" data-topic="ช่วงห้ามได้ผลไหม" data-sec="3">
   <div class="kicker">Component 2 → 4 · Insight 3 · ช่วงห้ามได้ผลไหม</div>
   <h1>ไม่เห็นว่าช่วงห้ามลดรถบรรทุกได้ชัดเจน</h1>
   <div class="row">
@@ -337,7 +360,7 @@
 </section>
 
 <!-- 12 -->
-<section class="s">
+<section class="s" data-topic="ฝนและกลางคืน" data-sec="3">
   <div class="kicker">Component 2 → 4 · Insight 4 · ฝนและกลางคืน</div>
   <h1>ฝนไม่เปลี่ยนจำนวนรถบรรทุก<br>ส่วนกลางคืนข้อมูลยังไม่พอจะสรุป</h1>
   <div class="row">
@@ -367,7 +390,7 @@
 </section>
 
 <!-- 13 -->
-<section class="s">
+<section class="s" data-topic="ภาพหลักฐาน" data-sec="3">
   <div class="kicker">Component 4 · ภาพหลักฐาน</div>
   <h1>ตัวอย่างจากกล้อง: ถูกส่วนใหญ่ แต่ p สูงก็ยังผิดได้</h1>
   <div class="ev">
@@ -380,7 +403,7 @@
 </section>
 
 <!-- 14 -->
-<section class="s">
+<section class="s" data-topic="Dashboard" data-sec="4">
   <div class="kicker">Component 3 · BI dashboard + demo</div>
   <h1>Dashboard ให้เจ้าหน้าที่เลือกกล้องและเวลาได้เอง</h1>
   <div class="row">
@@ -399,7 +422,7 @@
 </section>
 
 <!-- 15 -->
-<section class="s">
+<section class="s" data-topic="ข้อเสนอ" data-sec="5">
   <div class="kicker">Component 4 · ข้อเสนอ</div>
   <h1>ตรวจเข้ม 5 จุด 2 ช่วงเวลา แล้วใช้ AI คัดภาพให้คนตรวจ</h1>
   <table>
@@ -413,7 +436,7 @@
 </section>
 
 <!-- 16 -->
-<section class="s">
+<section class="s" data-topic="ข้อจำกัด" data-sec="5">
   <div class="kicker">ข้อจำกัด</div>
   <h1>สิ่งที่ผลนี้ยังบอกไม่ได้</h1>
   <div class="row">
@@ -433,10 +456,11 @@
 </section>
 
 <!-- 17 -->
-<section class="s title">
+<section class="s title" data-topic="สรุป">
+  <img class="uni" src="img/chula_cp_white.png" alt="Chula Computer Engineering">
   <div class="hero" style="grid-template-columns:1fr 420px">
     <div>
-      <div class="brand"><img src="img/logo.svg" alt=""><span>สรุป</span></div>
+      <div class="wordmark" style="margin-bottom:28px"><img src="img/logo.svg" alt="" style="width:64px;height:64px"><div class="wm" style="font-size:60px">Truck<span>Lens</span></div></div>
       <h1 style="font-size:64px">CCTV ที่มีอยู่ชี้ได้ว่าควรตรวจ<br>ที่ไหน เมื่อไหร่ แต่ยังลงโทษรายคันไม่ได้</h1>
       <div class="sub" style="margin-bottom:48px">3,028 ครั้งที่พบ · 73% ใน 4 ชั่วโมง · 20 กล้องได้ครึ่งหนึ่ง · ไม่เห็นผลชัดของช่วงห้าม</div>
       <p style="font-size:28px;color:#b9bbc6">Model + ภาพดิบ: GitHub Release models-v1 · <code style="background:#2c3036;color:#fff">bash models/download.sh --data</code></p>
@@ -448,5 +472,28 @@
   </div>
 </section>
 
+<script>
+const TABS = ["โจทย์ & ข้อมูล", "Pipeline", "โมเดล", "Insights", "Dashboard", "ข้อเสนอ"];
+const slides = [...document.querySelectorAll("section.s")];
+slides.forEach((sl, i) => {
+  const sec = sl.dataset.sec;
+  if (sec !== undefined) {
+    const t = document.createElement("div"); t.className = "tabs";
+    TABS.forEach((name, j) => { const d = document.createElement("div"); d.textContent = name;
+      d.className = j < +sec ? "done" : (j == +sec ? "now" : ""); t.appendChild(d); });
+    sl.appendChild(t);
+  }
+  if (!sl.classList.contains("title")) {
+    const u = document.createElement("img"); u.className = "unismall"; u.src = "img/chula_cp.png"; u.alt = "Chula Computer Engineering";
+    sl.appendChild(u);
+  }
+  if (i === 0) return;
+  const prev = slides[i - 1].dataset.topic, next = slides[i + 1] ? slides[i + 1].dataset.topic : "";
+  const f = document.createElement("div"); f.className = "navfoot";
+  f.innerHTML = `<span>${prev ? "← ก่อนหน้า · " + prev : ""}</span><span class="now">ตอนนี้ · ${sl.dataset.topic}</span>` +
+                `<span class="nx">${next ? "ถัดไป · " + next + " →" : ""}</span>`;
+  sl.appendChild(f);
+});
+</script>
 </body>
 </html>

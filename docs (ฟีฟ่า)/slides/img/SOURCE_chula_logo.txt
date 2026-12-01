@@ -1,0 +1,2 @@
+chula_cp*.png: Chula Computer Engineering department logo, from https://www.cp.eng.chula.ac.th (Logo.webp and Logo_white).
+The white variant had its black "COMPUTER" text recoloured to white for the dark slides.

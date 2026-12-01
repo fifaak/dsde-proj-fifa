@@ -1,4 +1,4 @@
-# Bangkok CCTV — Truck Ban Monitor
+# TruckLens — Bangkok CCTV truck-ban monitor
 
 Turns 61,319 raw BMA CCTV snapshots (100 cameras, 25–31 Aug 2026, 06:00–21:00, ~10 min interval) into
 heavy-truck sightings, checks them against the inner-Bangkok truck-ban windows, and shows the result in a dashboard.
