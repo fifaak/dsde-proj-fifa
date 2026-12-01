@@ -22,10 +22,11 @@ RED, BLUE, GREY, BAND = "#e5484d", "#2a78d6", "#c9cbd3", "#feebec"
 INK, MUTED, GRID, SURFACE = "#1c2024", "#60646c", "#e8e8ec", "#fcfcfd"
 BAN_WINDOWS = [(6, 9), (16, 20)]
 PEAK = [7, 8, 16, 17]
-TIER1 = {11, 75, 68, 26, 119, 1112}
-SHORT = {11: "ราชวิถี ซ.6", 75: "แยกรัชดา–นราธิวาส", 68: "วรจักร", 26: "แยกบุคคโล", 32: "แยกบางยี่เรือ",
+TIER1 = {11, 26, 36, 68, 75, 112, 119, 188}
+SHORT = {11: "ราชวิถี ซ.6", 75: "แยกรัชดา–นราธิวาส", 68: "วรจักร", 26: "แยกบุคคโล–มไหสวรรย์", 32: "แยกบางยี่เรือ",
          188: "พระราม 3", 1112: "แยกสุทธิสาร (วิภาวดี)", 119: "แยกรัชดา–สุทธิสาร", 219: "รัชดาภิเษก ซ.14",
-         256: "เพชรบุรี ซ.27"}
+         256: "เพชรบุรี ซ.27", 112: "แยกเทียมร่วมมิตร", 36: "แยกรัชดา–ราชพฤกษ์", 1103: "แยกรัชดา–ราชพฤกษ์ (2)",
+         1060: "ถ.กรุงเกษม"}
 
 plt.rcParams.update({
     "font.family": ["Sukhumvit Set", "Thonburi", "DejaVu Sans"], "font.size": 17,
@@ -136,7 +137,8 @@ def ban_profile():
 def copy_assets():
     from PIL import Image
     shutil.copy("docs (ฟีฟ่า)/architecture.png", IMG / "architecture.png")
-    for name in ["cam75_20260825_0625", "cam26_20260828_1745", "cam188_20260826_1831", "cam32_20260831_0645"]:
+    shutil.copy("insights (ม่อน)/insights_figs/fig5_ai_error_gallery.png", IMG / "real_errors.png")
+    for name in ["cam11_20260828_1610", "cam36_20260831_0710", "cam112_20260827_1725"]:
         shutil.copy(f"insights (ม่อน)/evidence/{name}.jpg", IMG / f"{name}.jpg")
     clip = Path("data_out/truck_violations.mp4")        # last frame of the clip: zone + all sightings
     if clip.exists():

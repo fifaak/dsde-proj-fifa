@@ -2,7 +2,7 @@
     python "insights (ม่อน)/make_insights.py"
 
 Base: data_out/heavy_sightings.parquet rows with in_ban6 == True (inside the zone, weekday, 6-wheel ban windows
-06-09 / 16-20), the same 3,028 the root README and the dashboard report. Three ways to count them:
+06-09 / 16-20), the same 1,782 the root README and the dashboard report. Three ways to count them:
   all     every heavy box
   dedup   class-agnostic NMS inside each frame (IoU > 0.7): the same vehicle boxed as truck and bus counts once
   strict  dedup + YOLO conf >= 0.3 + box area >= 800 px + YOLO class == truck  (a lower bound)
@@ -29,27 +29,14 @@ VIEWS = {"all": "ทั้งหมด", "dedup": "ตัดกรอบซ้�
 plt.rcParams.update({"font.family": ["Sukhumvit Set", "Thonburi", "Noto Sans Thai", "DejaVu Sans"],
                      "font.size": 14, "axes.spines.top": False, "axes.spines.right": False})
 
-# Read of the primary (highest-p) box in each evidence image, from crops of all 49 images.
-# "confirmed" = the team agreed it is wrong; everything else is one reviewer's read and needs team_verdict.
-# Images not listed read as "real_truck" (a box/cargo truck; some may be 4-wheel trucks that the ban does not cover).
-WRONG = {
-    "cam32_20260831_0645": ("sedan", "confirmed"),
-    "cam119_20260831_1655": ("sedan", "confirmed"),
-    "cam219_20260825_1906": ("roadside_object", "confirmed"),
-    "cam256_20260828_0836": ("van", "confirmed"),
-}
-UNCERTAIN = {   # too small, too dark or ambiguous to call from a 352x288 frame
-    "cam11_20260828_0850": "box truck or van, partly cut off",
-    "cam26_20260827_0855": "light truck, wheel count unclear",
-    "cam32_20260825_0850": "small dark vehicle",
-    "cam32_20260826_0835": "small loaded pickup or light truck",
-    "cam68_20260826_1741": "small box vehicle",
-    "cam75_20260825_1755": "probably a van",
-    "cam119_20260827_1810": "pickup with cage or light truck",
-    "cam219_20260827_1751": "yellow vehicle, could be a taxi",
-    "cam219_20260831_0626": "small red vehicle",
-    "cam256_20260826_1941": "night, headlight glare",
-    "cam1112_20260825_1745": "small box vehicle",
+# Read of the primary (highest-p) box in each evidence image, from crops of all images (p >= 0.95, the new DINOv2-S head).
+# One reviewer's read (Claude Sonnet 5.5), not human-verified. Images not listed read as "real_truck".
+WRONG = {}
+UNCERTAIN = {   # too small, hazy or ambiguous to call from a 352x288 frame
+    "cam26_20260827_1635": "blurred, boxes overlap",
+    "cam68_20260825_1621": "white box truck seen from behind, size unclear",
+    "cam119_20260825_0631": "hazy, dark box",
+    "cam119_20260831_1715": "grey block between two vehicles",
 }
 REVIEW = {**WRONG, **{k: ("uncertain", note) for k, note in UNCERTAIN.items()}}
 
@@ -164,33 +151,35 @@ def fig4(v):
 
 
 def fig5(index):
-    """Crop the primary box of selected evidence frames: 4 correct, 4 known errors."""
-    right = ["cam75_20260825_0625", "cam26_20260828_1745", "cam188_20260826_1831", "cam26_20260826_1710"]
-    wrong = list(WRONG)
-    label = {"sedan": "รถเก๋ง", "van": "รถตู้", "roadside_object": "ของข้างทาง"}
+    """Gallery from the 150-crop random sample of reported violations (eval150): correct ones and the wrong ones with the
+    highest model confidence. Crops the primary box with context."""
+    import sys
+    sys.path.insert(0, str(HERE.parent / "modeling (พัท)" / "eval150"))
+    import labels_lists as LL
+    sm = pd.read_csv(HERE.parent / "modeling (พัท)" / "eval150" / "sample.csv")
+    sm["label"] = [("H" if i in LL.H else "B" if i in LL.B else "O" if i in LL.O else "U" if i in LL.U else "L") for i in sm.id]
+    sm = sm[sm.p_heavy >= 0.8]
+    right = sm[(sm.label == "H") & (sm.p_heavy >= 0.95)].sort_values("p_heavy", ascending=False).head(4)
+    wrong = sm[sm.label.isin(["L", "B", "O"])].sort_values("p_heavy", ascending=False).head(4)
+    names = {"L": "รถเล็ก/รถตู้/กระบะ", "B": "รถบัส", "O": "ไม่ใช่รถบรรทุก"}
     font = ImageFont.truetype("/System/Library/Fonts/SukhumvitSet.ttc", 22)
     tiles = []
-    for name, ok in [(n, True) for n in right] + [(n, False) for n in wrong]:
-        r = index[index.file == f"{name}.jpg"].iloc[0]
-        x1, y1, x2, y2 = map(float, r.box_xyxy.split(","))
-        im = Image.open(HERE / "evidence" / r.file).convert("RGB")
-        pad = 0.5 * max(x2 - x1, y2 - y1)
-        box = [max(0, (x1 - pad) * 2), max(62, 62 + (y1 - pad) * 2),
-               min(im.width, (x2 + pad) * 2), min(im.height, 62 + (y2 + pad) * 2)]
-        crop = im.crop(box)
-        s = 300 / max(crop.size)                      # scale small crops up, large ones down
-        crop = crop.resize((round(crop.width * s), round(crop.height * s)), Image.BICUBIC)
-        tile = Image.new("RGB", (320, 380), "white")
-        tile.paste(crop, ((320 - crop.width) // 2, 10))
-        d = ImageDraw.Draw(tile)
-        verdict = "ถูก: รถบรรทุก" if ok else f"ผิด: {label[WRONG[name][0]]}"
-        d.text((10, 318), verdict, fill=(46, 125, 50) if ok else (229, 72, 77), font=font)
-        d.text((10, 348), f"กล้อง {r.camera_id} · p={r.p_heavy:.2f}", fill=(96, 100, 108), font=font)
-        tiles.append(tile)
+    for ok, df in ((True, right), (False, wrong)):
+        for r in df.itertuples():
+            im = Image.open(r.path).convert("RGB")
+            w, h = r.x2 - r.x1, r.y2 - r.y1
+            c = im.crop((max(0, r.x1 - .5 * w), max(0, r.y1 - .5 * h), min(im.width, r.x2 + .5 * w), min(im.height, r.y2 + .5 * h)))
+            sc = 300 / max(c.size)
+            c = c.resize((max(1, round(c.width * sc)), max(1, round(c.height * sc))), Image.BICUBIC)
+            tile = Image.new("RGB", (320, 380), "white")
+            tile.paste(c, ((320 - c.width) // 2, 10))
+            d = ImageDraw.Draw(tile)
+            d.text((10, 318), "ถูก: รถบรรทุก" if ok else f"ผิด: {names[r.label]}", fill=(46, 125, 50) if ok else (229, 72, 77), font=font)
+            d.text((10, 348), f"กล้อง {r.camera_id} · p={r.p_heavy:.2f}", fill=(96, 100, 108), font=font)
+            tiles.append(tile)
     sheet = Image.new("RGB", (4 * 320, 2 * 380 + 60), "white")
     d = ImageDraw.Draw(sheet)
-    big = ImageFont.truetype("/System/Library/Fonts/SukhumvitSet.ttc", 28)
-    d.text((10, 14), "บน: จับถูก · ล่าง: p ≥ 0.98 แต่ไม่ใช่รถบรรทุก", fill=(28, 32, 36), font=big)
+    d.text((10, 14), "บน: จับถูก (p ≥ 0.95) · ล่าง: ผิด แต่โมเดลให้คะแนน ≥ 0.8", fill=(28, 32, 36), font=ImageFont.truetype("/System/Library/Fonts/SukhumvitSet.ttc", 28))
     for i, t in enumerate(tiles):
         sheet.paste(t, ((i % 4) * 320, 60 + (i // 4) * 380))
     sheet.save(FIGS / "fig5_ai_error_gallery.png")

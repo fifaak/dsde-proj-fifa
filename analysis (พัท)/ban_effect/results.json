@@ -1,12 +1,12 @@
 {
-  "did_ratio": 0.946,
+  "did_ratio": 0.837,
   "ci95": [
-    0.809,
-    1.103
+    0.673,
+    1.042
   ],
-  "weekday_ban_over_mid": 0.505,
-  "weekend_ban_over_mid": 0.534,
-  "p_ratio_below_1": 0.748,
+  "weekday_ban_over_mid": 0.444,
+  "weekend_ban_over_mid": 0.53,
+  "p_ratio_below_1": 0.939,
   "cameras_in_zone": 94,
   "camera_hours": 10021,
   "frames": 57144,

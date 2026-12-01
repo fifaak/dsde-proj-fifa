@@ -17,14 +17,14 @@ flowchart LR
         P1[clean.py<br/>cleaning rules + quality flags]
         P2[detect.py<br/>YOLO11s CoreML]
         P3[classify_trucks.py<br/>candidates + CLIP]
-        P4[classify_vit.py<br/>fine-tuned ViT-B]
+        P4[classify_dino.py<br/>DINOv2-S + logistic regression]
         P7[official_rules.py<br/>truck_rules.csv → ban_rules.json]
         P6[join_scraped.py<br/>coordinates, zone, roads, weather per camera-hour]
         P5[rules.py<br/>ban windows + zone]
         V[validate.py<br/>checks between stages]
     end
     subgraph M["modeling (พัท)/ + analysis (พัท)/ · data science"]
-        M1[labels/ + train_gpu.py<br/>CUDA GPU]
+        M1["small500/ + eval500/ + eval150/<br/>500 labelled crops, camera-grouped splits"]
         M2[EDA, evaluation<br/>ban_effect.py DiD]
     end
     subgraph D["dashboard (เต้)/ · BI"]
@@ -34,7 +34,7 @@ flowchart LR
     I["insights (ม่อน)/ · findings"]
 
     RAW[(CCTV images<br/>61,319 jpg)] --> P0 -->|features.csv| P1 -->|images_clean.csv| P2 -->|detections.parquet| P3 -->|candidates.parquet| P4 -->|vehicles.parquet| P5
-    M1 -->|truck_clipvitb.pt| P4
+    M1 -->|truck_dinov2s_lr.joblib| P4
     S1 -->|cameras_geo.csv| S2 -->|ban_zone.geojson| P6
     P1 -->|images_clean.csv| P6 -->|context_camera_hour.csv| P5
     S1 -->|cameras_geo.csv| D1
@@ -54,8 +54,8 @@ flowchart LR
 | `features.csv` | `pipeline (เก้อ)/extract_features.py` | clean | `path, camera_id, timestamp, width, height, brightness, sharpness, ahash, parse_ok, read_ok…` |
 | `images_clean.csv` | `pipeline (เก้อ)/clean.py` (rules of the EDA notebook §8) | detect, join, rules, clip | `path` (`data/cctv_images/<camera_id>/<file>`), `camera_id, timestamp, very_dark, invalid…` |
 | `detections.parquet` | `pipeline (เก้อ)/detect.py` | classify | `path, camera_id, timestamp, cls, conf, x1..y2` |
-| `candidates.parquet` | `pipeline (เก้อ)/classify_trucks.py embed` | classify_vit, modeling | detection cols + `zs_*` |
-| `vehicles.parquet` | `pipeline (เก้อ)/classify_vit.py` | rules | + `p_light, p_bus, p_heavy, p_other, vclass, heavy_type` |
+| `candidates.parquet` | `pipeline (เก้อ)/classify_trucks.py embed` | classify_dino, modeling | detection cols + `zs_*` |
+| `vehicles.parquet` | `pipeline (เก้อ)/classify_dino.py` | rules | + `p_light, p_bus, p_heavy, p_other, vclass, heavy_type` |
 | `cameras_geo.csv` | `scraping (เพา)/geocode_cameras.py`, coordinates/roads/`in_zone` from `pipeline (เก้อ)/join_scraped.py` | join, dashboard, clip | `camera_id, lat, lon, method, in_zone, road_name, road_class, road_distance_m, geo_offset_m, osm_lat, osm_lon` |
 | `weather_hourly.csv` | `scraping (เพา)/` | join | `timestamp, rain_mm, temp_c, cloud_cover` |
 | `external_data/data/cameras.csv` | `scraping (เพา)/external_data/collect.py` | join | `camera_id, latitude, longitude, road_name, road_class, road_distance_m` |

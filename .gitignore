@@ -30,3 +30,4 @@ data_out/*
 !data_out/weather_hourly.csv
 node_modules
 !models/truck_dinov2s_lr.joblib
+!data_out/vehicles_vitb_old.parquet

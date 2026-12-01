@@ -159,6 +159,15 @@
          border-radius: 999px; padding: 8px 18px; font-size: 22px; color: var(--muted); }
   .chips span b { color: var(--ink); font-size: 24px; }
   .chips img { width: 24px; height: 24px; }
+  .team6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 22px; flex: 1; min-height: 0; }
+  .tm { background: #fff; border: 2px solid var(--faint); border-radius: 16px; padding: 18px 24px; display: flex; flex-direction: column; gap: 8px; }
+  .tmh { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; }
+  .tmh .face { width: 84px; height: 84px; border-radius: 50%; box-shadow: 0 0 0 3px var(--red); }
+  .tmh b { display: block; font-size: 38px; line-height: 1.1; }
+  .tmh span { font-size: 25px; color: var(--red); font-weight: 600; }
+  .tm p { font-size: 23.5px; line-height: 1.38; color: #3a3f44; margin: 0; }
+  .tm p em { font-style: normal; font-weight: 700; color: var(--ink); margin-right: 6px; }
+  .tm p.imp { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--faint); }
 </style>
 </head>
 <body>
@@ -266,7 +275,7 @@
   <div class="stack">
     <div class="grp"><b>Web scraping</b><div class="items"><span class="it"><img src="img/logos/python.svg" alt="">Python</span><span class="it"><img src="img/logos/openstreetmap.svg" alt="">OpenStreetMap</span><span class="it">Open-Meteo</span><span class="it">pypdf</span></div></div>
     <div class="grp"><b>C1 Data engineering</b><div class="items"><span class="it"><img src="img/logos/prefect.svg" alt="">Prefect</span><span class="it"><img src="img/logos/pandas.svg" alt="">pandas</span><span class="it"><img src="img/logos/ultralytics.svg" alt="">YOLO11</span><span class="it"><img src="img/logos/apple.svg" alt="">Core ML</span><span class="it"><img src="img/logos/ffmpeg.svg" alt="">FFmpeg</span></div></div>
-    <div class="grp"><b>C2 Data science</b><div class="items"><span class="it"><img src="img/logos/pytorch.svg" alt="">PyTorch</span><span class="it"><img src="img/logos/huggingface.svg" alt="">timm / CLIP</span><span class="it"><img src="img/logos/scikitlearn.svg" alt="">scikit-learn</span><span class="it">CUDA GPU</span><span class="it"><img src="img/logos/roboflow.svg" alt="">Roboflow</span><span class="it"><img src="img/logos/jupyter.svg" alt="">Jupyter</span></div></div>
+    <div class="grp"><b>C2 Data science</b><div class="items"><span class="it"><img src="img/logos/pytorch.svg" alt="">PyTorch</span><span class="it"><img src="img/logos/huggingface.svg" alt="">timm / DINOv2</span><span class="it"><img src="img/logos/scikitlearn.svg" alt="">scikit-learn</span><span class="it"><img src="img/logos/jupyter.svg" alt="">Jupyter</span></div></div>
     <div class="grp"><b>C3 BI dashboard</b><div class="items"><span class="it"><img src="img/logos/streamlit.svg" alt="">Streamlit</span><span class="it"><img src="img/logos/plotly.svg" alt="">Plotly</span></div></div>
     <div class="grp"><b>เครื่องมือ</b><div class="items"><span class="it"><img src="img/logos/github.svg" alt="">GitHub</span><span class="it"><img src="img/logos/uv.svg" alt="">uv</span></div></div>
   </div>
@@ -284,12 +293,12 @@
       <div class="cards mini" style="grid-template-columns:1fr 1fr">
         <div class="card"><img class="ci" src="img/icons/filter.svg" alt=""><b>60,782</b><span>ภาพหลัง cleaning</span></div>
         <div class="card"><img class="ci" src="img/icons/scan-search.svg" alt=""><b>526,748</b><span>กรอบรถจาก YOLO11</span></div>
-        <div class="card"><img class="ci" src="img/icons/truck.svg" alt=""><b>13,177</b><span>รถหนัก (ตัดกรอบอยู่กับที่ 503)</span></div>
-        <div class="card hot"><img class="ci" src="img/icons/triangle-alert.svg" alt=""><b>3,028</b><span>ในเขต · ธรรมดา · ช่วงห้าม</span></div>
+        <div class="card"><img class="ci" src="img/icons/truck.svg" alt=""><b>8,781</b><span>รถหนัก (ตัดกรอบอยู่กับที่ 336)</span></div>
+        <div class="card hot"><img class="ci" src="img/icons/triangle-alert.svg" alt=""><b>1,782</b><span>ในเขต · ธรรมดา · ช่วงห้าม</span></div>
       </div>
       <ul class="small">
         <li>Checkpoint ทุกขั้น · <code>validate.py</code> ตรวจ schema / null / key</li>
-        <li>CoreML fp16 ตรงกับ PyTorch 98% ของกรอบ · ทั้งชุด ~3.5 นาที</li>
+        <li>CoreML fp16 ตรงกับ PyTorch 98% ของกรอบ · ตรวจจับ ~3.5 นาที · จำแนก 114,548 กรอบ ~19 นาที</li>
       </ul>
     </div>
   </div>
@@ -299,36 +308,34 @@
 <section class="s" data-topic="โมเดล" data-sec="2">
   <div class="kicker">Component 2 · Data science</div>
   <h1 class="kw">Heavy-Truck Classifier</h1>
-  <p class="takeaway">YOLO เรียกกระบะและรถตู้ว่า “truck” ด้วย จึงต้องมีตัวแยกรถหนักอีกชั้น</p>
+  <p class="takeaway">YOLO เรียกกระบะและรถตู้ว่า “truck” ด้วย จึงต้องมีตัวแยกรถหนักอีกชั้น: DINOv2-Small แบบ freeze + logistic regression</p>
   <div class="fig" style="flex:0 0 300px;margin-bottom:18px"><img src="img/flow_model.png" alt="model training flow"></div>
   <div class="fig"><img src="img/real_crops.png" alt="labelled crops by class"></div>
-  <p class="cap" style="text-align:center">ตัวอย่างกรอบจริงจากชุดป้ายมือ 450 กรอบ แยก 4 คลาส ·
-    กฎตัดสิน \(\hat{y}=\text{heavy} \iff p_{\text{heavy}}=\operatorname{softmax}(f_\theta(x))_{\text{heavy}} \ge 0.6\)</p>
+  <p class="cap" style="text-align:center">ตัวอย่างกรอบจริงจากชุดป้าย 500 กรอบ (ตัดสินได้ 328) · กฎตัดสิน
+    \(\hat{y}=\text{heavy} \iff p_{\text{heavy}}=\operatorname{softmax}(W\,\phi(x)+b)_{\text{heavy}} \ge 0.8\)</p>
 </section>
 
 <!-- 8 -->
 <section class="s" data-topic="ความน่าเชื่อถือ" data-sec="2">
   <div class="kicker">Component 2 · Data science</div>
   <h1 class="kw">Model Evaluation</h1>
-  <p class="takeaway">ราว 1 ใน 3 ที่โมเดลบอกว่าเป็นรถหนักไม่ใช่ จึงใช้จัดลำดับกล้องและเวลา ไม่ใช่หลักฐานรายคัน</p>
+  <p class="takeaway">ที่ threshold 0.8 ราว 4 ใน 5 ที่รายงานเป็นรถหนักจริง จึงใช้จัดลำดับกล้องและเวลา ไม่ใช่หลักฐานรายคัน</p>
   <div class="row">
     <div class="col" style="flex:.95">
       <table class="tight">
-        <tr><th>Classifier (holdout 90 กรอบ · heavy 29)</th><th>Precision</th><th>Recall</th></tr>
-        <tr><td>Zero-shot CLIP</td><td>0.39</td><td>–</td></tr>
-        <tr><td>YOLOE open-vocabulary</td><td>0.45–0.50</td><td>–</td></tr>
-        <tr><td>ConvNeXt-V2-T fine-tuned</td><td>0.58</td><td>0.62</td></tr>
-        <tr><td>EfficientNet-B0 fine-tuned</td><td>0.60</td><td>0.52</td></tr>
-        <tr><td>CLIP / DINOv2 linear probe</td><td>0.64</td><td>0.55</td></tr>
-        <tr class="pick"><td>CLIP ViT-B/16 fine-tuned ← ใช้</td><td>0.65</td><td>0.69</td></tr>
+        <tr><th>Classifier (328 กรอบ · แบ่งตามกล้อง 5 รอบ)</th><th>F1</th><th>ภาพ/วินาที</th></tr>
+        <tr><td>MobileNetV4, EfficientNet, ConvNeXt, FastViT (fine-tune)</td><td>0.34–0.58</td><td>1,961–7,783</td></tr>
+        <tr><td>CLIP ViT-B fine-tune (ตัวเดิม)</td><td>0.57</td><td>127</td></tr>
+        <tr><td>CLIP ViT-B freeze + LR</td><td>0.70</td><td>127</td></tr>
+        <tr class="pick"><td>DINOv2-Small freeze + LR ← ใช้</td><td>0.72</td><td>281</td></tr>
       </table>
       <div class="math">
-        $$\begin{aligned}\text{Precision}&=\frac{TP}{TP+FP}=\frac{20}{20+11}=0.65\\[4pt]\text{Recall}&=\frac{TP}{TP+FN}=\frac{20}{20+9}=0.69\end{aligned}$$
-        <div class="note">TP = ทายว่าเป็นรถหนักและใช่ · FP = ทายว่าใช่แต่ไม่ใช่ · FN = รถหนักที่พลาด (holdout มีรถหนัก 29)</div>
+        $$\text{Precision}=\frac{TP}{TP+FP}=\frac{35}{35+10}=0.78$$
+        <div class="note">สุ่มตรวจ 150 กรอบรายการฝ่าฝืน · ที่ p ≥ 0.8: 65 กรอบ = รถหนัก 35 · ไม่ใช่ 10 · ไม่แน่ใจ 20 · 95% CI 0.64–0.87 · recall วัดไม่ได้จากตัวอย่างนี้</div>
       </div>
-      <p class="cap">5-fold แยกกล้อง (CLIP + linear): accuracy 61.6% · heavy P 58% / R 67%</p>
+      <p class="cap">ที่ threshold 0.5 precision เหลือ 0.50 เพราะรถหนักจริงมีแค่ราว 7% จึงปรับเป็น 0.8</p>
     </div>
-    <div class="col"><div class="fig"><img src="img/real_errors.png" alt="correct vs wrong examples"></div><p class="cap">บน: จับถูก · ล่าง: ความมั่นใจ ≥ 0.98 แต่ไม่ใช่รถบรรทุก</p></div>
+    <div class="col"><div class="fig"><img src="img/real_errors.png" alt="correct vs wrong examples"></div><p class="cap">บน: จับถูก (p ≥ 0.95) · ล่าง: ผิด แต่โมเดลให้คะแนน ≥ 0.8</p></div>
   </div>
 </section>
 
@@ -336,13 +343,13 @@
 <section class="s" data-topic="เมื่อไหร่" data-sec="3">
   <div class="kicker">Component 4 · Insight 1</div>
   <h1 class="kw">Temporal Pattern</h1>
-  <p class="takeaway">73% ของการฝ่าฝืนอยู่ใน 4 ชั่วโมง: 07–09 น. และ 16–18 น.</p>
+  <p class="takeaway">74% ของการฝ่าฝืนอยู่ใน 4 ชั่วโมง: 07–09 น. และ 16–18 น.</p>
   <div class="row">
     <div class="col fig" style="flex:1.6"><img src="img/by_hour.png"></div>
     <div class="col" style="justify-content:center">
       <ul class="small">
-        <li>เย็นมากกว่าเช้า: 16 น. สูงสุด 707 ครั้ง</li>
-        <li>นิ่ง: ตัดกรอบซ้อน / นับแบบเข้ม ยังได้ 74%</li>
+        <li>เย็นมากกว่าเช้า: 16 น. สูงสุด 450 ครั้ง</li>
+        <li>นิ่ง: ตัดกรอบซ้อน / นับแบบเข้ม ได้ 74–75%</li>
         <li>ชั่วโมงแรกของช่วงห้ามเย็นยังเจอเกือบเท่า 15 น. ที่ยังไม่ห้าม</li>
         <li>19 น. ลดลงมาก: รถน้อยลงหรือภาพมืดจนจับไม่ได้ ยังแยกสองสาเหตุไม่ได้</li>
       </ul>
@@ -355,31 +362,31 @@
 <section class="s" data-topic="ที่ไหน" data-sec="3">
   <div class="kicker">Component 4 · Insight 2</div>
   <h1 class="kw">Spatial Hotspots</h1>
-  <p class="takeaway">20 จาก 94 กล้องในเขต ให้ครึ่งหนึ่งของการฝ่าฝืนทั้งหมด</p>
+  <p class="takeaway">18 จาก 94 กล้องในเขต ให้ครึ่งหนึ่งของการฝ่าฝืนทั้งหมด</p>
   <div class="row">
     <div class="col fig" style="flex:1.15"><img src="img/top_cameras.png"></div>
     <div class="col fig"><img src="img/concentration.png"></div>
   </div>
-  <div class="foot"><span>\(r_c=\text{sightings}_c/\text{frames}_c\) ในช่วงห้าม: กล้อง 11 = 0.95 เทียบค่ากลาง 0.12 · กล้อง 11 มีรถตู้ปน</span><span>insights_figs/stats.json</span></div>
+  <div class="foot"><span>\(r_c=\text{sightings}_c/\text{frames}_c\) ในช่วงห้าม: กล้อง 26 = 0.57 · กล้อง 11 = 0.52 เทียบค่ากลาง 0.07 · กล้อง 11 มีรถตู้ปน</span><span>insights_figs/stats.json</span></div>
 </section>
 
 <!-- 11 -->
 <section class="s" data-topic="ช่วงห้ามได้ผลไหม" data-sec="3">
   <div class="kicker">Component 2 → 4 · Insight 3</div>
   <h1 class="kw">Ban Effectiveness (Difference-in-Differences)</h1>
-  <p class="takeaway">ไม่เห็นว่าช่วงห้ามลดรถบรรทุกได้ชัดเจน</p>
+  <p class="takeaway">ช่วงห้ามอาจลดรถบรรทุกลงราว 16% แต่ยังไม่ชัดเจน (ช่วงความเชื่อมั่นคร่อม 1)</p>
   <div class="row">
     <div class="col fig" style="flex:1.7"><img src="img/ban_profile.png"></div>
     <div class="col" style="justify-content:center">
-      <div class="callout" style="margin-bottom:18px"><p>DiD <span class="num">0.95</span> · <span class="small">95% CI 0.81–1.10</span></p></div>
+      <div class="callout" style="margin-bottom:18px"><p>DiD <span class="num">0.84</span> · <span class="small">95% CI 0.67–1.04</span></p></div>
       <ul class="small">
-        <li>1.0 = ไม่มีผล · CI คร่อม 1</li>
+        <li>1.0 = ไม่มีผล · CI คร่อม 1 · P(ratio &lt; 1) = 0.94</li>
         <li>วันหยุดมีแค่ 2 วัน หลักฐานอ่อนทั้งสองทาง</li>
       </ul>
     </div>
   </div>
   <div class="math" style="margin:14px 0 0;display:flex;align-items:center;gap:40px">
-        $$\text{DiD}=\frac{r^{\text{wd}}_{\text{ban}}\,/\,r^{\text{wd}}_{10\text{–}14}}{r^{\text{we}}_{\text{ban}}\,/\,r^{\text{we}}_{10\text{–}14}}=\frac{0.505}{0.534}=0.95$$
+        $$\text{DiD}=\frac{r^{\text{wd}}_{\text{ban}}\,/\,r^{\text{wd}}_{10\text{–}14}}{r^{\text{we}}_{\text{ban}}\,/\,r^{\text{we}}_{10\text{–}14}}=\frac{0.444}{0.530}=0.84$$
         <div class="note" style="max-width:520px">\(r=\dfrac{\text{heavy sightings}}{\text{frames}}\) ในเขตห้าม · wd = วันธรรมดา · we = เสาร์–อาทิตย์</div>
       </div>
   <div class="foot"><span>Cluster bootstrap ตามกล้อง 2,000 รอบ</span><span>analysis (พัท)/ban_effect.py</span></div>
@@ -389,21 +396,21 @@
 <section class="s" data-topic="ฝนและกลางคืน" data-sec="3">
   <div class="kicker">Component 2 → 4 · Insight 4</div>
   <h1 class="kw">External Factors: Rain & Night</h1>
-  <p class="takeaway">ฝนไม่เปลี่ยนจำนวนรถบรรทุก ส่วนกลางคืนข้อมูลยังไม่พอจะสรุป</p>
+  <p class="takeaway">ฝนตกพบรถหนักมากกว่าเล็กน้อย ส่วนกลางคืนข้อมูลยังไม่พอจะสรุป</p>
   <div class="row">
     <div class="col">
       <h2><img class="ic" src="img/icons/cloud-rain.svg" alt="">Rain (Open-Meteo รายชั่วโมงต่อกล้อง)</h2>
       <div class="cards mini" style="grid-template-columns:1fr 1fr">
-        <div class="card"><img class="ci" src="img/icons/sun.svg" alt=""><b>21.1</b><span>ครั้ง/100 ภาพ · ไม่มีฝน</span></div>
-        <div class="card"><img class="ci" src="img/icons/cloud-rain.svg" alt=""><b>22.3</b><span>ครั้ง/100 ภาพ · ฝนตก</span></div>
+        <div class="card"><img class="ci" src="img/icons/sun.svg" alt=""><b>13.0</b><span>ครั้ง/100 ภาพ · ไม่มีฝน</span></div>
+        <div class="card"><img class="ci" src="img/icons/cloud-rain.svg" alt=""><b>14.7</b><span>ครั้ง/100 ภาพ · ฝนตก</span></div>
       </div>
-      <ul class="small"><li>เทียบในกล้อง/ชั่วโมง/วันเดียวกัน 2,193 กลุ่ม ต่างแค่ +0.09</li><li>ฝนจากกริด ~9 กม. บอกได้แค่แนวโน้ม</li></ul>
+      <ul class="small"><li>เทียบในกล้อง/ชั่วโมง/วันเดียวกัน 1,952 กลุ่ม ต่าง +0.73 (CI 0.12–1.41)</li><li>แยกไม่ได้ว่ารถจริงหรือโมเดลทายพลาดบนถนนเปียก</li></ul>
     </div>
     <div class="col">
-      <h2><img class="ic" src="img/icons/moon.svg" alt="">Night (หลัง 18:30)</h2>
+      <h2><img class="ic" src="img/icons/moon.svg" alt="">Night (หลัง 19:00)</h2>
       <div class="cards mini" style="grid-template-columns:1fr 1fr">
-        <div class="card"><img class="ci" src="img/icons/moon.svg" alt=""><b>33</b><span>จาก 450 ป้ายเป็นภาพกลางคืน</span></div>
-        <div class="card"><img class="ci" src="img/icons/truck.svg" alt=""><b>4</b><span>รถหนักกลางคืนในชุดป้าย</span></div>
+        <div class="card"><img class="ci" src="img/icons/moon.svg" alt=""><b>24</b><span>จาก 328 ป้ายเป็นภาพกลางคืน</span></div>
+        <div class="card"><img class="ci" src="img/icons/truck.svg" alt=""><b>6</b><span>รถหนักกลางคืนในชุดป้าย</span></div>
       </div>
       <ul class="small"><li>ภาพมืด ไฟหน้ารถจ้า วัดความแม่นยำกลางคืนได้ไม่พอ</li><li>ตัวเลขหลัง 19:00 ใช้ด้วยความระวัง</li></ul>
     </div>
@@ -414,14 +421,14 @@
 <section class="s" data-topic="ภาพหลักฐาน" data-sec="3">
   <div class="kicker">Component 4 · Evidence</div>
   <h1 class="kw">Evidence Review</h1>
-  <p class="takeaway">ส่วนใหญ่ถูก แต่ความมั่นใจสูงก็ยังผิดได้ จึงต้องให้คนตรวจก่อนลงโทษ</p>
+  <p class="takeaway">ภาพที่โมเดลมั่นใจมากเกือบทั้งหมดถูก แต่ที่ p ต่ำกว่านั้นยังผิดได้ จึงต้องให้คนตรวจก่อนลงโทษ</p>
   <div class="ev">
-    <figure><img src="img/cam75_20260825_0625.jpg"><figcaption>กล้อง 75 แยกรัชดา–นราธิวาส<br>อ. 06:25 · รถ 6 ล้อ</figcaption></figure>
-    <figure><img src="img/cam26_20260828_1745.jpg"><figcaption>กล้อง 26 แยกบุคคโล<br>ศ. 17:45 · รถโม่ปูน</figcaption></figure>
-    <figure><img src="img/cam188_20260826_1831.jpg"><figcaption>กล้อง 188 พระราม 3<br>พ. 18:31 · รถบรรทุก</figcaption></figure>
-    <figure class="bad"><img src="img/cam32_20260831_0645.jpg"><figcaption>กล้อง 32 แยกบางยี่เรือ<br>p ≥ 0.98 แต่เป็นรถเก๋ง ✗</figcaption></figure>
+    <figure><img src="img/cam11_20260828_1610.jpg"><figcaption>กล้อง 11 ถนนราชวิถี<br>ศ. 16:10 · รถกล่อง</figcaption></figure>
+    <figure><img src="img/cam36_20260831_0710.jpg"><figcaption>กล้อง 36 แยกรัชดา–ราชพฤกษ์<br>จ. 07:10 · รถบรรทุก</figcaption></figure>
+    <figure><img src="img/cam112_20260827_1725.jpg"><figcaption>กล้อง 112 แยกเทียมร่วมมิตร<br>พฤ. 17:25 · รถบรรทุก</figcaption></figure>
+    <figure class="bad"><img src="img/wrong_example.jpg"><figcaption>กล้อง 11 · พฤ. 17:50<br>p = 0.96 แต่เป็นรถเล็ก ✗</figcaption></figure>
   </div>
-  <p class="small" style="margin-top:16px">ตรวจ 49 ภาพที่ p ≥ 0.95: ดูเป็นรถบรรทุกจริง <b>34</b> · ผิด <b>4</b> · ไม่แน่ใจ <b>11</b></p>
+  <p class="small" style="margin-top:16px">ตรวจ 48 ภาพที่ p ≥ 0.95: ดูเป็นรถบรรทุกจริง <b>44</b> · ผิด <b>0</b> · ไม่แน่ใจ <b>4</b> · ในรายการทั้งหมด (p ≥ 0.8) precision 0.78</p>
 </section>
 
 <!-- 14 -->
@@ -447,15 +454,15 @@
 <section class="s" data-topic="ข้อเสนอ" data-sec="5">
   <div class="kicker">Component 4 · Recommendations</div>
   <h1 class="kw">Recommendations</h1>
-  <p class="takeaway">ตรวจเข้ม 5 จุด 2 ช่วงเวลา แล้วใช้ AI คัดภาพให้คนยืนยัน</p>
+  <p class="takeaway">ตรวจเข้ม 8 จุด 2 ช่วงเวลา แล้วใช้ AI คัดภาพให้คนยืนยัน</p>
   <div class="row">
     <div class="col" style="flex:1.1">
       <table class="tight">
         <tr><th style="width:38%">เรื่อง</th><th>ข้อเสนอ</th></tr>
-        <tr><td><img class="ic" src="img/icons/map-pin.svg" alt="">Tier 1: 11, 75, 68, 26, 119/1112</td><td>ตรวจ 07–09 และ 16–18 น. ตามชั่วโมงสูงสุดของแต่ละกล้อง</td></tr>
+        <tr><td><img class="ic" src="img/icons/map-pin.svg" alt="">Tier 1: 11, 26, 36, 68, 75, 112, 119, 188</td><td>ตรวจ 07–09 และ 16–18 น. ตามชั่วโมงสูงสุดของแต่ละกล้อง</td></tr>
         <tr><td><img class="ic" src="img/icons/clock.svg" alt="">ต้นช่วงห้ามเย็น 16:00</td><td>ตรวจเข้ม 30–60 นาทีแรก</td></tr>
         <tr><td><img class="ic" src="img/icons/map.svg" alt="">ขอบเขตห้าม</td><td>ป้ายเตือนแปรผัน + จุดพักรถนอกเขต</td></tr>
-        <tr><td><img class="ic" src="img/icons/scan-search.svg" alt="">ระบบอัตโนมัติ</td><td>โมเดลคัดภาพ · คนยืนยัน · p 0.5–0.7 ส่งคนดู</td></tr>
+        <tr><td><img class="ic" src="img/icons/scan-search.svg" alt="">ระบบอัตโนมัติ</td><td>โมเดลคัดภาพ · คนยืนยัน · p 0.5–0.8 ส่งคนดู</td></tr>
         <tr><td><img class="ic" src="img/icons/camera.svg" alt="">ข้อมูลที่ดีกว่า</td><td>กล้องอ่านป้ายที่ Tier 1 · เก็บหลายสัปดาห์</td></tr>
       </table>
     </div>
@@ -472,7 +479,7 @@
   <div class="row">
     <div class="col"><ul class="small">
       <li>ข้อมูล 7 วัน มีวันหยุดแค่ 2 วัน · 06:00–21:00</li>
-      <li>Precision ≈ 0.65 จากชุดทดสอบเล็ก (รถหนัก 29)</li>
+      <li>Precision ≈ 0.78 จากสุ่มตรวจ 150 กรอบ · ป้ายเป็นของ AI ไม่มีคนตรวจ · recall วัดไม่ได้</li>
       <li>แยก 6/10 ล้อไม่ได้ · นับ “ครั้งที่พบ” ไม่ใช่คัน</li>
     </ul></div>
     <div class="col"><ul class="small">
@@ -483,6 +490,27 @@
   </div>
 </section>
 
+<!-- team -->
+<section class="s" data-topic="ทีม" data-sec="5">
+  <div class="kicker">Team</div>
+  <h1 class="kw">Team &amp; Contributions</h1>
+  <p class="takeaway">หกคน หกหน้าที่ แต่ละส่วนต่อกันเป็น pipeline เดียว</p>
+  <div class="team6">
+    <div class="tm"><div class="tmh"><img class="face" src="img/avatars/pm.svg" alt=""><div><b>ฟีฟ่า</b><span>PM · ML lead</span></div></div>
+      <p><em>หน้าที่</em> กำหนดโจทย์ รวมงานทีม สร้าง pipeline ต้นแบบ (ตรวจจับ→จำแนก) ประเมินและเปลี่ยนโมเดล สไลด์/วิดีโอ</p><p><em>Tech</em> YOLO11 · CoreML · timm DINOv2 · scikit-learn · GitHub</p><p class="imp"><em>ผลลัพธ์</em> precision ของรายการฝ่าฝืน 0.51 → 0.78 · 61k ภาพ → 1,782 ครั้งในคำสั่งเดียว</p></div>
+    <div class="tm"><div class="tmh"><img class="face" src="img/avatars/scraping.svg" alt=""><div><b>เพา</b><span>Web scraping</span></div></div>
+      <p><em>หน้าที่</em> เก็บข้อมูล 4 แหล่ง: ถนน OSM ฝนรายชั่วโมง กฎห้ามจาก PDF สนข./ราชกิจจาฯ พิกัดกล้อง</p><p><em>Tech</em> Python · pypdf · Open-Meteo API · OSM/BBBike · Nominatim</p><p class="imp"><em>ผลลัพธ์</em> ทุกกล้องมีถนน ฝน และกฎทางการ ใช้ใน join, ฝน และเขตห้าม</p></div>
+    <div class="tm"><div class="tmh"><img class="face" src="img/avatars/dataeng.svg" alt=""><div><b>เก้อ</b><span>Data engineering</span></div></div>
+      <p><em>หน้าที่</em> cleaning, validate ทุกขั้น, join ข้อมูลที่ scrape, workflow end-to-end, คู่มือติดตั้ง</p><p><em>Tech</em> Python · Prefect · pandas / pyarrow · Makefile · uv lock</p><p class="imp"><em>ผลลัพธ์</em> <code>make all</code> เดียวรันซ้ำได้ ตรวจคุณภาพทุกขั้น</p></div>
+    <div class="tm"><div class="tmh"><img class="face" src="img/avatars/datasci.svg" alt=""><div><b>พัท</b><span>Data science</span></div></div>
+      <p><em>หน้าที่</em> EDA, ประเมินโมเดล (CV แยกกล้อง กลางวัน/กลางคืน), วิเคราะห์ฝนและถนน</p><p><em>Tech</em> Python · scikit-learn · PyTorch · Jupyter · matplotlib</p><p class="imp"><em>ผลลัพธ์</em> ตัวเลขประเมินที่เชื่อถือได้ พร้อมช่วงความเชื่อมั่น</p></div>
+    <div class="tm"><div class="tmh"><img class="face" src="img/avatars/bi.svg" alt=""><div><b>เต้</b><span>BI dashboard</span></div></div>
+      <p><em>หน้าที่</em> dashboard แผนที่/ไทม์ไลน์/ตัวกรอง, คลิป time-lapse, สคริปต์ demo</p><p><em>Tech</em> Streamlit · Plotly · pandas · matplotlib · ffmpeg</p><p class="imp"><em>ผลลัพธ์</em> เจ้าหน้าที่เลือกกล้อง วัน เวลา เองได้ + คลิป 40 วินาที</p></div>
+    <div class="tm"><div class="tmh"><img class="face" src="img/avatars/insights.svg" alt=""><div><b>ม่อน</b><span>Insights</span></div></div>
+      <p><em>หน้าที่</em> สรุป insight, จัด Tier กล้อง, ตรวจภาพหลักฐาน, ข้อเสนอเชิงปฏิบัติ, สรุปเคส (PDF)</p><p><em>Tech</em> pandas · matplotlib · Markdown · ตรวจภาพ</p><p class="imp"><em>ผลลัพธ์</em> ข้อเสนอที่ลงมือได้: 8 กล้อง Tier 1, 07–09 และ 16–18 น.</p></div>
+  </div>
+</section>
+
 <!-- 17 -->
 <section class="s title" data-topic="สรุป">
   <img class="uni" src="img/chula_cp_white.png" alt="Chula Computer Engineering">
@@ -490,7 +518,7 @@
     <div>
       <div class="wordmark" style="margin-bottom:28px"><img src="img/logo.svg" alt="" style="width:64px;height:64px"><div class="wm" style="font-size:60px">Truck<span>Lens</span></div></div>
       <h1 style="font-size:64px">CCTV ที่มีอยู่ชี้ได้ว่าควรตรวจ<br>ที่ไหน เมื่อไหร่ แต่ยังลงโทษรายคันไม่ได้</h1>
-      <div class="sub" style="margin-bottom:48px">3,028 ครั้งที่พบ · 73% ใน 4 ชั่วโมง · 20 กล้องได้ครึ่งหนึ่ง · ไม่เห็นผลชัดของช่วงห้าม</div>
+      <div class="sub" style="margin-bottom:48px">1,782 ครั้งที่พบ · 74% ใน 4 ชั่วโมง · 18 กล้องได้ครึ่งหนึ่ง · ช่วงห้ามอาจลดเล็กน้อย แต่ยังไม่ชัด</div>
       <p style="font-size:28px;color:#b9bbc6">Model + ภาพดิบ: GitHub Release models-v1 · <code style="background:#2c3036;color:#fff">bash models/download.sh --data</code></p>
     </div>
     <div style="text-align:center">

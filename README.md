@@ -29,7 +29,7 @@ submission checklist are in `docs (ฟีฟ่า)/TODO.md` (deadline Sun 6 Dec
 | 1. Clean + EDA | `pipeline (เก้อ)/extract_features.py`, `pipeline (เก้อ)/clean.py`, `analysis (พัท)/eda_cctv.ipynb` | filename parsing, image stats, cleaning rules of the EDA notebook §8 | `data_out/features.csv`, `data_out/images_clean.csv` (60,782 valid), `data_out/cameras.csv` | 20 s |
 | 2. Detect vehicles | `pipeline (เก้อ)/detect.py` | YOLO11s → CoreML fp16 on Neural Engine | `data_out/detections.parquet` (526,748 boxes) | 3.5 min |
 | 3a. Candidates | `pipeline (เก้อ)/classify_trucks.py embed` | truck/bus/large-car boxes + CLIP zero-shot scores | `data_out/candidates.parquet` | 8.5 min |
-| 3b. Classify size | `pipeline (เก้อ)/classify_vit.py` | CLIP ViT-B/16 (DataComp-XL) fine-tuned end-to-end on CUDA GPU (`modeling (พัท)/train_gpu.py`) with Thai-vehicles crops degraded to CCTV quality + 450 hand labels | `data_out/vehicles.parquet` | 12 min |
+| 3b. Classify size | `pipeline (เก้อ)/classify_dino.py` | frozen DINOv2-Small features + logistic regression head trained on 328 labelled crops (`modeling (พัท)/small500/`) | `data_out/vehicles.parquet` | ~7 min |
 | 4. Camera map + ban zone | `scraping (เพา)/geocode_cameras.py`, `scraping (เพา)/build_ban_zone.py` | Nominatim geocoding of camera landmarks; zone ≈ inside Ratchadaphisek ring road (+400 m) — **approximate, not the official map** | `data_out/cameras_geo.csv`, `config/ban_zone.geojson` | ~3 min |
 | 4b. Join scraped data | `pipeline (เก้อ)/official_rules.py`, `pipeline (เก้อ)/join_scraped.py` | course camera coordinates + nearest road, camera ↔ ban zone (point in polygon), rain per camera-hour (ECMWF grid), temperature/cloud by hour, official 10-wheel rule + ring-road exemption | `data_out/context_camera_hour.csv`, `data_out/cameras_geo.csv`, `config/ban_rules.json` | 2 s |
 | 5. Ban rules + aggregate | `pipeline (เก้อ)/rules.py`, `config/ban_rules.json` | static-object filter, weekday/ban windows, in-zone only, + zone/weather columns | `data_out/heavy_sightings.parquet`, `data_out/agg_camera_hour.csv` | 5 s |
@@ -50,8 +50,9 @@ make clip
 
 **Model weights** are in the GitHub Release
 [`models-v1`](https://github.com/fifaak/dsde-proj-fifa/releases/tag/models-v1) (git caps files at 100 MB):
-`truck_clipvitb.pt` (fine-tuned CLIP ViT-B, 343 MB), `yolo11s.pt`, and the CoreML packages `yolo11s_nonms.mlpackage`
-and `clip_ViT-B-16.mlpackage`. Fetch them all with:
+`yolo11s.pt` and the CoreML packages `yolo11s_nonms.mlpackage` and `clip_ViT-B-16.mlpackage`. The current classifier head
+`models/truck_dinov2s_lr.joblib` (17 KB) is in git; its backbone is the public timm checkpoint. The earlier classifier
+(`truck_clipvitb.pt`, fine-tuned CLIP ViT-B, 343 MB) stays in the release for reference. Fetch the weights with:
 
 ```bash
 bash models/download.sh
@@ -70,25 +71,28 @@ dataset zip (get it from Roboflow, Thailand-vehicles-2024).
 ## Model quality (be honest about it)
 
 - YOLO11s CoreML output matches Ultralytics' own CoreML runner on 98% of boxes (≤2 px).
-- Heavy-truck (6+ wheels) classifier, same 90-label holdout for every model (heavy precision / recall):
-  zero-shot CLIP 0.39 / – · YOLOE zero-shot 0.45–0.50 · CLIP linear probe 0.64 / 0.55 (p≥0.6) ·
-  EfficientNet-B0 0.60 / 0.52 · ConvNeXt-V2-T 0.58 / 0.62 · DINOv2 ViT-B 0.64 / 0.55 ·
-  **CLIP ViT-B/16 fine-tuned 0.65 / 0.69 (p≥0.6) ← used**. Small holdout (29 heavy) → differences of ±0.05 are noise.
-  Labels in `modeling (พัท)/labels/labels.csv`; Thai data: Roboflow "Thailand-vehicles-2024-01-16" (CC BY 4.0).
+- Heavy-truck (6+ wheels) classifier: frozen DINOv2-Small + logistic regression (`modeling (พัท)/MODEL.md`). Measured on a
+  random sample of 150 reported violations (`modeling (พัท)/eval150/`, AI-labelled): **precision 0.78 (95% CI 0.64–0.87) at
+  p_heavy ≥ 0.8**; 0.50 at the first-tried 0.5 (the head over-calls the rare class, so the cut-off follows the 7% prior).
+  Recall is not measurable from a 500-crop sample. The earlier fine-tuned CLIP ViT-B scored 0.65 / 0.69 on its own 90-crop
+  holdout but 0.51 on a fresh sample of its reported violations (`modeling (พัท)/eval500/`). Labels are one pass by
+  Claude Sonnet 5.5, not human-verified; the 450 older hand labels are in `modeling (พัท)/labels/labels.csv`.
 - 6- vs 10-wheel cannot be separated reliably at 352×288 → all heavy trucks use the 6-wheel ban windows.
 - Main confusions: passenger vans/minibuses, box-body pickups (4-wheel), partially visible buses.
 - Use the numbers to compare hours and cameras, **not** as evidence against individual vehicles (no plates readable).
 
-## First results (fine-tuned CLIP ViT-B classifier, ban zone applied)
+## First results (DINOv2-S classifier, ban zone applied)
 
-- 13,177 heavy-truck sightings after removing 503 static boxes (parked trucks, on-screen labels);
-  **3,028** fall inside the ban zone during weekday 6-wheel ban windows.
-- Weekday heavy-truck rate: 0.15–0.23 per frame at 06–08, peak ~0.37 at 11:00, 0.22–0.26 at 16–17, low after 19:00
-  (partly lower night-time recall).
-- In-zone cameras, ratio of (ban hours / 10–14h) weekday vs weekend = **0.95 (95% CI 0.81–1.10, cluster bootstrap
-  by camera)** → no clear extra drop in ban hours beyond the normal daily rhythm. Reproduce with
-  `python "analysis (พัท)/ban_effect.py"` (figures in `analysis (พัท)/ban_effect/`). Only 2 weekend days, so weak evidence either way.
-- Cameras with most in-zone ban-window sightings: 11, 75, 68, 26, 32, 188 (camera 11 still mixes in passenger vans).
+- 8,781 heavy boxes after the classifier, 8,445 sightings after removing 336 static boxes (parked trucks, on-screen
+  labels); **1,782** fall inside the ban zone during weekday 6-wheel ban windows (3,028 with the previous classifier,
+  which was no more precise: 0.51 vs 0.78 now).
+- Weekday heavy-truck rate: 0.09–0.14 per frame at 06–08, peak ~0.25 at 10–11, 0.13–0.17 at 16–17, low after 19:00.
+- In-zone cameras, ratio of (ban hours / 10–14h) weekday vs weekend = **0.84 (95% CI 0.67–1.04, cluster bootstrap
+  by camera)** → a possible modest drop in ban hours, but the interval still includes 1 (0.95 with the previous
+  classifier). Reproduce with `python "analysis (พัท)/ban_effect.py"` (figures in `analysis (พัท)/ban_effect/`). Only 2
+  weekend days, so weak evidence either way.
+- 73–75% of sightings fall in 07–09 and 16–18 h whichever way they are counted; 18 of 94 cameras give half of them.
+- Cameras with most in-zone ban-window sightings: 26, 75, 11, 188, 68, 112, 119 (camera 11 still mixes in passenger vans).
 
 ## Next
 

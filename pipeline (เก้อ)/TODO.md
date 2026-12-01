@@ -8,7 +8,7 @@ Scraping does **not** count here.
 
 - [x] Cleaning + quality flags (`extract_features.py`, `data_out/images_clean.csv`)
 - [x] Vehicle detection, YOLO11s CoreML (`detect.py`)
-- [x] Candidates + truck classifier (`classify_trucks.py embed`, `classify_vit.py`)
+- [x] Candidates + truck classifier (`classify_trucks.py embed`, `classify_dino.py`; `classify_vit.py` is the superseded fine-tuned CLIP)
 - [x] Ban rules, static-object filter, aggregation (`rules.py`)
 - [x] One-command end-to-end run: `make all` (`Makefile`) and `make flow` (Prefect, `flow.py`); finished stages are
       skipped, every stage logs row counts

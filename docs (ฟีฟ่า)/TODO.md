@@ -21,10 +21,10 @@
 ## Submission package
 
 - [x] **Architecture diagram**: `architecture.png` (full, from `architecture.md`); flow version on slide 6
-- [x] **Slides (PDF) — draft**: `slides.pdf`, 17 slides, built from `slides/slides.html`
-      (`python "docs (ฟีฟ่า)/slides/make_figs.py"` then `node "docs (ฟีฟ่า)/slides/build_pdf.mjs"`)
+- [x] **Slides (PDF) — draft**: `slides.pdf`, 19 slides, built from `slides/slides.html`
+      (`python "docs (ฟีฟ่า)/slides/make_figs.py"`, `make_assets.py`, then `node "docs (ฟีฟ่า)/slides/build_pdf.mjs"`)
 - [x] Speaking script with speakers and timing (15:00): `slides/script.md`
-- [ ] Slides: team review; add the dashboard URL after deploy (slides 15, 18)
+- [ ] Slides: team review; add the dashboard URL after deploy (slides 15, 19)
 - [ ] **Video, 15 min**, YouTube unlisted or public: (1) data used, including every scraped source;
       (2) each required component, with the diagram and the analysis results; (3) demo of interesting results
       (dashboard + clip). Presentation quality is graded.

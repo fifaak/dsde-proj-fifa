@@ -57,7 +57,7 @@ make data
 
 | Command | Result |
 |---|---|
-| `make models` | `models/truck_clipvitb.pt`, `models/yolo11s.pt`, `models/yolo11s_nonms.mlpackage`, `models/clip_ViT-B-16.mlpackage` (GitHub Release `models-v1`, SHA-256 checked) |
+| `make models` | `models/yolo11s.pt`, `models/yolo11s_nonms.mlpackage`, `models/clip_ViT-B-16.mlpackage` (GitHub Release `models-v1`, SHA-256 checked) |
 | `make data` | `data/cctv_images/<camera_id>/*.jpg` (61,319 images) |
 | `make coreml` | rebuilds both `.mlpackage` files from `yolo11s.pt` and open_clip `ViT-B-16 / datacomp_xl_s13b_b90k` |
 | `make portable` | rewrites image paths in `data_out/*` and `modeling (พัท)/labels/labels.csv` to `data/cctv_images/<camera_id>/<file>` |
@@ -107,7 +107,7 @@ PREFECT_API_URL=http://127.0.0.1:4200/api make flow
 | scraped | `scraping (เพา)/geocode_cameras.py`, `build_ban_zone.py` | `.venv` | `data_out/cameras_geo.csv`, `config/ban_zone.geojson` |
 | detect | `pipeline (เก้อ)/detect.py` | `.venv312` (coreml) / `.venv` (torch) | `data_out/detections.parquet` |
 | candidates | `pipeline (เก้อ)/classify_trucks.py embed` | `.venv312` (coreml) / `.venv` (torch) | `data_out/candidates.parquet`, `data_out/candidates_emb.npy` |
-| classify | `pipeline (เก้อ)/classify_vit.py` | `.venv` | `data_out/vehicles.parquet` |
+| classify | `pipeline (เก้อ)/classify_dino.py` | `.venv` | `data_out/vehicles.parquet` |
 | join | `pipeline (เก้อ)/official_rules.py`, `pipeline (เก้อ)/join_scraped.py` | `.venv` | `config/ban_rules.json` (truck10 + ring-road exemption), `data_out/context_camera_hour.csv`, coordinates, roads and `in_zone` in `data_out/cameras_geo.csv` |
 | rules | `pipeline (เก้อ)/rules.py` | `.venv` | `data_out/heavy_sightings.parquet`, `data_out/agg_camera_hour.csv` |
 | validate | `pipeline (เก้อ)/validate.py` | `.venv` | pass / fail per file |

@@ -31,7 +31,7 @@ python -m streamlit run app.py
 - Local screenshots are in `data_out/dashboard_map.png`, `data_out/dashboard_rain.png` and
   `data_out/dashboard_gallery.png`.
 
-The map uses the approximate study boundary. Its 3,028 sightings are counted using the project's weekday
+The map uses the approximate study boundary. Its 1,782 sightings are counted using the project's weekday
 6-wheel reference windows. The rules file also records the sourced 10-wheel area rule and the exemption
 applied by the pipeline.
 

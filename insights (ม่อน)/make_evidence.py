@@ -9,7 +9,7 @@ Needs the raw CCTV images locally (paths in the parquet). Run from the repo root
     python "insights (ม่อน)/make_evidence.py"
 Output: insights (ม่อน)/evidence/*.jpg, index.csv, contact_sheet.jpg
 
-These are model detections (precision ~0.65 overall, higher at p >= 0.95), not verified violations: a human should
+These are model detections (precision ~0.78 at p >= 0.8, ~0.9 at p >= 0.95), not verified violations: a human should
 check each image before using it as an example.
 """
 from pathlib import Path

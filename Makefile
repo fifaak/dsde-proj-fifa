@@ -34,7 +34,7 @@ PY_DET    = $(PY)
 DET_MODEL = models/yolo11s.pt
 NEED_CLIP = @true
 endif
-CLS_MODEL := models/truck_clipvitb.pt
+CLS_MODEL := models/truck_dinov2s_lr.joblib
 
 CHECK     = $(PY) "$(P)/validate.py"
 NEED_DATA = @test -d "$(DATA)" || bash models/download.sh --data
@@ -151,7 +151,7 @@ $(VEHICLES): $(CANDIDATES)
 	@$(CHECK) $<
 	@test -e $(CLS_MODEL) || bash models/download.sh
 	$(NEED_DATA)
-	$(PY) "$(P)/classify_vit.py" $< $(CLS_MODEL) $@
+	$(PY) "$(P)/classify_dino.py" $< $(CLS_MODEL) $@
 	@$(CHECK) $@
 
 $(GEO): | $(CAMERAS)

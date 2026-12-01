@@ -1,0 +1,74 @@
+{
+  "n": 150,
+  "population": 3951,
+  "labels": {
+    "H": 51,
+    "U": 49,
+    "L": 37,
+    "O": 9,
+    "B": 4
+  },
+  "precision": {
+    "value": 0.505,
+    "ci95": [
+      0.409,
+      0.6
+    ],
+    "heavy": 51,
+    "decidable": 101
+  },
+  "bounds_unsure_all_wrong_or_right": [
+    0.34,
+    0.667
+  ],
+  "by_old_model": {
+    "False": {
+      "n": 103,
+      "heavy": 17,
+      "decidable": 65,
+      "precision": 0.262
+    },
+    "True": {
+      "n": 47,
+      "heavy": 34,
+      "decidable": 36,
+      "precision": 0.944
+    }
+  },
+  "by_p_heavy": {
+    "[0.5, 0.7)": {
+      "n": 58,
+      "heavy": 11,
+      "decidable": 43,
+      "precision": 0.256
+    },
+    "[0.7, 0.9)": {
+      "n": 55,
+      "heavy": 18,
+      "decidable": 31,
+      "precision": 0.581
+    },
+    "[0.9, 1.0)": {
+      "n": 37,
+      "heavy": 22,
+      "decidable": 27,
+      "precision": 0.815
+    }
+  },
+  "at_threshold_0.8": {
+    "n": 65,
+    "heavy": 35,
+    "decidable": 45,
+    "precision": 0.778,
+    "ci95": [
+      0.637,
+      0.875
+    ],
+    "unsure": 20,
+    "bounds": [
+      0.538,
+      0.846
+    ],
+    "note": "0.8 comes from the prior-shift correction (about 7% heavy among candidates), not from this sample"
+  }
+}

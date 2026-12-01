@@ -1,163 +1,162 @@
 {
   "base": "heavy_sightings.parquet, in_ban6 == True",
   "n": {
-    "all": 3028,
-    "dedup": 2703,
-    "strict": 729
+    "all": 1782,
+    "dedup": 1604,
+    "strict": 641
   },
-  "duplicate_boxes": 325,
-  "truck10_share": 0.129,
-  "small_box_share_lt800px": 0.39,
-  "cameras_with_sightings": 94,
+  "duplicate_boxes": 178,
+  "truck10_share": 0.149,
+  "small_box_share_lt800px": 0.267,
+  "cameras_with_sightings": 93,
   "by_hour": {
-    "6": 301,
-    "7": 376,
-    "8": 529,
-    "16": 707,
-    "17": 594,
-    "18": 388,
-    "19": 133
+    "6": 178,
+    "7": 190,
+    "8": 322,
+    "16": 450,
+    "17": 347,
+    "18": 225,
+    "19": 70
   },
   "peak_share_07_09_16_18": {
-    "all": 0.729,
-    "dedup": 0.736,
-    "strict": 0.739
+    "all": 0.735,
+    "dedup": 0.741,
+    "strict": 0.747
   },
   "cameras_for_half": {
-    "all": 20,
-    "dedup": 20,
-    "strict": 17
+    "all": 18,
+    "dedup": 17,
+    "strict": 15
   },
-  "rate_per_frame_median": 0.119,
+  "rate_per_frame_median": 0.069,
   "rate_per_frame_top": {
-    "11": 0.951,
-    "75": 0.644,
-    "68": 0.619,
-    "26": 0.556,
-    "32": 0.444,
-    "1112": 0.396
+    "26": 0.567,
+    "11": 0.524,
+    "75": 0.521,
+    "188": 0.395,
+    "68": 0.333,
+    "112": 0.243
   },
   "weekday_over_weekend_p10_p90": [
-    1.3,
-    1.77
+    1.27,
+    2.04
   ],
   "tier1": [
     11,
     26,
+    36,
     68,
     75,
+    112,
     119,
-    1112
+    188
   ],
   "top_cameras": [
     {
-      "camera_id": 11,
-      "all": 176,
-      "dedup": 146,
-      "strict": 40,
-      "rank_strict": 2,
-      "peak_hours": "08:00 (39), 16:00 (37)"
+      "camera_id": 26,
+      "all": 106,
+      "dedup": 102,
+      "strict": 51,
+      "rank_strict": 1,
+      "peak_hours": "16:00 (38), 08:00 (22)"
     },
     {
       "camera_id": 75,
-      "all": 121,
-      "dedup": 109,
-      "strict": 28,
-      "rank_strict": 5,
-      "peak_hours": "17:00 (34), 16:00 (32)"
-    },
-    {
-      "camera_id": 68,
-      "all": 117,
-      "dedup": 107,
+      "all": 98,
+      "dedup": 84,
       "strict": 34,
-      "rank_strict": 4,
-      "peak_hours": "08:00 (30), 16:00 (22)"
+      "rank_strict": 2,
+      "peak_hours": "16:00 (30), 08:00 (19)"
     },
     {
-      "camera_id": 26,
-      "all": 104,
-      "dedup": 91,
-      "strict": 36,
+      "camera_id": 11,
+      "all": 97,
+      "dedup": 86,
+      "strict": 33,
       "rank_strict": 3,
-      "peak_hours": "16:00 (36), 17:00 (21)"
-    },
-    {
-      "camera_id": 32,
-      "all": 84,
-      "dedup": 71,
-      "strict": 14,
-      "rank_strict": 13,
-      "peak_hours": "08:00 (21), 16:00 (19)"
+      "peak_hours": "08:00 (35), 16:00 (20)"
     },
     {
       "camera_id": 188,
       "all": 75,
-      "dedup": 63,
+      "dedup": 64,
       "strict": 15,
-      "rank_strict": 11,
-      "peak_hours": "16:00 (32), 18:00 (18)"
+      "rank_strict": 10,
+      "peak_hours": "16:00 (28), 18:00 (19)"
     },
     {
-      "camera_id": 1112,
-      "all": 74,
-      "dedup": 70,
-      "strict": 26,
+      "camera_id": 68,
+      "all": 63,
+      "dedup": 57,
+      "strict": 25,
+      "rank_strict": 4,
+      "peak_hours": "18:00 (17), 08:00 (15)"
+    },
+    {
+      "camera_id": 112,
+      "all": 46,
+      "dedup": 42,
+      "strict": 21,
       "rank_strict": 6,
-      "peak_hours": "16:00 (26), 17:00 (14)"
+      "peak_hours": "17:00 (14), 16:00 (9)"
+    },
+    {
+      "camera_id": 32,
+      "all": 45,
+      "dedup": 40,
+      "strict": 14,
+      "rank_strict": 11,
+      "peak_hours": "16:00 (13), 08:00 (9)"
     },
     {
       "camera_id": 119,
-      "all": 72,
-      "dedup": 68,
-      "strict": 42,
-      "rank_strict": 1,
-      "peak_hours": "17:00 (24), 16:00 (19)"
+      "all": 44,
+      "dedup": 42,
+      "strict": 25,
+      "rank_strict": 4,
+      "peak_hours": "16:00 (14), 17:00 (11)"
     },
     {
-      "camera_id": 219,
-      "all": 71,
-      "dedup": 64,
-      "strict": 3,
-      "rank_strict": 61,
-      "peak_hours": "18:00 (23), 17:00 (15)"
+      "camera_id": 1103,
+      "all": 39,
+      "dedup": 34,
+      "strict": 13,
+      "rank_strict": 13,
+      "peak_hours": "17:00 (11), 06:00 (10)"
+    },
+    {
+      "camera_id": 36,
+      "all": 36,
+      "dedup": 36,
+      "strict": 18,
+      "rank_strict": 8,
+      "peak_hours": "07:00 (9), 17:00 (7)"
+    },
+    {
+      "camera_id": 1060,
+      "all": 36,
+      "dedup": 31,
+      "strict": 19,
+      "rank_strict": 7,
+      "peak_hours": "16:00 (13), 18:00 (11)"
     },
     {
       "camera_id": 256,
-      "all": 68,
-      "dedup": 55,
+      "all": 35,
+      "dedup": 31,
       "strict": 12,
-      "rank_strict": 18,
-      "peak_hours": "08:00 (19), 16:00 (18)"
-    },
-    {
-      "camera_id": 250,
-      "all": 67,
-      "dedup": 54,
-      "strict": 9,
-      "rank_strict": 28,
-      "peak_hours": "16:00 (19), 18:00 (14)"
-    },
-    {
-      "camera_id": 1408,
-      "all": 66,
-      "dedup": 57,
-      "strict": 15,
-      "rank_strict": 11,
-      "peak_hours": "17:00 (24), 16:00 (14)"
+      "rank_strict": 14,
+      "peak_hours": "16:00 (19), 08:00 (5)"
     }
   ],
   "evidence_read": {
-    "real_truck": 34,
-    "uncertain": 11,
-    "sedan": 2,
-    "roadside_object": 1,
-    "van": 1
+    "real_truck": 44,
+    "uncertain": 4
   },
   "evidence_p_mean_by_yolo_cls": {
-    "bus": 0.8700000047683716,
-    "car": 0.8299999833106995,
-    "truck": 0.8799999952316284
+    "bus": 0.8999999761581421,
+    "car": 0.8899999856948853,
+    "truck": 0.9100000262260437
   },
-  "bus_counted_heavy": 709
+  "bus_counted_heavy": 398
 }

@@ -6,7 +6,7 @@ set -euo pipefail
 TAG=models-v1
 BASE=https://github.com/fifaak/dsde-proj-fifa/releases/download/$TAG
 cd "$(dirname "$0")"
-FILES="truck_clipvitb.pt yolo11s.pt yolo11s_nonms.mlpackage.zip clip_ViT-B-16.mlpackage.zip"
+FILES="yolo11s.pt yolo11s_nonms.mlpackage.zip clip_ViT-B-16.mlpackage.zip"
 [ "${1:-}" = "--data" ] && FILES="$FILES cctv_images.zip"
 curl -fsSL -o SHA256SUMS "$BASE/SHA256SUMS"
 for f in $FILES; do

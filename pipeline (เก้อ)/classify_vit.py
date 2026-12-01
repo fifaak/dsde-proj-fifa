@@ -1,4 +1,4 @@
-"""Stage 3 (current): classify candidate boxes with the fine-tuned CLIP ViT-B/16 (DataComp-XL) crop classifier.
+"""Stage 3 (SUPERSEDED by classify_dino.py; kept for reference): classify candidate boxes with the fine-tuned CLIP ViT-B/16 (DataComp-XL) crop classifier.
 
 Model: vit_base_patch16_clip_224.datacompxl fine-tuned end-to-end on a CUDA GPU (modeling (พัท)/train_gpu.py) with
 Thai-vehicles crops degraded to CCTV quality + our 450 hand labels. Holdout (90 of our labels, same split for all

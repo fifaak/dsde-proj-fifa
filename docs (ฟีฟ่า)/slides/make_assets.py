@@ -18,7 +18,7 @@ from PIL import Image, ImageDraw, ImageFont
 IMG = Path(__file__).parent / "img"
 FONT = "/System/Library/Fonts/SukhumvitSet.ttc"
 RED, BLUE, GREY, INK, MUTED, GRID, SURFACE = "#e5484d", "#2a78d6", "#c9cbd3", "#1c2024", "#60646c", "#e8e8ec", "#fcfcfd"
-TIER1 = [11, 75, 68, 26, 119, 1112]
+TIER1 = [11, 26, 36, 68, 75, 112, 119, 188]
 plt.rcParams.update({
     "font.family": ["Sukhumvit Set", "Thonburi", "DejaVu Sans"], "font.size": 16, "text.color": INK,
     "axes.labelcolor": MUTED, "xtick.color": MUTED, "ytick.color": MUTED, "axes.edgecolor": GRID,
@@ -159,8 +159,8 @@ def camera_map(tier=False):
         ax.scatter(g.x, g.y, s=8 + g.ban_sightings * 1.4, color="#f2a1a3", alpha=0.6, lw=0)
         t = g[g.camera_id.isin(TIER1)]
         ax.scatter(t.x, t.y, s=60 + t.ban_sightings * 1.6, color=RED, edgecolor="white", lw=1.5, zorder=3)
-        t = t.assign(lbl=t.camera_id.astype(str)).replace({"lbl": {"119": "119/1112"}})
-        for r in t[t.camera_id != 1112].itertuples():                # 119 and 1112 share one junction
+        t = t.assign(lbl=t.camera_id.astype(str))
+        for r in t.itertuples():
             ax.annotate(r.lbl, (r.x, r.y), xytext=(8, 6), textcoords="offset points", color="white",
                         fontsize=15, fontweight="bold")
     else:
@@ -215,14 +215,13 @@ def detection_example(v):
 
 
 def crops_by_class():
-    """Slide 7: real labelled crops per class - what the classifier has to tell apart (2 x 2 class blocks)."""
-    lab = pd.read_csv("modeling (พัท)/labels/labels.csv")
-    names = {"heavy": "รถหนัก · heavy", "light": "รถเล็ก / กระบะ / ตู้ · light", "bus": "รถบัส · bus",
-             "other": "อื่นๆ · other"}
+    """Slide 8: real labelled crops per class from the 500-crop set (eval500) - what the classifier has to tell apart."""
+    lab = pd.read_csv("modeling (พัท)/eval500/sample.csv").merge(pd.read_csv("modeling (พัท)/eval500/labels_sonnet.csv"), on="id")
+    names = {"H": "รถหนัก · heavy", "L": "รถเล็ก / กระบะ / ตู้ · light", "B": "รถบัส · bus", "O": "อื่นๆ · other"}
     rng = np.random.default_rng(7)
     blocks = []
-    for cls in ["heavy", "light", "bus", "other"]:
-        sub = lab[(lab.y4 == cls) & ((lab.y2 - lab.y1) >= 48)]
+    for cls in ["H", "L", "B", "O"]:
+        sub = lab[(lab.label == cls) & ((lab.y2 - lab.y1) >= 48)]
         pick = sub.iloc[rng.choice(len(sub), 5, replace=False)]
         tiles = []
         for r in pick.itertuples():
@@ -237,11 +236,26 @@ def crops_by_class():
             tiles.append(sq.resize((180, 180), Image.BICUBIC))
         strip = grid(tiles, 5, gap=8)
         blk = Image.new("RGB", (strip.width, strip.height + 56), SURFACE)
-        ImageDraw.Draw(blk).text((0, 4), names[cls], fill=(229, 72, 77) if cls == "heavy" else (28, 32, 36),
-                                 font=font(36))
+        ImageDraw.Draw(blk).text((0, 4), names[cls], fill=(229, 72, 77) if cls == "H" else (28, 32, 36), font=font(36))
         blk.paste(strip, (0, 56))
         blocks.append(blk)
     grid(blocks, 2, gap=48).save(IMG / "real_crops.png")
+
+
+def wrong_example():
+    """Slide 14: the highest-scoring WRONG reported violation of the 150-crop sample, in the evidence-image style."""
+    import sys
+    sys.path.insert(0, str(Path(__file__).parents[2] / "modeling (พัท)" / "eval150"))
+    import labels_lists as LL
+    s = pd.read_csv("modeling (พัท)/eval150/sample.csv")
+    s["label"] = [("H" if i in LL.H else "B" if i in LL.B else "O" if i in LL.O else "U" if i in LL.U else "L") for i in s.id]
+    r = s[s.label.isin(["L", "B", "O"])].sort_values("p_heavy", ascending=False).iloc[0]
+    S = 2
+    im = Image.open(r.path).convert("RGB").resize((352 * S, 288 * S), Image.BICUBIC)
+    d = ImageDraw.Draw(im)
+    d.rectangle([r.x1 * S, r.y1 * S, r.x2 * S, r.y2 * S], outline=(229, 72, 77), width=3)
+    im = caption(im, f"กล้อง {r.camera_id} · {pd.Timestamp(r.timestamp):%d/%m %H:%M} · p = {r.p_heavy:.2f} แต่เป็นรถเล็ก", 24)
+    im.save(IMG / "wrong_example.jpg", quality=90)
 
 
 def limits(c):
@@ -253,10 +267,17 @@ def limits(c):
     d.rectangle([tiny.x1 - 2, tiny.y1 - 2, tiny.x2 + 2, tiny.y2 + 2], outline=(229, 72, 77), width=2)
     small = caption(im.resize((528, 432), Image.BICUBIC), f"รถหนักไกล สูงแค่ {int(tiny.y2 - tiny.y1)} px")
     night = c[(c.hour >= 20) & ~c.very_dark].sample(1, random_state=5).iloc[0]
-    van = Image.open("insights (ม่อน)/evidence/cam256_20260828_0836.jpg").convert("RGB")
-    van = van.crop((0, 62, van.width, van.height)).resize((528, 432), Image.BICUBIC)
+    import sys
+    sys.path.insert(0, str(Path(__file__).parents[2] / "modeling (พัท)" / "eval150"))
+    import labels_lists as LL
+    e = pd.read_csv("modeling (พัท)/eval150/sample.csv")
+    e["label"] = [("H" if i in LL.H else "B" if i in LL.B else "O" if i in LL.O else "U" if i in LL.U else "L") for i in e.id]
+    r = e[e.label == "L"].sort_values("p_heavy", ascending=False).iloc[0]
+    im2 = Image.open(r.path).convert("RGB")
+    ImageDraw.Draw(im2).rectangle([r.x1 - 2, r.y1 - 2, r.x2 + 2, r.y2 + 2], outline=(229, 72, 77), width=2)
+    van = im2.resize((528, 432), Image.BICUBIC)
     grid([small, caption(frame(night.path), "กลางคืน · ไฟหน้ารถจ้า"),
-          caption(van, "รถตู้ ถูกนับเป็นรถหนัก (p = 1.00)")], 3).save(IMG / "real_limits.jpg", quality=88)
+          caption(van, f"รถเล็กถูกนับเป็นรถหนัก (p = {r.p_heavy:.2f})")], 3).save(IMG / "real_limits.jpg", quality=88)
 
 
 if __name__ == "__main__":
@@ -271,4 +292,5 @@ if __name__ == "__main__":
     detection_example(None)
     crops_by_class()
     limits(c)
+    wrong_example()
     print("assets ->", IMG)
