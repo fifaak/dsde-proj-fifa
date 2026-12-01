@@ -72,22 +72,36 @@
   .s:not(.title)::after { content: counter(page); position: absolute; right: 112px; top: 56px; font-size: 22px;
          color: var(--muted); }
   .s .foot { right: 112px; }
+  .s:not(.title)::before { content: ""; position: absolute; right: 150px; top: 52px; width: 34px; height: 34px;
+         background: url(img/logo.svg) center/contain no-repeat; }
+  .hero { display: grid; grid-template-columns: 1fr 760px; gap: 72px; align-items: center; height: 100%; }
+  .hero img.map { width: 760px; border-radius: 20px; box-shadow: 0 0 0 1px #2c3036; }
+  .hero .team { grid-template-columns: repeat(3, 1fr); row-gap: 28px; }
+  .brand { display: flex; align-items: center; gap: 18px; margin-bottom: 36px; }
+  .brand img { width: 64px; height: 64px; }
+  .brand span { font-size: 24px; font-weight: 600; color: #b9bbc6; letter-spacing: .02em; }
+  .qr { background: #fff; border-radius: 18px; padding: 18px; width: 300px; }
 </style>
 </head>
 <body>
 
 <!-- 1 -->
 <section class="s title">
-  <div class="kicker">2110403 DSDE-CEDT · Bangkok CCTV Image Analysis</div>
-  <h1>ใช้กล้อง CCTV ที่มีอยู่<br>ตรวจรถบรรทุกฝ่าฝืนเวลาห้ามในกรุงเทพฯ</h1>
-  <div class="sub">61,319 ภาพ · 100 กล้อง · 25–31 สิงหาคม 2569</div>
-  <div class="team">
-    <div><b>ฟีฟ่า</b><span>PM</span></div>
-    <div><b>เพา</b><span>Web scraping</span></div>
-    <div><b>เก้อ</b><span>Data engineering</span></div>
-    <div><b>พัท</b><span>Data science</span></div>
-    <div><b>เต้</b><span>BI dashboard</span></div>
-    <div><b>ม่อน</b><span>Insights</span></div>
+  <div class="hero">
+    <div>
+      <div class="brand"><img src="img/logo.svg" alt=""><span>2110403 DSDE-CEDT · Bangkok CCTV Image Analysis</span></div>
+      <h1 style="font-size:66px">ใช้กล้อง CCTV ที่มีอยู่<br>ตรวจรถบรรทุกฝ่าฝืน<br>เวลาห้ามในกรุงเทพฯ</h1>
+      <div class="sub" style="margin-bottom:64px">61,319 ภาพ · 100 กล้อง · 25–31 สิงหาคม 2569</div>
+      <div class="team">
+        <div><b>ฟีฟ่า</b><span>PM</span></div>
+        <div><b>เพา</b><span>Web scraping</span></div>
+        <div><b>เก้อ</b><span>Data engineering</span></div>
+        <div><b>พัท</b><span>Data science</span></div>
+        <div><b>เต้</b><span>BI dashboard</span></div>
+        <div><b>ม่อน</b><span>Insights</span></div>
+      </div>
+    </div>
+    <img class="map" src="img/zone_map.jpg" alt="แผนที่เขตห้ามและจุดที่พบรถบรรทุก">
   </div>
 </section>
 
@@ -405,10 +419,18 @@
 
 <!-- 17 -->
 <section class="s title">
-  <div class="kicker">สรุป</div>
-  <h1 style="font-size:64px">CCTV ที่มีอยู่ชี้ได้ว่าควรตรวจ<br>ที่ไหน เมื่อไหร่ แต่ยังลงโทษรายคันไม่ได้</h1>
-  <div class="sub" style="margin-bottom:40px">3,028 ครั้งที่พบ · 73% ใน 4 ชั่วโมง · 20 กล้องได้ครึ่งหนึ่ง · ไม่เห็นผลชัดของช่วงห้าม</div>
-  <p style="font-size:28px;color:#b9bbc6">Code: github.com/fifaak/dsde-proj-fifa<br>Model + ภาพดิบ: GitHub Release models-v1 · <code style="background:#2c3036">bash models/download.sh --data</code></p>
+  <div class="hero" style="grid-template-columns:1fr 420px">
+    <div>
+      <div class="brand"><img src="img/logo.svg" alt=""><span>สรุป</span></div>
+      <h1 style="font-size:64px">CCTV ที่มีอยู่ชี้ได้ว่าควรตรวจ<br>ที่ไหน เมื่อไหร่ แต่ยังลงโทษรายคันไม่ได้</h1>
+      <div class="sub" style="margin-bottom:48px">3,028 ครั้งที่พบ · 73% ใน 4 ชั่วโมง · 20 กล้องได้ครึ่งหนึ่ง · ไม่เห็นผลชัดของช่วงห้าม</div>
+      <p style="font-size:28px;color:#b9bbc6">Model + ภาพดิบ: GitHub Release models-v1 · <code style="background:#2c3036;color:#fff">bash models/download.sh --data</code></p>
+    </div>
+    <div style="text-align:center">
+      <img class="qr" src="img/repo_qr.svg" alt="QR ไปที่ GitHub repo">
+      <p style="font-size:24px;color:#b9bbc6;margin-top:16px;white-space:nowrap">github.com/fifaak/dsde-proj-fifa</p>
+    </div>
+  </div>
 </section>
 
 </body>

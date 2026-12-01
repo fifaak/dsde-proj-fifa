@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <rect width="120" height="120" rx="26" fill="#e5484d"/>
+  <!-- viewfinder corners -->
+  <g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 40V24h16"/><path d="M82 24h16v16"/><path d="M98 80v16H82"/><path d="M38 96H22V80"/>
+  </g>
+  <!-- truck -->
+  <g fill="#fff">
+    <rect x="31" y="47" width="36" height="24" rx="3"/>
+    <path d="M70 54h10.5l7.5 9v8H70z"/>
+  </g>
+  <g fill="#e5484d" stroke="#fff" stroke-width="5">
+    <circle cx="43" cy="74" r="6"/><circle cx="78" cy="74" r="6"/>
+  </g>
+</svg>

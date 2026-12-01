@@ -138,6 +138,19 @@ def copy_assets():
     shutil.copy("docs (ฟีฟ่า)/architecture.png", IMG / "architecture.png")
     for name in ["cam75_20260825_0625", "cam26_20260828_1745", "cam188_20260826_1831", "cam32_20260831_0645"]:
         shutil.copy(f"insights (ม่อน)/evidence/{name}.jpg", IMG / f"{name}.jpg")
+    clip = Path("data_out/truck_violations.mp4")        # last frame of the clip: zone + all sightings
+    if clip.exists():
+        import subprocess, tempfile
+        with tempfile.TemporaryDirectory() as t:
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-sseof", "-0.2", "-i", str(clip), "-frames:v", "1",
+                            f"{t}/f.png"], check=True)
+            Image.open(f"{t}/f.png").convert("RGB").crop((20, 120, 1170, 875)).save(IMG / "zone_map.jpg", quality=90)
+    try:                                                # QR to the repo for the closing slide
+        import qrcode, qrcode.image.svg
+        qrcode.make("https://github.com/fifaak/dsde-proj-fifa", image_factory=qrcode.image.svg.SvgPathImage,
+                    box_size=20, border=1).save(IMG / "repo_qr.svg")
+    except ImportError:
+        pass
     dash = Path("data_out/dashboard_map.png")       # screenshot of the Streamlit app, if present
     if dash.exists():
         im = Image.open(dash)
