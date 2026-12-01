@@ -7,7 +7,7 @@
 
 - [x] Draft findings + limitations (`README.md` in this folder)
 - [x] Headline insights, recommendations, limitations, error analysis, slide outline (`insights_README.md`)
-- [x] Insight slides drafted in `docs (ฟีฟ่า)/slides.pdf` (slides 9–16)
+- [x] Insight slides drafted in `docs (ฟีฟ่า)/slides.pdf` (slides 10–17)
 
 - [x] Figures `insights_figs/fig1..fig6` + `stats.json` and `evidence_review.csv`, reproducible with
       `python "insights (ม่อน)/make_insights.py"`
@@ -16,5 +16,5 @@
 ## Remaining
 
 - [ ] Team check of `evidence_review.csv`: fill `team_verdict` for the 11 `uncertain` rows and spot-check the 34
-      `real_truck` rows (one reviewer's read from crops), then update the counts on slide 13
-- [ ] Speaking script for the insight part of the video (slides 9–16)
+      `real_truck` rows (one reviewer's read from crops), then update the counts on slide 14
+- [ ] Speaking script for the insight part of the video (slides 10–17)

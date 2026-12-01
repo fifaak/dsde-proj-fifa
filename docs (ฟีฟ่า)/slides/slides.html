@@ -145,6 +145,7 @@
   figure.shot img { width: 100%; border-radius: 14px; }
   figure.shot figcaption { font-size: 22px; color: var(--muted); margin-top: 10px; }
   .s .kicker { margin-bottom: 6px; }
+  table.tight code { font-size: .78em; }
 </style>
 </head>
 <body>
@@ -178,12 +179,13 @@
   <p class="takeaway">รถบรรทุกถูกห้ามวิ่งในเมืองชั่วโมงเร่งด่วน แต่ไม่มีใครรู้ว่าฝ่าฝืนที่ไหน เมื่อไหร่</p>
   <div class="row">
     <div class="col">
-      <h2><img class="ic" src="img/icons/clock.svg" alt="">Truck-ban rules (วันธรรมดา ในเขตวงแหวนรัชดาภิเษก)</h2>
+      <h2><img class="ic" src="img/icons/clock.svg" alt="">Truck-ban rules (วันธรรมดา)</h2>
       <table class="tight">
         <tr><th>ประเภท</th><th>ช่วงห้าม</th></tr>
-        <tr><td>6 ล้อ</td><td>06:00–09:00 และ 16:00–20:00</td></tr>
-        <tr><td>10 ล้อขึ้นไป</td><td>06:00–10:00 และ 15:00–21:00</td></tr>
+        <tr class="pick"><td>6 ล้อ ← เกณฑ์หลัก</td><td>06:00–09:00 และ 16:00–20:00</td></tr>
+        <tr><td>10 ล้อขึ้นไป</td><td>06:00–21:00 ในเขตวงแหวนชั้นใน <span class="muted">(ถนนวงแหวนผ่อนผัน 10–15 น.)</span></td></tr>
       </table>
+      <p class="cap">ที่มา: 6 ล้อ ประกาศทางพิเศษ (ราชกิจจาฯ) · 10 ล้อ สนข. แผน 2569–2580 · แยก 6/10 ล้อจากภาพไม่ได้ จึงใช้เกณฑ์ 6 ล้อ</p>
       <h2 style="margin-top:30px"><img class="ic" src="img/icons/target.svg" alt="">Research questions</h2>
       <ul class="small">
         <li>ภาพ CCTV ความละเอียดต่ำ <b>ตรวจรถบรรทุกได้แค่ไหน</b></li>
@@ -228,15 +230,15 @@
   <div class="kicker">Required task · Web scraping</div>
   <h1 class="kw">External Data Collection</h1>
   <p class="takeaway">4 แหล่งภายนอก ทุกแหล่งมีสคริปต์รันซ้ำได้ และเชื่อมกับภาพด้วย camera_id + ชั่วโมง</p>
-  <table class="tight">
+  <table class="tight" style="font-size:23px">
     <tr><th>แหล่ง</th><th>วิธีเก็บ</th><th>ได้อะไร</th><th>ไฟล์</th></tr>
-    <tr><td>OSM Nominatim</td><td>API ค้นชื่อแยก 1 req/วินาที + cache</td><td>พิกัดกล้อง, ขอบเขตวงแหวน</td><td><code>cameras_geo.csv</code></td></tr>
-    <tr><td>Open-Meteo (ECMWF IFS)</td><td>Historical API ตามพิกัดกล้อง</td><td>ฝน อุณหภูมิ เมฆ รายชั่วโมง</td><td><code>rain_hourly.csv</code></td></tr>
+    <tr><td>OSM Nominatim</td><td>API ค้นชื่อแยกบนวงแหวน 1 req/วินาที + cache</td><td>ขอบเขตเขตห้าม (polygon)</td><td><code>ban_zone.geojson</code></td></tr>
+    <tr><td>Open-Meteo (ECMWF IFS)</td><td>Historical API ตามพิกัดกล้อง</td><td>ฝน อุณหภูมิ เมฆ รายชั่วโมง</td><td><code>rain_hourly.csv</code> <code>weather_hourly.csv</code></td></tr>
     <tr><td>OpenStreetMap (BBBike)</td><td>GeoJSON 62 MB วัดระยะถึงถนน</td><td>ชื่อถนนใกล้กล้อง ≤100 ม.</td><td><code>cameras.csv</code></td></tr>
     <tr><td>สนข. + ราชกิจจาฯ</td><td>PDF → <code>pypdf</code> + ตรวจ SHA-256</td><td>กฎห้าม: พื้นที่ เวลา ประเภทรถ</td><td><code>truck_rules.csv</code></td></tr>
   </table>
-  <div class="row" style="margin-top:22px">
-    <div class="col"><div class="fig"><img src="img/real_map_cameras.png" alt="" style="border-radius:12px"></div><p class="cap">พิกัดกล้อง 100 จุด + ขอบเขตห้ามที่สร้างจากจุดบนวงแหวน (Nominatim)</p></div>
+  <div class="row" style="margin-top:16px;flex:1 1 380px">
+    <div class="col"><div class="fig"><img src="img/real_map_cameras.png" alt="" style="border-radius:12px"></div><p class="cap">กล้อง 100 จุด (พิกัดจากข้อมูลวิชา) + ขอบเขตห้ามจากจุดบนวงแหวน (Nominatim)</p></div>
     <div class="col"><div class="fig"><img src="img/real_rain_week.png" alt=""></div><p class="cap">ฝนรายชั่วโมงทั้งสัปดาห์ (Open-Meteo)</p></div>
   </div>
 </section>
@@ -321,8 +323,9 @@
     <div class="col" style="justify-content:center">
       <ul class="small">
         <li>เย็นมากกว่าเช้า: 16 น. สูงสุด 707 ครั้ง</li>
+        <li>นิ่ง: ตัดกรอบซ้อน / นับแบบเข้ม ยังได้ 74%</li>
         <li>ชั่วโมงแรกของช่วงห้ามเย็นยังเจอเกือบเท่า 15 น. ที่ยังไม่ห้าม</li>
-        <li>19 น. ต่ำ ส่วนหนึ่งเพราะภาพมืด</li>
+        <li>19 น. ลดลงมาก: รถน้อยลงหรือภาพมืดจนจับไม่ได้ ยังแยกสองสาเหตุไม่ได้</li>
       </ul>
     </div>
   </div>
@@ -453,7 +456,7 @@
     <div class="col"><ul class="small">
       <li>ขอบเขตห้ามเป็นค่าประมาณจากวงแหวนรัชดาภิเษก</li>
       <li>รถที่ได้รับยกเว้นตามประกาศ แยกไม่ได้จากภาพ</li>
-      <li>ภาพ evidence คัดจากกล้องอันดับต้น ไม่ใช่สุ่ม</li>
+      <li>ช่วงห้าม 6 ล้อมาจากประกาศทางพิเศษ ไม่ใช่ประกาศระดับพื้นที่</li>
     </ul></div>
   </div>
 </section>

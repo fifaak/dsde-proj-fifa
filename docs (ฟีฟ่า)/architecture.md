@@ -6,7 +6,7 @@ How the four required components and web scraping connect. Boxes are folders; ar
 ```mermaid
 flowchart LR
     subgraph S["scraping (เพา)/ · web scraping"]
-        S1[geocode_cameras.py<br/>OSM Nominatim]
+        S1[geocode_cameras.py<br/>OSM Nominatim: ring-road points]
         S2[build_ban_zone.py<br/>ring-road zone]
         S3[weather_hourly.csv + rain_hourly.csv<br/>Open-Meteo ECMWF]
         S4[truck_rules.csv<br/>สนข. + ราชกิจจานุเบกษา]
