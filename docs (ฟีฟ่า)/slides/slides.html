@@ -154,6 +154,11 @@
          padding: 10px 22px; margin-top: 16px; font-size: 28px; }
   .math .katex-display { margin: 6px 0; }
   .math .note { font-size: 19px; color: var(--muted); }
+  .chips { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+  .chips span { display: flex; align-items: center; gap: 10px; background: #fff; border: 2px solid var(--faint);
+         border-radius: 999px; padding: 8px 18px; font-size: 22px; color: var(--muted); }
+  .chips span b { color: var(--ink); font-size: 24px; }
+  .chips img { width: 24px; height: 24px; }
 </style>
 </head>
 <body>
@@ -212,13 +217,14 @@
   <div class="kicker">ข้อมูล</div>
   <h1 class="kw">Dataset Overview</h1>
   <p class="takeaway">ภาพนิ่งจากกล้องจราจร กทม. 100 จุด ทุก ~10 นาที ตลอด 1 สัปดาห์</p>
-  <div class="cards mini">
-    <div class="card"><img class="ci" src="img/icons/camera.svg" alt=""><b>61,319</b><span>ภาพ · 352×288 px</span></div>
-    <div class="card"><img class="ci" src="img/icons/map-pin.svg" alt=""><b>100</b><span>กล้อง · 94 ในเขตห้าม</span></div>
-    <div class="card"><img class="ci" src="img/icons/clock.svg" alt=""><b>7 วัน</b><span>25–31 ส.ค. · ธรรมดา 5 · หยุด 2</span></div>
-    <div class="card"><img class="ci" src="img/icons/gauge.svg" alt=""><b>06–21 น.</b><span>~1 ภาพ / 10 นาที / กล้อง</span></div>
+  <div class="chips">
+    <span><img src="img/icons/camera.svg" alt=""><b>61,319</b> ภาพ · 352×288 px</span>
+    <span><img src="img/icons/map-pin.svg" alt=""><b>100</b> กล้อง · 94 ในเขตห้าม</span>
+    <span><img src="img/icons/clock.svg" alt=""><b>7 วัน</b> 25–31 ส.ค. · ธรรมดา 5 · หยุด 2</span>
+    <span><img src="img/icons/gauge.svg" alt=""><b>06–21 น.</b> ~1 ภาพ / 10 นาที / กล้อง</span>
   </div>
   <div class="fig"><img src="img/real_samples.jpg" alt="sample frames" style="border-radius:12px"></div>
+  <p class="cap" style="text-align:center">แถวบน–กลาง: กล้องต่างจุด ต่างชั่วโมง 06–19 น. · แถวล่าง: กรณียากที่ EDA เจอ</p>
 </section>
 
 <!-- 3b -->

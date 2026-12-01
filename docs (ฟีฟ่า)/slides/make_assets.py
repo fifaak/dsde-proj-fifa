@@ -56,23 +56,25 @@ def frame(path, size=(528, 432)):
 
 
 def samples(c, ctx):
-    """Slide 3: what the data looks like, incl. the hard cases EDA found."""
+    """Slide 3: what the data looks like - 12 normal frames (different cameras and hours) + 6 hard cases."""
     rng = np.random.default_rng(3)
-    ok = c[~(c.very_dark | c.blurry | c.stale_repeat | c.system_outage)]
+    ok = c[~(c.very_dark | c.blurry | c.stale_repeat | c.system_outage)].copy()
+    ok["ts"] = pd.to_datetime(ok.timestamp)
+    tiles, used = [], set()
+    for hr in [6, 7, 8, 9, 11, 12, 14, 15, 16, 17, 18, 19]:     # one camera per hour, never repeated
+        pool = ok[(ok.hour == hr) & ~ok.camera_id.isin(used)]
+        r = pool.iloc[rng.integers(len(pool))]
+        used.add(r.camera_id)
+        tiles.append(caption(frame(r.path), f"{r.ts:%H:%M} · กล้อง {r.camera_id}"))
     wet = ctx[ctx.rain_mm >= 3][["camera_id", "date", "hour"]]
     rainy = ok.merge(wet, on=["camera_id", "date", "hour"])
-    picks = [
-        (ok[(ok.hour == 8) & (ok.camera_id == 75)], "เช้าเร่งด่วน 08:00"),
-        (ok[(ok.hour == 12) & (ok.camera_id == 26)], "กลางวัน 12:00"),
-        (ok[(ok.hour == 17) & (ok.camera_id == 68)], "เย็นเร่งด่วน 17:00"),
-        (ok[ok.hour >= 20], "กลางคืน · ไฟจ้า"),
-        (rainy, "ฝนตก · ถนนเปียก"),
-        (c[c.very_dark], "ภาพมืดผิดปกติ"),
-        (c[c.blurry], "ภาพเบลอ"),
-        (c[c.stale_repeat], "ภาพค้างซ้ำ"),
-    ]
-    tiles = [caption(frame(df.iloc[rng.integers(len(df))].path), txt) for df, txt in picks]
-    grid(tiles, 4).save(IMG / "real_samples.jpg", quality=88)
+    hard = [(ok[ok.hour >= 20], "กลางคืน · ไฟจ้า"), (ok[(ok.hour >= 19) & (ok.hour < 20)], "พลบค่ำ"),
+            (rainy, "ฝนตก · ถนนเปียก"), (c[c.very_dark], "มืดผิดปกติ"), (c[c.blurry], "ภาพเบลอ"),
+            (c[c.stale_repeat], "ภาพค้างซ้ำ")]
+    for df, txt in hard:
+        r = df.iloc[rng.integers(len(df))]
+        tiles.append(caption(frame(r.path), txt))
+    grid(tiles, 6, gap=8).save(IMG / "real_samples.jpg", quality=86)
 
 
 def coverage(c):
