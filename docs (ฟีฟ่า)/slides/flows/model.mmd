@@ -1,0 +1,10 @@
+flowchart LR
+  thai@{ icon: "lucide:database", form: "square", label: "<b>Thailand-vehicles-2024</b><br/>ภาพชัด 2,000 ภาพ", pos: "b", h: 50 }
+  deg@{ icon: "lucide:image", form: "square", label: "<b>ย่อให้เหมือน CCTV</b><br/>24–70 px · JPEG q20–50", pos: "b", h: 50 }
+  lab@{ icon: "lucide:users", form: "square", label: "<b>ป้ายมือของเรา</b><br/>450 กรอบ · 93 กล้อง", pos: "b", h: 50 }
+  ft@{ icon: "lucide:cpu", form: "square", label: "<b>Fine-tune CLIP ViT-B</b><br/>ทั้งโมเดล · fp16 · GPU", pos: "b", h: 50 }
+  ev@{ icon: "lucide:target", form: "square", label: "<b>ทดสอบ 90 กรอบ</b><br/>P 0.65 · R 0.69", pos: "b", h: 50 }
+  thai --> deg --> ft
+  lab -- "360 ฝึก" --> ft
+  lab -. "90 กันไว้" .-> ev
+  ft --> ev

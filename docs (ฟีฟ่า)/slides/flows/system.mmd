@@ -1,0 +1,15 @@
+flowchart LR
+  raw@{ icon: "lucide:camera", form: "square", label: "<b>ภาพ CCTV</b><br/>61,319 ภาพ", pos: "b", h: 54 }
+  clean@{ icon: "lucide:filter", form: "square", label: "<b>Cleaning</b><br/>C1 · 60,782 ภาพ", pos: "b", h: 54 }
+  det@{ icon: "lucide:scan-search", form: "square", label: "<b>YOLO11 detect</b><br/>C1 · 526,748 กรอบ", pos: "b", h: 54 }
+  cls@{ icon: "lucide:brain", form: "square", label: "<b>จำแนกรถหนัก</b><br/>C2 · 13,177 ครั้ง", pos: "b", h: 54 }
+  join@{ icon: "lucide:git-branch", form: "square", label: "<b>Join + rules</b><br/>C1 · เขต เวลา ฝน", pos: "b", h: 54 }
+  stat@{ icon: "lucide:chart-column", form: "square", label: "<b>วิเคราะห์ + DiD</b><br/>C2 · 3,028 ฝ่าฝืน", pos: "b", h: 54 }
+  dash@{ icon: "lucide:layout-dashboard", form: "square", label: "<b>Dashboard + คลิป</b><br/>C3", pos: "b", h: 54 }
+  ins@{ icon: "lucide:lightbulb", form: "square", label: "<b>Insights</b><br/>C4 · ข้อเสนอ", pos: "b", h: 54 }
+  web@{ icon: "lucide:globe", form: "square", label: "<b>Web scraping</b><br/>OSM · Open-Meteo · PDF", pos: "b", h: 54 }
+  train@{ icon: "lucide:cpu", form: "square", label: "<b>Fine-tune CLIP</b><br/>C2 · 450 ป้าย + Thai set", pos: "b", h: 54 }
+  raw --> clean --> det --> cls --> join --> stat --> ins
+  join --> dash --> ins
+  train -.-> cls
+  web -.-> join
