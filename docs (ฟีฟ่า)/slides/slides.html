@@ -159,15 +159,20 @@
          border-radius: 999px; padding: 8px 18px; font-size: 22px; color: var(--muted); }
   .chips span b { color: var(--ink); font-size: 24px; }
   .chips img { width: 24px; height: 24px; }
-  .team6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 22px; flex: 1; min-height: 0; }
-  .tm { background: #fff; border: 2px solid var(--faint); border-radius: 16px; padding: 18px 24px; display: flex; flex-direction: column; gap: 8px; }
+  .team6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 22px; flex: 1; min-height: 0; }
+  .tm { background: #fff; border: 2px solid var(--faint); border-radius: 16px; padding: 14px 22px; display: flex; flex-direction: column; gap: 5px; }
   .tmh { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; }
-  .tmh .face { width: 84px; height: 84px; border-radius: 50%; box-shadow: 0 0 0 3px var(--red); }
-  .tmh b { display: block; font-size: 38px; line-height: 1.1; }
-  .tmh span { font-size: 25px; color: var(--red); font-weight: 600; }
-  .tm p { font-size: 23.5px; line-height: 1.38; color: #3a3f44; margin: 0; }
+  .tmh .face { width: 68px; height: 68px; border-radius: 50%; box-shadow: 0 0 0 3px var(--red); }
+  .tmh b { display: block; font-size: 33px; line-height: 1.1; }
+  .tmh span { font-size: 22px; color: var(--red); font-weight: 600; }
+  .tm p { font-size: 21px; line-height: 1.33; color: #3a3f44; margin: 0; }
   .tm p em { font-style: normal; font-weight: 700; color: var(--ink); margin-right: 6px; }
   .tm p.imp { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--faint); }
+  .handoff { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; font-size: 22px; }
+  .handoff span { background: var(--red-bg); border: 2px solid #f5b9bb; border-radius: 999px; padding: 6px 18px; font-weight: 600; color: #b42318; white-space: nowrap; }
+  .handoff span.pm { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .handoff i { font-style: normal; color: var(--muted); font-size: 26px; }
+  .tm p.imp em { color: var(--red); }
 </style>
 </head>
 <body>
@@ -494,20 +499,21 @@
 <section class="s" data-topic="ทีม" data-sec="5">
   <div class="kicker">Team</div>
   <h1 class="kw">Team &amp; Contributions</h1>
-  <p class="takeaway">หกคน หกหน้าที่ แต่ละส่วนต่อกันเป็น pipeline เดียว</p>
+  <p class="takeaway">งานของแต่ละคนส่งต่อกันเป็นสายเดียว ตั้งแต่ข้อมูลจนถึงข้อเสนอ</p>
+  <div class="handoff"><span>เพา · ข้อมูลภายนอก</span><i>→</i><span>เก้อ · pipeline + join</span><i>→</i><span>พัท · วิเคราะห์ + ประเมิน</span><i>→</i><span>เต้ · dashboard</span><i>+</i><span>ม่อน · insights</span><i>→</i><span class="pm">ฟีฟ่า · รวมเป็นโปรเจกต์</span></div>
   <div class="team6">
-    <div class="tm"><div class="tmh"><img class="face" src="img/avatars/pm.svg" alt=""><div><b>ฟีฟ่า</b><span>PM · ML lead</span></div></div>
-      <p><em>หน้าที่</em> กำหนดโจทย์ รวมงานทีม สร้าง pipeline ต้นแบบ (ตรวจจับ→จำแนก) ประเมินและเปลี่ยนโมเดล สไลด์/วิดีโอ</p><p><em>Tech</em> YOLO11 · CoreML · timm DINOv2 · scikit-learn · GitHub</p><p class="imp"><em>ผลลัพธ์</em> precision ของรายการฝ่าฝืน 0.51 → 0.78 · 61k ภาพ → 1,782 ครั้งในคำสั่งเดียว</p></div>
+    <div class="tm"><div class="tmh"><img class="face" src="img/avatars/pm.svg" alt=""><div><b>ฟีฟ่า</b><span>PM · ประสานงาน</span></div></div>
+      <p><em>หน้าที่</em> ตั้งโจทย์และขอบเขต ประสานงานทุกส่วนให้ต่อกันได้ สร้างโมเดลต้นแบบตรวจจับ/จำแนกให้ทีมต่อยอด รวมเป็นสไลด์และวิดีโอ</p><p><em>Tech</em> YOLO11 · CoreML · DINOv2 · GitHub</p><p class="imp"><em>ส่งต่อ</em> รับงานทุกคนมารวมเป็นโปรเจกต์เดียว</p></div>
     <div class="tm"><div class="tmh"><img class="face" src="img/avatars/scraping.svg" alt=""><div><b>เพา</b><span>Web scraping</span></div></div>
-      <p><em>หน้าที่</em> เก็บข้อมูล 4 แหล่ง: ถนน OSM ฝนรายชั่วโมง กฎห้ามจาก PDF สนข./ราชกิจจาฯ พิกัดกล้อง</p><p><em>Tech</em> Python · pypdf · Open-Meteo API · OSM/BBBike · Nominatim</p><p class="imp"><em>ผลลัพธ์</em> ทุกกล้องมีถนน ฝน และกฎทางการ ใช้ใน join, ฝน และเขตห้าม</p></div>
+      <p><em>หน้าที่</em> เก็บข้อมูล 4 แหล่ง: ถนน OSM ฝนรายชั่วโมง กฎห้ามจาก PDF สนข./ราชกิจจาฯ ขอบเขตเขตห้าม</p><p><em>Tech</em> Python · pypdf · Open-Meteo API · OSM/BBBike · Nominatim</p><p class="imp"><em>ส่งต่อ</em> ส่งให้ เก้อ → join กับทุกกล้อง · พัท/ม่อน ใช้วิเคราะห์ฝนและถนน</p></div>
     <div class="tm"><div class="tmh"><img class="face" src="img/avatars/dataeng.svg" alt=""><div><b>เก้อ</b><span>Data engineering</span></div></div>
-      <p><em>หน้าที่</em> cleaning, validate ทุกขั้น, join ข้อมูลที่ scrape, workflow end-to-end, คู่มือติดตั้ง</p><p><em>Tech</em> Python · Prefect · pandas / pyarrow · Makefile · uv lock</p><p class="imp"><em>ผลลัพธ์</em> <code>make all</code> เดียวรันซ้ำได้ ตรวจคุณภาพทุกขั้น</p></div>
+      <p><em>หน้าที่</em> cleaning, validate ทุกขั้น, join ข้อมูลที่เพา scrape, workflow end-to-end และคู่มือติดตั้ง</p><p><em>Tech</em> Python · Prefect · pandas / pyarrow · Makefile · uv lock</p><p class="imp"><em>ส่งต่อ</em> ส่งตารางพร้อมใช้ให้ พัท เต้ ม่อน · <code>make all</code> เดียวรันซ้ำได้</p></div>
     <div class="tm"><div class="tmh"><img class="face" src="img/avatars/datasci.svg" alt=""><div><b>พัท</b><span>Data science</span></div></div>
-      <p><em>หน้าที่</em> EDA, ประเมินโมเดล (CV แยกกล้อง กลางวัน/กลางคืน), วิเคราะห์ฝนและถนน</p><p><em>Tech</em> Python · scikit-learn · PyTorch · Jupyter · matplotlib</p><p class="imp"><em>ผลลัพธ์</em> ตัวเลขประเมินที่เชื่อถือได้ พร้อมช่วงความเชื่อมั่น</p></div>
+      <p><em>หน้าที่</em> EDA, ประเมินโมเดล (CV แยกกล้อง กลางวัน/กลางคืน), วิเคราะห์ฝนและถนน</p><p><em>Tech</em> Python · scikit-learn · PyTorch · Jupyter · matplotlib</p><p class="imp"><em>ส่งต่อ</em> ส่งตัวเลขพร้อมช่วงความเชื่อมั่นให้ ม่อน และสไลด์</p></div>
     <div class="tm"><div class="tmh"><img class="face" src="img/avatars/bi.svg" alt=""><div><b>เต้</b><span>BI dashboard</span></div></div>
-      <p><em>หน้าที่</em> dashboard แผนที่/ไทม์ไลน์/ตัวกรอง, คลิป time-lapse, สคริปต์ demo</p><p><em>Tech</em> Streamlit · Plotly · pandas · matplotlib · ffmpeg</p><p class="imp"><em>ผลลัพธ์</em> เจ้าหน้าที่เลือกกล้อง วัน เวลา เองได้ + คลิป 40 วินาที</p></div>
+      <p><em>หน้าที่</em> dashboard แผนที่/ไทม์ไลน์/ตัวกรอง จากตารางของเก้อ, คลิป time-lapse, สคริปต์ demo</p><p><em>Tech</em> Streamlit · Plotly · pandas · matplotlib · ffmpeg</p><p class="imp"><em>ส่งต่อ</em> ให้เจ้าหน้าที่เลือกกล้อง วัน เวลา เองได้ · คลิป 40 วินาทีสำหรับวิดีโอ</p></div>
     <div class="tm"><div class="tmh"><img class="face" src="img/avatars/insights.svg" alt=""><div><b>ม่อน</b><span>Insights</span></div></div>
-      <p><em>หน้าที่</em> สรุป insight, จัด Tier กล้อง, ตรวจภาพหลักฐาน, ข้อเสนอเชิงปฏิบัติ, สรุปเคส (PDF)</p><p><em>Tech</em> pandas · matplotlib · Markdown · ตรวจภาพ</p><p class="imp"><em>ผลลัพธ์</em> ข้อเสนอที่ลงมือได้: 8 กล้อง Tier 1, 07–09 และ 16–18 น.</p></div>
+      <p><em>หน้าที่</em> สรุป insight จากผลของพัทและ dashboard, จัด Tier กล้อง, ตรวจภาพหลักฐาน, ข้อเสนอเชิงปฏิบัติ</p><p><em>Tech</em> pandas · matplotlib · Markdown · ตรวจภาพ</p><p class="imp"><em>ส่งต่อ</em> ข้อเสนอที่ลงมือได้: 8 กล้อง Tier 1, 07–09 และ 16–18 น.</p></div>
   </div>
 </section>
 
