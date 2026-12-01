@@ -12,6 +12,7 @@ const browser = await puppeteer.launch({ executablePath: chrome, args: ['--no-sa
 const page = await browser.newPage();
 await page.setViewport({ width: 1920, height: 1080 });
 await page.goto(pathToFileURL(path.join(here, 'slides.html')).href, { waitUntil: 'networkidle0', timeout: 60000 });
+await page.waitForFunction(() => document.querySelectorAll('.katex').length > 0, { timeout: 30000 });  // KaTeX done
 await page.evaluate(() => document.fonts.ready);
 await page.addStyleTag({ content: 'body{background:#fff}.s{margin:0!important}' });
 await page.pdf({ path: path.join(here, '..', 'slides.pdf'), width: '1920px', height: '1080px', printBackground: true });

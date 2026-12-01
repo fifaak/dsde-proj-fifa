@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <title>TruckLens</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
 <style>
   @page { size: 1920px 1080px; margin: 0; }
   :root { --ink:#1c2024; --muted:#60646c; --faint:#e8e8ec; --red:#e5484d; --red-bg:#feebec; --bg:#fcfcfd; --card:#ffffff; }
@@ -146,6 +150,10 @@
   figure.shot figcaption { font-size: 22px; color: var(--muted); margin-top: 10px; }
   .s .kicker { margin-bottom: 6px; }
   table.tight code { font-size: .78em; }
+  .math { background: #fff; border: 2px solid var(--faint); border-left: 6px solid var(--red); border-radius: 12px;
+         padding: 10px 22px; margin-top: 16px; font-size: 28px; }
+  .math .katex-display { margin: 6px 0; }
+  .math .note { font-size: 19px; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -288,7 +296,8 @@
   <p class="takeaway">YOLO เรียกกระบะและรถตู้ว่า “truck” ด้วย จึงต้องมีตัวแยกรถหนักอีกชั้น</p>
   <div class="fig" style="flex:0 0 300px;margin-bottom:18px"><img src="img/flow_model.png" alt="model training flow"></div>
   <div class="fig"><img src="img/real_crops.png" alt="labelled crops by class"></div>
-  <p class="cap" style="text-align:center">ตัวอย่างกรอบจริงจากชุดป้ายมือ 450 กรอบ แยก 4 คลาส</p>
+  <p class="cap" style="text-align:center">ตัวอย่างกรอบจริงจากชุดป้ายมือ 450 กรอบ แยก 4 คลาส ·
+    กฎตัดสิน \(\hat{y}=\text{heavy} \iff p_{\text{heavy}}=\operatorname{softmax}(f_\theta(x))_{\text{heavy}} \ge 0.6\)</p>
 </section>
 
 <!-- 8 -->
@@ -307,6 +316,10 @@
         <tr><td>CLIP / DINOv2 linear probe</td><td>0.64</td><td>0.55</td></tr>
         <tr class="pick"><td>CLIP ViT-B/16 fine-tuned ← ใช้</td><td>0.65</td><td>0.69</td></tr>
       </table>
+      <div class="math">
+        $$\begin{aligned}\text{Precision}&=\frac{TP}{TP+FP}=\frac{20}{20+11}=0.65\\[4pt]\text{Recall}&=\frac{TP}{TP+FN}=\frac{20}{20+9}=0.69\end{aligned}$$
+        <div class="note">TP = ทายว่าเป็นรถหนักและใช่ · FP = ทายว่าใช่แต่ไม่ใช่ · FN = รถหนักที่พลาด (holdout มีรถหนัก 29)</div>
+      </div>
       <p class="cap">5-fold แยกกล้อง (CLIP + linear): accuracy 61.6% · heavy P 58% / R 67%</p>
     </div>
     <div class="col"><div class="fig"><img src="img/real_errors.png" alt="correct vs wrong examples"></div><p class="cap">บน: จับถูก · ล่าง: ความมั่นใจ ≥ 0.98 แต่ไม่ใช่รถบรรทุก</p></div>
@@ -341,7 +354,7 @@
     <div class="col fig" style="flex:1.15"><img src="img/top_cameras.png"></div>
     <div class="col fig"><img src="img/concentration.png"></div>
   </div>
-  <div class="foot"><span>อัตราต่อภาพ: กล้อง 11 = 0.95 เทียบค่ากลาง 0.12 · กล้อง 11 มีรถตู้ปน ต้องดูภาพก่อน</span><span>insights_figs/stats.json</span></div>
+  <div class="foot"><span>\(r_c=\text{sightings}_c/\text{frames}_c\) ในช่วงห้าม: กล้อง 11 = 0.95 เทียบค่ากลาง 0.12 · กล้อง 11 มีรถตู้ปน</span><span>insights_figs/stats.json</span></div>
 </section>
 
 <!-- 11 -->
@@ -352,14 +365,17 @@
   <div class="row">
     <div class="col fig" style="flex:1.7"><img src="img/ban_profile.png"></div>
     <div class="col" style="justify-content:center">
-      <div class="callout" style="margin-bottom:28px"><p>DiD ratio <span class="num">0.95</span><br><span class="small">95% CI 0.81–1.10</span></p></div>
+      <div class="callout" style="margin-bottom:18px"><p>DiD <span class="num">0.95</span> · <span class="small">95% CI 0.81–1.10</span></p></div>
       <ul class="small">
-        <li>(ช่วงห้าม ÷ 10–14 น.) วันธรรมดา เทียบวันหยุด</li>
         <li>1.0 = ไม่มีผล · CI คร่อม 1</li>
         <li>วันหยุดมีแค่ 2 วัน หลักฐานอ่อนทั้งสองทาง</li>
       </ul>
     </div>
   </div>
+  <div class="math" style="margin:14px 0 0;display:flex;align-items:center;gap:40px">
+        $$\text{DiD}=\frac{r^{\text{wd}}_{\text{ban}}\,/\,r^{\text{wd}}_{10\text{–}14}}{r^{\text{we}}_{\text{ban}}\,/\,r^{\text{we}}_{10\text{–}14}}=\frac{0.505}{0.534}=0.95$$
+        <div class="note" style="max-width:520px">\(r=\dfrac{\text{heavy sightings}}{\text{frames}}\) ในเขตห้าม · wd = วันธรรมดา · we = เสาร์–อาทิตย์</div>
+      </div>
   <div class="foot"><span>Cluster bootstrap ตามกล้อง 2,000 รอบ</span><span>analysis (พัท)/ban_effect.py</span></div>
 </section>
 
