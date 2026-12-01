@@ -1,0 +1,8 @@
+model,params_M,coreml_ane_img_s,mps_img_s
+mobilenetv4_conv_small,2.5,7783,3061
+mobilenetv4_conv_medium,8.4,3859,1178
+convnext_atto,3.4,2572,1359
+efficientnet_b0,4.0,2334,1034
+fastvit_t8,3.3,1961,925
+vit_small_patch14_dinov2.lvd142m,21.6,281,290
+vit_base_patch16_clip_224.datacompxl,85.8,127,132

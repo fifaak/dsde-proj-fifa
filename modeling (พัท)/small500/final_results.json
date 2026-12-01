@@ -1,0 +1,76 @@
+{
+  "n": 328,
+  "heavy": 96,
+  "C": 0.03,
+  "oof_th0.3": {
+    "precision": 0.584,
+    "recall": 0.76,
+    "f1": 0.661,
+    "tp": 73,
+    "fp": 52,
+    "fn": 23
+  },
+  "oof_th0.4": {
+    "precision": 0.619,
+    "recall": 0.729,
+    "f1": 0.67,
+    "tp": 70,
+    "fp": 43,
+    "fn": 26
+  },
+  "oof_th0.5": {
+    "precision": 0.71,
+    "recall": 0.688,
+    "f1": 0.698,
+    "tp": 66,
+    "fp": 27,
+    "fn": 30
+  },
+  "oof_th0.6": {
+    "precision": 0.762,
+    "recall": 0.635,
+    "f1": 0.693,
+    "tp": 61,
+    "fp": 19,
+    "fn": 35
+  },
+  "oof_th0.7": {
+    "precision": 0.789,
+    "recall": 0.583,
+    "f1": 0.671,
+    "tp": 56,
+    "fp": 15,
+    "fn": 40
+  },
+  "current_vitb_th0.6_same_crops": {
+    "precision": 0.51,
+    "recall": 0.802,
+    "f1": 0.623,
+    "tp": 77,
+    "fp": 74,
+    "fn": 19
+  },
+  "stratum_A": {
+    "decidable": 151,
+    "heavy": 77,
+    "precision_now": 0.51,
+    "filter_th0.5": {
+      "kept": 70,
+      "heavy_kept": 54,
+      "precision": 0.771,
+      "share_of_true_heavy_kept": 0.701
+    },
+    "filter_th0.6": {
+      "kept": 64,
+      "heavy_kept": 53,
+      "precision": 0.828,
+      "share_of_true_heavy_kept": 0.688
+    },
+    "filter_th0.7": {
+      "kept": 60,
+      "heavy_kept": 51,
+      "precision": 0.85,
+      "share_of_true_heavy_kept": 0.662
+    }
+  }
+}
