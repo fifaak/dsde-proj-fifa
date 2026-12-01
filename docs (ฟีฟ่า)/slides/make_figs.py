@@ -41,12 +41,12 @@ def top_cameras():
     c = pd.read_csv("analysis (พัท)/ban_effect/by_camera.csv").head(10).iloc[::-1]
     names = [f"{int(i)} · {n.replace('-', ' ')[:30]}" for i, n in zip(c.camera_id, c.camera_name)]
     fig, ax = plt.subplots(figsize=(10, 5.6))
-    ax.barh(names, c.ban_sightings, color=[RED if i in (11, 75, 26, 68, 119) else GREY for i in c.camera_id])
+    ax.barh(names, c.ban_sightings, color=[RED if i in (11, 75, 26, 68, 119, 1112) else GREY for i in c.camera_id])
     for y, (s, r) in enumerate(zip(c.ban_sightings, c.ban_rate)):
         ax.text(s + 2, y, f"{s:.0f}  ({r:.2f}/ภาพ)", va="center", fontsize=12, color=INK)
     ax.set_xlabel("ครั้งที่พบในช่วงห้าม (วันธรรมดา)")
     ax.set_xlim(0, c.ban_sightings.max() * 1.35)
-    ax.set_title("แดง = Tier 1 (ติดอันดับต้นทุกวิธีนับ)", loc="left", fontsize=15, color="#60646c")
+    ax.set_title("แดง = Tier 1 (ติด 10 อันดับแรกทั้ง 3 วิธีนับ)", loc="left", fontsize=15, color="#60646c")
     fig.tight_layout()
     fig.savefig(IMG / "top_cameras.png", dpi=170)
 

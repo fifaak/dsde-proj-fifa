@@ -9,11 +9,12 @@
 - [x] Headline insights, recommendations, limitations, error analysis, slide outline (`insights_README.md`)
 - [x] Insight slides drafted in `docs (ฟีฟ่า)/slides.pdf` (slides 9–16)
 
+- [x] Figures `insights_figs/fig1..fig6` + `stats.json` and `evidence_review.csv`, reproducible with
+      `python "insights (ม่อน)/make_insights.py"`
+- [x] One count base everywhere: 3,028 (`in_ban6`); doc, slides, README and dashboard agree
+
 ## Remaining
 
-- [ ] **Push `insights_figs/` and `evidence_review.csv`** — `insights_README.md` links to them but they are not in
-      the repo
-- [ ] Fill `team_verdict` for the 13 uncertain evidence images, then update the 32 / 4 / 13 counts on slide 13
-- [ ] Pick one count base for the talk: slides use 3,028 (`in_ban6`, 73% in 07–09 + 16–18); `insights_README.md`
-      uses 3,285 (`violation`, 67%). Make them match
-- [ ] Speaking script for the insight part of the video
+- [ ] Team check of `evidence_review.csv`: fill `team_verdict` for the 11 `uncertain` rows and spot-check the 34
+      `real_truck` rows (one reviewer's read from crops), then update the counts on slide 13
+- [ ] Speaking script for the insight part of the video (slides 9–16)
