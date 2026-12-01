@@ -64,6 +64,14 @@
   .ev figcaption { font-size: 25px; margin-top: 10px; line-height: 1.4; }
   .ev .bad img { border-color: var(--red); }
   .ev .bad figcaption { color: var(--red); font-weight: 600; }
+  .tag { display: inline-block; font-size: 17px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+         background: var(--faint); color: var(--ink); margin: 0 6px 10px 0; }
+  .tag.c { background: var(--red-bg); color: #b42318; }
+  body { counter-reset: page; }
+  .s { counter-increment: page; }
+  .s:not(.title)::after { content: counter(page); position: absolute; right: 112px; top: 56px; font-size: 22px;
+         color: var(--muted); }
+  .s .foot { right: 112px; }
 </style>
 </head>
 <body>
@@ -142,7 +150,7 @@
 
 <!-- 4 -->
 <section class="s">
-  <div class="kicker">Web scraping · เพา</div>
+  <div class="kicker">Required task · Web scraping · เพา</div>
   <h1>4 แหล่ง ทุกแหล่งมีสคริปต์รันซ้ำได้</h1>
   <table>
     <tr><th>แหล่ง</th><th>วิธีเก็บ</th><th>ได้อะไร</th><th>ไฟล์</th></tr>
@@ -156,30 +164,30 @@
 
 <!-- 5 -->
 <section class="s">
-  <div class="kicker">Architecture</div>
+  <div class="kicker">Architecture · 4 components + web scraping</div>
   <h1>จากภาพดิบถึง dashboard ในคำสั่งเดียว: <code>make all</code></h1>
   <div class="flow">
-    <div class="stage"><h3>Cleaning</h3><div class="who">เก้อ</div><p>ฟีเจอร์ภาพ ความสว่าง ความคม hash ภาพซ้ำ</p><div class="out">images_clean.csv</div></div>
+    <div class="stage"><span class="tag c">C1 Data eng.</span><h3>Cleaning</h3><div class="who">เก้อ</div><p>ฟีเจอร์ภาพ ความสว่าง ความคม hash ภาพซ้ำ</p><div class="out">images_clean.csv</div></div>
     <div class="arrow">→</div>
-    <div class="stage"><h3>Detect</h3><div class="who">เก้อ</div><p>YOLO11s บน Apple Neural Engine 294 ภาพ/วินาที</p><div class="out">detections.parquet</div></div>
+    <div class="stage"><span class="tag c">C1 Data eng.</span><h3>Detect</h3><div class="who">เก้อ</div><p>YOLO11s บน Apple Neural Engine 294 ภาพ/วินาที</p><div class="out">detections.parquet</div></div>
     <div class="arrow">→</div>
-    <div class="stage"><h3>Classify</h3><div class="who">พัท · เก้อ</div><p>CLIP ViT-B fine-tuned แยก light / bus / heavy</p><div class="out">vehicles.parquet</div></div>
+    <div class="stage"><span class="tag c">C2 Data science</span><h3>Classify</h3><div class="who">พัท · เก้อ</div><p>CLIP ViT-B fine-tuned แยก light / bus / heavy</p><div class="out">vehicles.parquet</div></div>
     <div class="arrow">→</div>
-    <div class="stage"><h3>Rules</h3><div class="who">เก้อ</div><p>เขต + ช่วงห้าม + ตัดวัตถุอยู่กับที่ + ฝน ถนน</p><div class="out">heavy_sightings.parquet</div></div>
+    <div class="stage"><span class="tag c">C1 Data eng.</span><h3>Rules</h3><div class="who">เก้อ</div><p>เขต + ช่วงห้าม + ตัดวัตถุอยู่กับที่ + ฝน ถนน</p><div class="out">heavy_sightings.parquet</div></div>
     <div class="arrow">→</div>
-    <div class="stage"><h3>Use</h3><div class="who">พัท · เต้ · ม่อน</div><p>สถิติ, dashboard, คลิป, insights</p><div class="out">agg_camera_hour.csv</div></div>
+    <div class="stage"><span class="tag c">C2 · C3 · C4</span><h3>Use</h3><div class="who">พัท · เต้ · ม่อน</div><p>สถิติ, dashboard, คลิป, insights</p><div class="out">agg_camera_hour.csv</div></div>
   </div>
   <div class="side">
-    <div class="stage"><h3>Scraping (เพา)</h3><p>พิกัด ฝน ถนน กฎห้าม → <code>join_scraped.py</code>, <code>official_rules.py</code></p></div>
-    <div class="stage"><h3>Training (พัท)</h3><p>450 ป้ายมือ + Thailand-vehicles-2024 · RTX 3090 → <code>truck_clipvitb.pt</code></p></div>
-    <div class="stage"><h3>Quality</h3><p><code>validate.py</code> ตรวจ schema/null/key ระหว่างทุกขั้น · Prefect flow · lock files</p></div>
+    <div class="stage"><span class="tag">Web scraping</span><h3>Scraping (เพา)</h3><p>พิกัด ฝน ถนน กฎห้าม → <code>join_scraped.py</code>, <code>official_rules.py</code></p></div>
+    <div class="stage"><span class="tag">C2 Data science</span><h3>Training (พัท)</h3><p>450 ป้ายมือ + Thailand-vehicles-2024 · RTX 3090 → <code>truck_clipvitb.pt</code></p></div>
+    <div class="stage"><span class="tag">C1 Data eng.</span><h3>Quality</h3><p><code>validate.py</code> ตรวจ schema/null/key ระหว่างทุกขั้น · Prefect flow · lock files</p></div>
   </div>
   <p class="small muted" style="margin-top:26px">โมเดลและภาพดิบอยู่ใน GitHub Release <code>models-v1</code> · <code>bash models/download.sh --data</code></p>
 </section>
 
 <!-- 6 -->
 <section class="s">
-  <div class="kicker">Data engineering · เก้อ</div>
+  <div class="kicker">Component 1 · Data engineering · เก้อ</div>
   <h1>Pipeline รันซ้ำได้ ตรวจคุณภาพทุกขั้น</h1>
   <div class="cards">
     <div class="card"><b>60,782</b><span>ภาพใช้ได้หลัง cleaning (ตัด 537)</span></div>
@@ -203,7 +211,7 @@
 
 <!-- 7 -->
 <section class="s">
-  <div class="kicker">Model · พัท</div>
+  <div class="kicker">Component 2 · Data science: โมเดล · พัท</div>
   <h1>YOLO เรียก “truck” ทั้งกระบะและรถตู้<br>จึงต้องมีตัวแยกรถหนักอีกชั้น</h1>
   <div class="row">
     <div class="col" style="flex:1.25">
@@ -231,24 +239,31 @@
 
 <!-- 8 -->
 <section class="s">
-  <div class="kicker">Model · ความน่าเชื่อถือ</div>
+  <div class="kicker">Component 2 · Data science: ความน่าเชื่อถือ · พัท</div>
   <h1>ราว 1 ใน 3 ที่โมเดลบอกว่าเป็นรถหนักไม่ใช่<br>ใช้จัดลำดับได้ ใช้เป็นหลักฐานรายคันไม่ได้</h1>
+  <div class="cards">
+    <div class="card hot"><b>0.65</b><span>Precision รถหนัก · ชุดทดสอบ 90 กรอบ</span></div>
+    <div class="card hot"><b>0.69</b><span>Recall รถหนัก · ชุดเดียวกัน</span></div>
+    <div class="card"><b>29</b><span>รถหนักในชุดทดสอบ · ตัวเลขยังแกว่งได้</span></div>
+    <div class="card"><b>61.6%</b><span>Accuracy 4 คลาส · 5-fold แยกกล้อง (CLIP + linear)</span></div>
+  </div>
   <div class="row">
-    <div class="col fig"><img src="img/cross_validation.png"></div>
-    <div class="col" style="flex:.8">
-      <ul class="small">
-        <li>5-fold แบบแยกกล้อง (CLIP + linear): accuracy 61.6%, heavy P 58.4% / R 66.7%</li>
-        <li>กลางวัน 60.9% · กลางคืน 69.7% แต่กลางคืนมีป้ายแค่ 33</li>
-        <li>สับสนบ่อย: รถตู้ กระบะ รถเก๋ง/แท็กซี่ รถบัส</li>
-        <li>แยก 6 กับ 10 ล้อไม่ได้ → ใช้หน้าต่างห้าม 6 ล้อ</li>
-      </ul>
-    </div>
+    <div class="col"><h2>พลาดบ่อยกับอะไร</h2><ul class="small">
+      <li>รถตู้ กระบะ รถเก๋ง/แท็กซี่ ถูกนับเป็นรถหนัก</li>
+      <li>รถบัสกับรถหนักสลับกันสองทาง</li>
+      <li>รถไกล 20–30 px นับล้อไม่ได้ จึงแยก 6/10 ล้อไม่ได้</li>
+    </ul></div>
+    <div class="col"><h2>เราจึงใช้ผลแบบนี้</h2><ul class="small">
+      <li>เทียบ “กล้อง × ชั่วโมง” ไม่ใช่ตัดสินรายคัน</li>
+      <li>ใช้หน้าต่างห้ามของ 6 ล้อ (แคบกว่า ปลอดภัยกว่า)</li>
+      <li>เช็กว่าข้อสรุปไม่เปลี่ยน เมื่อนับ 3 แบบ: ทั้งหมด / ตัดซ้อน / แบบเข้ม</li>
+    </ul></div>
   </div>
 </section>
 
 <!-- 9 -->
 <section class="s">
-  <div class="kicker">Insight 1 · เมื่อไหร่</div>
+  <div class="kicker">Component 4 · Insight 1 · เมื่อไหร่ · ม่อน</div>
   <h1>73% ของการฝ่าฝืนอยู่ใน 4 ชั่วโมง:<br>07–09 น. และ 16–18 น.</h1>
   <div class="row">
     <div class="col fig" style="flex:1.6"><img src="img/by_hour.png"></div>
@@ -265,7 +280,7 @@
 
 <!-- 10 -->
 <section class="s">
-  <div class="kicker">Insight 2 · ที่ไหน</div>
+  <div class="kicker">Component 4 · Insight 2 · ที่ไหน · ม่อน</div>
   <h1>20 จาก 94 กล้องในเขต ให้ครึ่งหนึ่งของการฝ่าฝืนทั้งหมด</h1>
   <div class="row">
     <div class="col fig" style="flex:1.15"><img src="img/top_cameras.png"></div>
@@ -276,7 +291,7 @@
 
 <!-- 11 -->
 <section class="s">
-  <div class="kicker">Insight 3 · ช่วงห้ามได้ผลไหม</div>
+  <div class="kicker">Component 2 → 4 · Insight 3 · ช่วงห้ามได้ผลไหม · พัท</div>
   <h1>ไม่เห็นว่าช่วงห้ามลดรถบรรทุกได้ชัดเจน</h1>
   <div class="row">
     <div class="col fig" style="flex:1.7"><img src="img/ban_profile.png"></div>
@@ -294,26 +309,37 @@
 
 <!-- 12 -->
 <section class="s">
-  <div class="kicker">Insight 4 · ปัจจัยอื่น</div>
-  <h1>ฝนไม่เปลี่ยนจำนวนรถบรรทุก<br>แต่ภาพกลางคืนทำให้นับได้น้อยกว่าจริง</h1>
+  <div class="kicker">Component 2 → 4 · Insight 4 · ฝนและกลางคืน · พัท</div>
+  <h1>ฝนไม่เปลี่ยนจำนวนรถบรรทุก<br>ส่วนกลางคืนข้อมูลยังไม่พอจะสรุป</h1>
   <div class="row">
     <div class="col">
-      <div class="cards" style="grid-template-columns:1fr 1fr">
-        <div class="card"><b>21.1</b><span>ครั้ง/100 ภาพ ชั่วโมงไม่มีฝน</span></div>
-        <div class="card"><b>22.3</b><span>ครั้ง/100 ภาพ ชั่วโมงฝนตก</span></div>
+      <h2>ฝน (Open-Meteo รายชั่วโมงต่อกล้อง)</h2>
+      <div class="cards" style="grid-template-columns:1fr 1fr;margin-bottom:28px">
+        <div class="card"><b>21.1</b><span>ครั้ง/100 ภาพ · ไม่มีฝน</span></div>
+        <div class="card"><b>22.3</b><span>ครั้ง/100 ภาพ · ฝนตก</span></div>
       </div>
       <ul class="small">
-        <li>เทียบในกล้อง/ชั่วโมง/วันเดียวกัน 2,193 กลุ่ม ต่างกันแค่ +0.09 ต่อ 100 ภาพ</li>
-        <li>ฝนจากกริด ~9 กม. ใช้ได้แค่บอกแนวโน้ม</li>
+        <li>เทียบในกล้อง/ชั่วโมง/วันเดียวกัน 2,193 กลุ่ม ต่างแค่ +0.09</li>
+        <li>ฝนมาจากกริด ~9 กม. บอกได้แค่แนวโน้ม</li>
       </ul>
     </div>
-    <div class="col fig"><img src="img/day_night.png"></div>
+    <div class="col">
+      <h2>กลางคืน (หลัง 18:30)</h2>
+      <div class="cards" style="grid-template-columns:1fr 1fr;margin-bottom:28px">
+        <div class="card"><b>33</b><span>จาก 450 ป้ายเป็นภาพกลางคืน</span></div>
+        <div class="card"><b>4</b><span>รถหนักกลางคืนในชุดป้าย</span></div>
+      </div>
+      <ul class="small">
+        <li>ภาพมืด ไฟหน้ารถจ้า วัดความแม่นยำกลางคืนได้ไม่พอ</li>
+        <li>ตัวเลขหลัง 19:00 ใช้ด้วยความระวัง</li>
+      </ul>
+    </div>
   </div>
 </section>
 
 <!-- 13 -->
 <section class="s">
-  <div class="kicker">Evidence · ม่อน</div>
+  <div class="kicker">Component 4 · ภาพหลักฐาน · ม่อน</div>
   <h1>ตัวอย่างจากกล้อง: ถูกส่วนใหญ่ แต่ p สูงก็ยังผิดได้</h1>
   <div class="ev">
     <figure><img src="img/cam75_20260825_0625.jpg"><figcaption>กล้อง 75 แยกรัชดา–นราธิวาส<br>อ. 06:25 · รถ 6 ล้อ</figcaption></figure>
@@ -326,7 +352,7 @@
 
 <!-- 14 -->
 <section class="s">
-  <div class="kicker">BI dashboard · เต้</div>
+  <div class="kicker">Component 3 · BI dashboard + demo · เต้</div>
   <h1>Dashboard ให้เจ้าหน้าที่เลือกกล้องและเวลาได้เอง</h1>
   <div class="row">
     <div class="col fig" style="flex:1.9"><img src="img/dashboard.png" style="border-radius:12px;border:2px solid var(--faint)"></div>
@@ -345,7 +371,7 @@
 
 <!-- 15 -->
 <section class="s">
-  <div class="kicker">ข้อเสนอ</div>
+  <div class="kicker">Component 4 · ข้อเสนอ · ม่อน</div>
   <h1>ตรวจเข้ม 5 จุด 2 ช่วงเวลา แล้วใช้ AI คัดภาพให้คนตรวจ</h1>
   <table>
     <tr><th style="width:26%">เรื่อง</th><th>ข้อเสนอ</th></tr>
