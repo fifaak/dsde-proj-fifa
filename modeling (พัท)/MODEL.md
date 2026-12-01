@@ -21,7 +21,7 @@ height ≥ 20 px, or low-confidence cars with height ≥ 40 px) are cropped and 
 Class mapping: light truck, van/MPV, passenger car, light bus → `light`; medium/heavy bus → `bus`;
 medium truck, heavy truck, semi-trailer, full trailer → `heavy`; motorcycle → `other`.
 
-Training: RTX 3090, fp16, OneCycle LR, `modeling (พัท)/train_gpu.py`.
+Training: CUDA GPU, fp16, OneCycle LR, `modeling (พัท)/train_gpu.py`.
 
 ## Results — 90-label holdout (29 heavy trucks)
 

@@ -199,13 +199,13 @@
   </div>
   <div class="side">
     <div class="stage"><span class="tag">Web scraping</span><h3>Scraping</h3><p>พิกัด ฝน ถนน กฎห้าม → <code>join_scraped.py</code>, <code>official_rules.py</code></p></div>
-    <div class="stage"><span class="tag">C2 Data science</span><h3>Training</h3><p>450 ป้ายมือ + Thailand-vehicles-2024 · RTX 3090 → <code>truck_clipvitb.pt</code></p></div>
+    <div class="stage"><span class="tag">C2 Data science</span><h3>Training</h3><p>450 ป้ายมือ + Thailand-vehicles-2024 · CUDA GPU → <code>truck_clipvitb.pt</code></p></div>
     <div class="stage"><span class="tag">C1 Data eng.</span><h3>Quality</h3><p><code>validate.py</code> ตรวจ schema/null/key ระหว่างทุกขั้น · Prefect flow · lock files</p></div>
   </div>
   <div class="stack">
     <div class="grp"><b>Web scraping</b><div class="items"><span class="it"><img src="img/logos/python.svg" alt="">Python</span><span class="it"><img src="img/logos/openstreetmap.svg" alt="">OpenStreetMap</span><span class="it">Open-Meteo</span><span class="it">pypdf</span></div></div>
     <div class="grp"><b>C1 Data engineering</b><div class="items"><span class="it"><img src="img/logos/prefect.svg" alt="">Prefect</span><span class="it"><img src="img/logos/pandas.svg" alt="">pandas</span><span class="it"><img src="img/logos/ultralytics.svg" alt="">YOLO11</span><span class="it"><img src="img/logos/apple.svg" alt="">Core ML</span><span class="it"><img src="img/logos/ffmpeg.svg" alt="">FFmpeg</span></div></div>
-    <div class="grp"><b>C2 Data science</b><div class="items"><span class="it"><img src="img/logos/pytorch.svg" alt="">PyTorch</span><span class="it"><img src="img/logos/huggingface.svg" alt="">timm / CLIP</span><span class="it"><img src="img/logos/scikitlearn.svg" alt="">scikit-learn</span><span class="it"><img src="img/logos/nvidia.svg" alt="">RTX 3090</span><span class="it"><img src="img/logos/roboflow.svg" alt="">Roboflow</span><span class="it"><img src="img/logos/jupyter.svg" alt="">Jupyter</span></div></div>
+    <div class="grp"><b>C2 Data science</b><div class="items"><span class="it"><img src="img/logos/pytorch.svg" alt="">PyTorch</span><span class="it"><img src="img/logos/huggingface.svg" alt="">timm / CLIP</span><span class="it"><img src="img/logos/scikitlearn.svg" alt="">scikit-learn</span><span class="it">CUDA GPU</span><span class="it"><img src="img/logos/roboflow.svg" alt="">Roboflow</span><span class="it"><img src="img/logos/jupyter.svg" alt="">Jupyter</span></div></div>
     <div class="grp"><b>C3 BI dashboard</b><div class="items"><span class="it"><img src="img/logos/streamlit.svg" alt="">Streamlit</span><span class="it"><img src="img/logos/plotly.svg" alt="">Plotly</span></div></div>
     <div class="grp"><b>เครื่องมือ</b><div class="items"><span class="it"><img src="img/logos/github.svg" alt="">GitHub</span><span class="it"><img src="img/logos/uv.svg" alt="">uv</span></div></div>
   </div>
@@ -257,7 +257,7 @@
       <ul class="small">
         <li>Thailand-vehicles-2024 ภาพคมชัด → ย่อเหลือ 24–70 px + JPEG คุณภาพต่ำ ให้เหมือน CCTV</li>
         <li>ติดป้ายมือ 450 กรอบจาก 93 กล้อง</li>
-        <li>Fine-tune ทั้งโมเดลบน RTX 3090 (fp16)</li>
+        <li>Fine-tune ทั้งโมเดลบน GPU (fp16)</li>
         <li>นับเป็นรถหนักเมื่อ p<sub>heavy</sub> ≥ 0.6</li>
       </ul>
     </div>

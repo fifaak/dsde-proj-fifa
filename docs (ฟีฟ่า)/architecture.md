@@ -24,7 +24,7 @@ flowchart LR
         V[validate.py<br/>checks between stages]
     end
     subgraph M["modeling (พัท)/ + analysis (พัท)/ · data science"]
-        M1[labels/ + train_gpu.py<br/>RTX 3090]
+        M1[labels/ + train_gpu.py<br/>CUDA GPU]
         M2[EDA, evaluation<br/>ban_effect.py DiD]
     end
     subgraph D["dashboard (เต้)/ · BI"]
