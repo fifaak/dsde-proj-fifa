@@ -40,6 +40,19 @@ heavy precision 58.4%, recall 66.7% (`analysis (พัท)/evaluation/README.md`
 been cross-validated, and the published checkpoint was also fitted on the 360 training labels, so scoring it on all
 450 labels is optimistic.
 
+## Field test on the reported violations (500 fresh crops, AI-labelled)
+
+Drawn from the pipeline output itself, not from the training pool; see `eval500/README.md`.
+
+| | Value | Note |
+|---|---|---|
+| Precision of reported violations (`in_ban6`, p ≥ 0.6) | **0.51** (95% CI 0.43–0.59) | 77 heavy of 151 decidable; 99 of 250 unsure → bounds 0.31–0.70 |
+| Precision at p ≥ 0.95 | 0.71 | 0.6–0.8: 0.31 · 0.8–0.95: 0.40 |
+| Recall | not measurable here | dominated by 92,683 background crops; plausibly low |
+
+Labels come from one pass by Claude Sonnet 5.5 and have not been verified by a person. The headline 0.65 / 0.69 above is
+on a 90-crop holdout from the active-learning pool and overstates what the pipeline reports.
+
 ## Known errors
 
 - Passenger vans, box pickups and buses are the common false positives (camera 11 on Ratchawithi mixes in vans).

@@ -1,0 +1,70 @@
+{
+  "labeller": "Claude Sonnet 5.5 (single pass, blind to stratum, shuffled sheets)",
+  "n_total": 500,
+  "precision": {
+    "value": 0.51,
+    "ci95": [
+      0.431,
+      0.588
+    ],
+    "heavy": 77,
+    "sure": 151,
+    "unsure": 99,
+    "sampled": 250,
+    "bounds_if_unsure_all_wrong_or_all_right": [
+      0.308,
+      0.704
+    ],
+    "population_violations": 3002
+  },
+  "wrong_when_reported_heavy": {
+    "L": 60,
+    "B": 10,
+    "O": 4
+  },
+  "precision_by_p_heavy": {
+    "[0.6, 0.8)": {
+      "heavy": 13,
+      "sure": 42,
+      "precision": 0.31
+    },
+    "[0.8, 0.95)": {
+      "heavy": 17,
+      "sure": 43,
+      "precision": 0.395
+    },
+    "[0.95, 1.0)": {
+      "heavy": 47,
+      "sure": 66,
+      "precision": 0.712
+    }
+  },
+  "recall_estimate": {
+    "value": 0.203,
+    "tp_est": 1531,
+    "fn_est": 6007,
+    "ci95": [
+      0.127,
+      0.369
+    ]
+  },
+  "heavy_share_in_missed_strata": {
+    "B1": {
+      "heavy": 14,
+      "sure": 75,
+      "unsure": 50
+    },
+    "B2": {
+      "heavy": 5,
+      "sure": 102,
+      "unsure": 23
+    }
+  },
+  "label_counts": {
+    "L": 189,
+    "U": 172,
+    "H": 96,
+    "B": 28,
+    "O": 15
+  }
+}
