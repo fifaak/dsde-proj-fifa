@@ -23,7 +23,8 @@
 - [x] **Architecture diagram**: `architecture.png` (full, from `architecture.md`); simplified version on slide 5
 - [x] **Slides (PDF) — draft**: `slides.pdf`, 17 slides, built from `slides/slides.html`
       (`python "docs (ฟีฟ่า)/slides/make_figs.py"` then `node "docs (ฟีฟ่า)/slides/build_pdf.mjs"`)
-- [ ] Slides: team review; add the dashboard URL (slides 14, 17); swap in ม่อน's figures if preferred
+- [x] Speaking script with speakers and timing (15:00): `slides/script.md`
+- [ ] Slides: team review; add the dashboard URL after deploy (slides 14, 17)
 - [ ] **Video, 15 min**, YouTube unlisted or public: (1) data used, including every scraped source;
       (2) each required component, with the diagram and the analysis results; (3) demo of interesting results
       (dashboard + clip). Presentation quality is graded.

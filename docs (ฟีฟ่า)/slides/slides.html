@@ -15,28 +15,28 @@
   .kicker { font-size: 26px; font-weight: 600; color: var(--red); letter-spacing: .02em; margin-bottom: 14px; }
   h1 { font-size: 64px; font-weight: 700; line-height: 1.25; margin-bottom: 40px; }
   h2 { font-size: 34px; font-weight: 600; margin-bottom: 16px; }
-  p, li { font-size: 30px; line-height: 1.6; }
+  p, li { font-size: 34px; line-height: 1.55; }
   ul { list-style: none; }
   li { padding-left: 34px; position: relative; margin-bottom: 14px; }
-  li::before { content: ""; position: absolute; left: 0; top: 20px; width: 14px; height: 14px; background: var(--red); border-radius: 3px; }
+  li::before { content: ""; position: absolute; left: 0; top: 22px; width: 14px; height: 14px; background: var(--red); border-radius: 3px; }
   .muted { color: var(--muted); }
-  .small, .small li { font-size: 24px; }
+  .small, .small li { font-size: 29px; }
   .num { font-weight: 700; color: var(--red); }
   code { font-family: "IBM Plex Mono", monospace; font-size: .82em; background: var(--faint); padding: 2px 8px; border-radius: 6px; }
   .row { display: flex; gap: 56px; flex: 1; min-height: 0; }
   .col { flex: 1; min-width: 0; display: flex; flex-direction: column; }
   .fig { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
   .fig img { max-width: 100%; max-height: 100%; object-fit: contain; }
-  .foot { position: absolute; left: 112px; right: 112px; bottom: 30px; font-size: 18px; color: var(--muted);
+  .foot { position: absolute; left: 112px; right: 112px; bottom: 30px; font-size: 21px; color: var(--muted);
           display: flex; justify-content: space-between; }
   .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-bottom: 48px; }
   .card { background: var(--card); border: 2px solid var(--faint); border-radius: 18px; padding: 30px 32px; }
   .card b { display: block; font-size: 58px; font-weight: 700; line-height: 1.1; }
-  .card span { font-size: 24px; color: var(--muted); }
+  .card span { font-size: 26px; color: var(--muted); }
   .card.hot { border-color: var(--red); background: var(--red-bg); }
-  table { border-collapse: collapse; width: 100%; font-size: 26px; }
+  table { border-collapse: collapse; width: 100%; font-size: 30px; }
   th { text-align: left; font-weight: 600; color: var(--muted); padding: 14px 18px; border-bottom: 2px solid var(--ink); }
-  td { padding: 14px 18px; border-bottom: 1px solid var(--faint); vertical-align: top; }
+  td { padding: 18px 18px; border-bottom: 1px solid var(--faint); vertical-align: top; }
   tr.pick td { background: var(--red-bg); font-weight: 600; }
   .callout { background: var(--red-bg); border-left: 8px solid var(--red); border-radius: 10px; padding: 26px 32px; }
   .callout p { font-size: 30px; }
@@ -53,15 +53,15 @@
   .stage { flex: 1; background: var(--card); border: 2px solid var(--faint); border-radius: 16px; padding: 22px 22px; }
   .stage h3 { font-size: 25px; font-weight: 700; margin-bottom: 6px; }
   .stage .who { font-size: 19px; color: var(--red); font-weight: 600; margin-bottom: 12px; }
-  .stage p { font-size: 20px; line-height: 1.5; color: var(--muted); }
-  .stage .out { margin-top: 12px; font-family: "IBM Plex Mono", monospace; font-size: 16px; color: var(--ink); }
+  .stage p { font-size: 23px; line-height: 1.5; color: var(--muted); }
+  .stage .out { margin-top: 12px; font-family: "IBM Plex Mono", monospace; font-size: 18px; color: var(--ink); }
   .arrow { align-self: center; font-size: 40px; color: var(--muted); }
   .side { display: flex; gap: 22px; margin-top: 26px; }
   .side .stage { border-style: dashed; }
   .ev { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; flex: 1; min-height: 0; }
   .ev figure { display: flex; flex-direction: column; min-height: 0; }
   .ev img { width: 100%; border-radius: 10px; border: 2px solid var(--faint); }
-  .ev figcaption { font-size: 21px; margin-top: 10px; line-height: 1.4; }
+  .ev figcaption { font-size: 25px; margin-top: 10px; line-height: 1.4; }
   .ev .bad img { border-color: var(--red); }
   .ev .bad figcaption { color: var(--red); font-weight: 600; }
 </style>
@@ -269,9 +269,9 @@
   <h1>20 จาก 94 กล้องในเขต ให้ครึ่งหนึ่งของการฝ่าฝืนทั้งหมด</h1>
   <div class="row">
     <div class="col fig" style="flex:1.15"><img src="img/top_cameras.png"></div>
-    <div class="col fig"><img src="img/road_hotspots.png"></div>
+    <div class="col fig"><img src="img/concentration.png"></div>
   </div>
-  <div class="foot"><span>อัตราต่อภาพ: กล้อง 11 = 0.95 เทียบค่ากลางทุกกล้อง 0.12 · กล้อง 11 มีรถตู้ปน ต้องดูภาพก่อน</span><span>ban_effect/by_camera.csv · evaluation/road_ranking.csv</span></div>
+  <div class="foot"><span>อัตราต่อภาพ: กล้อง 11 = 0.95 เทียบค่ากลางทุกกล้อง 0.12 · กล้อง 11 มีรถตู้ปน ต้องดูภาพก่อน · ถนนอันดับต้น: ราชวิถี, วรจักร, พระราม 3</span><span>insights_figs/stats.json</span></div>
 </section>
 
 <!-- 11 -->
@@ -340,7 +340,7 @@
       </ul>
     </div>
   </div>
-  <div class="foot"><span>Streamlit + Plotly · dashboard (เต้)/app.py</span><span>[ใส่ URL หลัง deploy]</span></div>
+  <div class="foot"><span>Streamlit + Plotly · dashboard (เต้)/app.py</span><span>streamlit run "dashboard (เต้)/app.py"</span></div>
 </section>
 
 <!-- 15 -->
@@ -382,7 +382,7 @@
   <div class="kicker">สรุป</div>
   <h1 style="font-size:64px">CCTV ที่มีอยู่ชี้ได้ว่าควรตรวจ<br>ที่ไหน เมื่อไหร่ แต่ยังลงโทษรายคันไม่ได้</h1>
   <div class="sub" style="margin-bottom:40px">3,028 ครั้งที่พบ · 73% ใน 4 ชั่วโมง · 20 กล้องได้ครึ่งหนึ่ง · ไม่เห็นผลชัดของช่วงห้าม</div>
-  <p style="font-size:28px;color:#b9bbc6">Code: github.com/fifaak/dsde-proj-fifa<br>Dashboard: [URL]</p>
+  <p style="font-size:28px;color:#b9bbc6">Code: github.com/fifaak/dsde-proj-fifa<br>Model + ภาพดิบ: GitHub Release models-v1 · <code style="background:#2c3036">bash models/download.sh --data</code></p>
 </section>
 
 </body>

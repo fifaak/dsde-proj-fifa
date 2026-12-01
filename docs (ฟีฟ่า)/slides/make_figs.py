@@ -59,6 +59,7 @@ def copy_assets():
         "cross_validation.png": "analysis (พัท)/evaluation/cross_validation.png",
         "day_night.png": "analysis (พัท)/evaluation/day_night.png",
         "architecture.png": "docs (ฟีฟ่า)/architecture.png",
+        "concentration.png": "insights (ม่อน)/insights_figs/fig4_concentration.png",
     }
     for dst, s in src.items():
         shutil.copy(s, IMG / dst)
