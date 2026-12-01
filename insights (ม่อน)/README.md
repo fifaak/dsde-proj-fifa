@@ -15,7 +15,7 @@ The full list of 3,014 sightings is `data_out/heavy_sightings.parquet` (rows wit
 ## Draft findings (to refine)
 
 1. **Trucks follow the daily rhythm, not the ban.** In-zone weekday ban hours vs 10–14h, compared with the weekend:
-   ratio 0.94 (95% CI 0.82–1.08) — no clear extra drop during ban windows.
+   ratio 0.95 (95% CI 0.81–1.10, `analysis (พัท)/ban_effect.py`) — no clear extra drop during ban windows.
 2. **Hotspots.** Most in-zone ban-window sightings: cameras 11, 75, 68, 26, 32, 188 (check camera 11: passenger vans).
 3. **Volume.** 3,014 heavy-truck sightings inside the zone during weekday ban windows (≈ 1 frame / 10 min / camera).
 

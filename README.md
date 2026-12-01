@@ -85,8 +85,9 @@ dataset zip (get it from Roboflow, Thailand-vehicles-2024).
   **3,028** fall inside the ban zone during weekday 6-wheel ban windows.
 - Weekday heavy-truck rate: 0.15–0.23 per frame at 06–08, peak ~0.37 at 11:00, 0.22–0.26 at 16–17, low after 19:00
   (partly lower night-time recall).
-- In-zone cameras, ratio of (ban hours / 10–14h) weekday vs weekend = **0.94 (95% bootstrap CI 0.82–1.08)** →
-  no clear extra drop in ban hours beyond the normal daily rhythm. Only 2 weekend days, so weak evidence either way.
+- In-zone cameras, ratio of (ban hours / 10–14h) weekday vs weekend = **0.95 (95% CI 0.81–1.10, cluster bootstrap
+  by camera)** → no clear extra drop in ban hours beyond the normal daily rhythm. Reproduce with
+  `python "analysis (พัท)/ban_effect.py"` (figures in `analysis (พัท)/ban_effect/`). Only 2 weekend days, so weak evidence either way.
 - Cameras with most in-zone ban-window sightings: 11, 75, 68, 26, 32, 188 (camera 11 still mixes in passenger vans).
 
 ## Next

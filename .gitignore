@@ -28,3 +28,4 @@ data_out/*
 !data_out/thai.parquet
 !data_out/context_camera_hour.csv
 !data_out/weather_hourly.csv
+node_modules

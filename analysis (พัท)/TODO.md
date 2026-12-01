@@ -1,20 +1,18 @@
 # TODO — analysis (พัท)
 
 **Criterion:** Component 2, Data Science: patterns, trends and insights from the prepared data.
-**Target date:** Thu 3 Dec 2026 (feeds insights + slides).
 
 ## Status
 
 - [x] EDA of the 61,319 images (`eda_cctv.ipynb` / `.html`): coverage, outages, image quality, lighting
+- [x] Evaluation (`evaluation/`): camera-grouped 5-fold CV, day vs night, rain vs sightings and detection quality,
+      road hotspots (`road_ranking.csv`, `road_hotspots.png`)
+- [x] Ban effect, reproducible (`ban_effect.py` → `ban_effect/`): weekday-vs-weekend difference-in-differences,
+      ratio 0.95 (95% CI 0.81–1.10, cluster bootstrap by camera); hourly profile figure; per-camera ban vs midday
+      rates (`by_camera.csv`)
 
 ## Remaining
 
-- [ ] **Truck analysis notebook** (`trucks.ipynb`), from `agg_camera_hour.csv` / `heavy_sightings.parquet`:
-  - [ ] heavy trucks per frame by hour, weekday vs weekend, inside vs outside the zone
-  - [ ] ban effect: weekday ban hours vs 10–14h, compared with the weekend, with a bootstrap CI
-        (current result 0.94, CI 0.82–1.08; this was computed ad hoc and must be reproduced in the notebook)
-  - [ ] camera / area hotspots during ban windows, normalised per frame
-- [ ] **With scraped data**: rain vs truck volume and detection quality; real camera coordinates / official zone
-      → hotspots by road
-- [ ] Re-run the EDA notebook from `analysis (พัท)/` to confirm the new paths
-- [ ] Export 4–6 clean figures for ม่อน (insights) and ฟีฟ่า (slides)
+- [ ] Re-run `eda_cctv.ipynb` from `analysis (พัท)/` to confirm the paths after the folder rename
+- [ ] Pick 4–6 figures for the slides (suggested: `ban_effect/hourly_profile.png`, `evaluation/road_hotspots.png`,
+      `evaluation/rain_sightings.png`, `evaluation/day_night.png`) and 1–2 min of video script

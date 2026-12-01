@@ -5,14 +5,14 @@ How the four required components and web scraping connect. Boxes are folders; ar
 
 ```mermaid
 flowchart LR
-    subgraph S[scraping (เพา)/ · web scraping]
+    subgraph S["scraping (เพา)/ · web scraping"]
         S1[geocode_cameras.py<br/>OSM Nominatim]
         S2[build_ban_zone.py<br/>ring-road zone]
         S3[weather_hourly.csv + rain_hourly.csv<br/>Open-Meteo ECMWF]
         S4[truck_rules.csv<br/>สนข. + ราชกิจจานุเบกษา]
         S5[external_data/cameras.csv<br/>course coordinates + OSM roads]
     end
-    subgraph P[pipeline (เก้อ)/ · data engineering · make all / Prefect flow]
+    subgraph P["pipeline (เก้อ)/ · data engineering · make all / Prefect flow"]
         P0[extract_features.py<br/>image features]
         P1[clean.py<br/>cleaning rules + quality flags]
         P2[detect.py<br/>YOLO11s CoreML]
@@ -23,15 +23,15 @@ flowchart LR
         P5[rules.py<br/>ban windows + zone]
         V[validate.py<br/>checks between stages]
     end
-    subgraph M[modeling (พัท)/ + analysis (พัท)/ · data science]
+    subgraph M["modeling (พัท)/ + analysis (พัท)/ · data science"]
         M1[labels/ + train_gpu.py<br/>RTX 3090]
-        M2[EDA + statistics]
+        M2[EDA, evaluation<br/>ban_effect.py DiD]
     end
-    subgraph D[dashboard (เต้)/ · BI]
+    subgraph D["dashboard (เต้)/ · BI"]
         D1[app.py Streamlit]
         D2[make_timelapse.py clip]
     end
-    I[insights (ม่อน)/ · findings]
+    I["insights (ม่อน)/ · findings"]
 
     RAW[(CCTV images<br/>61,319 jpg)] --> P0 -->|features.csv| P1 -->|images_clean.csv| P2 -->|detections.parquet| P3 -->|candidates.parquet| P4 -->|vehicles.parquet| P5
     M1 -->|truck_clipvitb.pt| P4

@@ -6,13 +6,14 @@
 ## Status
 
 - [x] Draft findings + limitations (`README.md` in this folder)
+- [x] Headline insights, recommendations, limitations, error analysis, slide outline (`insights_README.md`)
+- [x] Insight slides drafted in `docs (ฟีฟ่า)/slides.pdf` (slides 9–16)
 
 ## Remaining
 
-- [ ] **3–5 headline insights**, each with a number, a chart (from analysis/dashboard) and 1–2 example images
-- [ ] **Recommendations**: where and when to enforce (top cameras/areas × time windows), and what better data
-      would change (plates, higher resolution, more days)
-- [ ] **Limitations**: 7 days, 2 weekend days, model precision ≈ 0.65, approximate zone/coordinates until
-      scraping lands, outage on 27 Aug morning, weaker at night
-- [ ] Update after weather + official rules are joined (does rain explain the drops? hotspots on which roads?)
-- [ ] Slides for the insight section + speaking script for the video
+- [ ] **Push `insights_figs/` and `evidence_review.csv`** — `insights_README.md` links to them but they are not in
+      the repo
+- [ ] Fill `team_verdict` for the 13 uncertain evidence images, then update the 32 / 4 / 13 counts on slide 13
+- [ ] Pick one count base for the talk: slides use 3,028 (`in_ban6`, 73% in 07–09 + 16–18); `insights_README.md`
+      uses 3,285 (`violation`, 67%). Make them match
+- [ ] Speaking script for the insight part of the video

@@ -1,0 +1,40 @@
+{
+  "did_ratio": 0.946,
+  "ci95": [
+    0.809,
+    1.103
+  ],
+  "weekday_ban_over_mid": 0.505,
+  "weekend_ban_over_mid": 0.534,
+  "p_ratio_below_1": 0.748,
+  "cameras_in_zone": 94,
+  "camera_hours": 10021,
+  "frames": 57144,
+  "weekdays": [
+    "2026-08-25",
+    "2026-08-26",
+    "2026-08-27",
+    "2026-08-28",
+    "2026-08-31"
+  ],
+  "weekend_days": [
+    "2026-08-29",
+    "2026-08-30"
+  ],
+  "ban_hours": [
+    6,
+    7,
+    8,
+    16,
+    17,
+    18,
+    19
+  ],
+  "mid_hours": [
+    10,
+    11,
+    12,
+    13
+  ],
+  "bootstrap": "cluster by camera, 2000 resamples"
+}

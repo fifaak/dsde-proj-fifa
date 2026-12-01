@@ -2,23 +2,22 @@
 
 **Criterion:** Required task, graded separately from DE. Needs **≥3 sources** via simple scraping/APIs,
 **or 1 source** that needs Playwright/Selenium/Crawlee. More relevant sources can earn extra points.
-**Target date:** Sun 29 Nov 2026, so the pipeline, analysis and dashboard can use the data.
 
-## Status
+## Status — requirement met (4 sources)
 
 - [x] Source 1 — OpenStreetMap Nominatim: camera landmark geocoding (`geocode_cameras.py` → `data_out/cameras_geo.csv`)
+- [x] Source 2 — Open-Meteo Historical Weather API (ECMWF IFS): hourly rain per camera, 25–31 Aug 2026
+      (`external_data/collect.py rain` → `external_data/data/rain_hourly.csv`; city-level `data_out/weather_hourly.csv`)
+- [x] Source 3 — OpenStreetMap roads via BBBike extract: nearest named road per camera
+      (`external_data/collect.py cameras`, `roads.py` → `external_data/data/cameras.csv`)
+- [x] Source 4 — official truck rules from PDFs: สนข. report §4.1.2 and ราชกิจจานุเบกษา เล่ม 142 ตอนพิเศษ 31 ง
+      (`external_data/collect.py rules`, `rules.py` → `external_data/data/truck_rules.csv`)
+- [x] Scripts, re-run steps, join keys and licences documented in `external_data/README.md`
+- [x] Joined into the pipeline by เก้อ (`pipeline (เก้อ)/join_scraped.py`, `official_rules.py`)
 
 ## Remaining
 
-- [ ] **Source 2 — hourly weather, 25–31 Aug 2026, Bangkok** (e.g. Open-Meteo historical API)
-      → `data_out/weather_hourly.csv` with `timestamp, rain_mm, temp_c, cloud_cover`
-- [ ] **Source 3 — official truck-ban rules/zone** (Metropolitan Police traffic division / BMA announcement):
-      roads, times, vehicle classes → replace `config/ban_rules.json` and `config/ban_zone.geojson`
-      (or a road list). Today's zone is only an approximation from the Ratchadaphisek ring road.
-- [ ] **Source 4 (Playwright) — BMA Traffic camera list with real coordinates.** The site did not load from the
-      dev machine, probably because it needs a Thai IP. On its own this source meets the requirement.
-      → overwrite `data_out/cameras_geo.csv`, same columns: `camera_id, lat, lon, method`
-- [ ] Optional: public-holiday calendar, live traffic (Longdo / iTIC) for comparison
-- [ ] For each source: a script in this folder, the raw response saved, and a note in `README.md`
-      (URL, date scraped, license, rate limit)
-- [ ] Tell เก้อ when files land; keep the column names above so `rules.py` and the dashboard keep working
+- [ ] Video: 1–2 min on how each source was collected (the 3 steps at the end of `external_data/README.md`)
+- [ ] Official source for the 6-wheel area windows (06–09, 16–20 are not in `truck_rules.csv`); otherwise state it
+      as an assumption on the limitations slide
+- [ ] Optional: BMA Traffic camera list via Playwright (needs a Thai IP); public-holiday calendar
