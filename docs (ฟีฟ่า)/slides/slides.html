@@ -133,6 +133,18 @@
   .tabs div.now { color: var(--red); border-top-color: var(--red); }
   .s .foot { bottom: 30px !important; }
   .unismall { position: absolute; top: 16px; right: 200px; height: 66px; }
+  h1.kw { font-size: 60px; margin-bottom: 6px; letter-spacing: -.01em; }
+  .takeaway { font-size: 30px; color: #3a3f44; margin-bottom: 26px; line-height: 1.4; }
+  .cards.mini { gap: 18px; margin-bottom: 22px; }
+  .cards.mini .card { padding: 18px 22px; }
+  .cards.mini .card b { font-size: 44px; }
+  .cards.mini .card .ci { width: 30px; height: 30px; margin-bottom: 8px; }
+  .cards.mini .card span { font-size: 22px; }
+  .cap { font-size: 21px; color: var(--muted); margin-top: 8px; }
+  figure.shot { display: flex; flex-direction: column; height: 100%; }
+  figure.shot img { width: 100%; border-radius: 14px; }
+  figure.shot figcaption { font-size: 22px; color: var(--muted); margin-top: 10px; }
+  .s .kicker { margin-bottom: 6px; }
 </style>
 </head>
 <body>
@@ -162,25 +174,25 @@
 <!-- 2 -->
 <section class="s" data-topic="โจทย์" data-sec="0">
   <div class="kicker">โจทย์</div>
-  <h1>รถบรรทุกถูกห้ามเข้าเมืองชั่วโมงเร่งด่วน<br>แต่ไม่มีใครรู้ว่าฝ่าฝืนที่ไหน เมื่อไหร่</h1>
+  <h1 class="kw">Problem Statement</h1>
+  <p class="takeaway">รถบรรทุกถูกห้ามวิ่งในเมืองชั่วโมงเร่งด่วน แต่ไม่มีใครรู้ว่าฝ่าฝืนที่ไหน เมื่อไหร่</p>
   <div class="row">
     <div class="col">
-      <h2><img class="ic" src="img/icons/clock.svg" alt="">กฎ (วันธรรมดา ในเขตวงแหวนรัชดาภิเษก)</h2>
-      <table>
+      <h2><img class="ic" src="img/icons/clock.svg" alt="">Truck-ban rules (วันธรรมดา ในเขตวงแหวนรัชดาภิเษก)</h2>
+      <table class="tight">
         <tr><th>ประเภท</th><th>ช่วงห้าม</th></tr>
         <tr><td>6 ล้อ</td><td>06:00–09:00 และ 16:00–20:00</td></tr>
         <tr><td>10 ล้อขึ้นไป</td><td>06:00–10:00 และ 15:00–21:00</td></tr>
       </table>
-      <p class="small muted" style="margin-top:20px">ที่มา: สนข. และราชกิจจานุเบกษา (scrape แล้ว) · หน้าต่าง 6 ล้อเป็นค่าที่โครงการใช้</p>
-    </div>
-    <div class="col">
-      <h2><img class="ic" src="img/icons/target.svg" alt="">คำถาม</h2>
-      <ul>
+      <h2 style="margin-top:30px"><img class="ic" src="img/icons/target.svg" alt="">Research questions</h2>
+      <ul class="small">
         <li>ภาพ CCTV ความละเอียดต่ำ <b>ตรวจรถบรรทุกได้แค่ไหน</b></li>
         <li>ฝ่าฝืน <b>ที่ไหน</b> และ <b>เวลาไหน</b> มากที่สุด</li>
-        <li>ช่วงห้าม <b>ลดรถบรรทุกได้จริงไหม</b></li>
-        <li>ควร <b>ส่งเจ้าหน้าที่ไปตรวจ</b> ที่ไหน เมื่อไหร่</li>
+        <li>ช่วงห้าม <b>ลดรถบรรทุกได้จริงไหม</b> · ควรส่งเจ้าหน้าที่ไปตรวจที่ไหน</li>
       </ul>
+    </div>
+    <div class="col" style="flex:.9">
+      <figure class="shot"><img src="img/cam26_20260828_1745.jpg" alt=""><figcaption>ภาพจริงจากกล้อง 26 แยกบุคคโล · ศ. 28 ส.ค. 17:45 · รถโม่ปูนในเขตช่วงห้าม</figcaption></figure>
     </div>
   </div>
 </section>
@@ -188,52 +200,52 @@
 <!-- 3 -->
 <section class="s" data-topic="ข้อมูล" data-sec="0">
   <div class="kicker">ข้อมูล</div>
-  <h1>ภาพจากกล้องจราจร กทม. 1 สัปดาห์ + ข้อมูลภายนอก 4 แหล่ง</h1>
-  <div class="cards">
-    <div class="card"><img class="ci" src="img/icons/camera.svg" alt=""><b>61,319</b><span>ภาพ 352×288 px</span></div>
-    <div class="card"><img class="ci" src="img/icons/map-pin.svg" alt=""><b>100</b><span>กล้อง (94 ในเขตห้าม)</span></div>
-    <div class="card"><img class="ci" src="img/icons/clock.svg" alt=""><b>7 วัน</b><span>25–31 ส.ค. · วันธรรมดา 5 · วันหยุด 2</span></div>
-    <div class="card"><img class="ci" src="img/icons/gauge.svg" alt=""><b>~10 นาที</b><span>ต่อภาพต่อกล้อง · 06:00–21:00</span></div>
+  <h1 class="kw">Dataset Overview</h1>
+  <p class="takeaway">ภาพนิ่งจากกล้องจราจร กทม. 100 จุด ทุก ~10 นาที ตลอด 1 สัปดาห์</p>
+  <div class="cards mini">
+    <div class="card"><img class="ci" src="img/icons/camera.svg" alt=""><b>61,319</b><span>ภาพ · 352×288 px</span></div>
+    <div class="card"><img class="ci" src="img/icons/map-pin.svg" alt=""><b>100</b><span>กล้อง · 94 ในเขตห้าม</span></div>
+    <div class="card"><img class="ci" src="img/icons/clock.svg" alt=""><b>7 วัน</b><span>25–31 ส.ค. · ธรรมดา 5 · หยุด 2</span></div>
+    <div class="card"><img class="ci" src="img/icons/gauge.svg" alt=""><b>06–21 น.</b><span>~1 ภาพ / 10 นาที / กล้อง</span></div>
   </div>
+  <div class="fig"><img src="img/real_samples.jpg" alt="sample frames" style="border-radius:12px"></div>
+</section>
+
+<!-- 3b -->
+<section class="s" data-topic="EDA" data-sec="0">
+  <div class="kicker">ข้อมูล · EDA</div>
+  <h1 class="kw">Exploratory Data Analysis</h1>
+  <p class="takeaway">ข้อมูลครบเกือบทุกชั่วโมง ยกเว้นระบบล่มเช้า 27 ส.ค. · ปัญหาหลักคือภาพค้างซ้ำ</p>
   <div class="row">
-    <div class="col">
-      <h2><img class="ic" src="img/icons/triangle-alert.svg" alt="">ปัญหาของข้อมูล (จาก EDA)</h2>
-      <ul class="small">
-        <li>ภาพเล็ก รถบรรทุกไกลๆ สูงแค่ 20–30 px นับล้อไม่ได้</li>
-        <li>ภาพค้างซ้ำ 2,369 · ระบบล่ม 115 · เบลอ 69 · มืด 13 (ติดธงไว้)</li>
-        <li>ระบบล่มเช้า 27 ส.ค. 06:00–08:50 · หลัง 18:30 ภาพมืด</li>
-      </ul>
-    </div>
-    <div class="col">
-      <h2><img class="ic" src="img/icons/globe.svg" alt="">ข้อมูลที่ scrape เพิ่ม</h2>
-      <ul class="small">
-        <li>พิกัดจุดสังเกต · OSM Nominatim</li>
-        <li>ฝนรายชั่วโมงต่อกล้อง · Open-Meteo API</li>
-        <li>ถนนใกล้กล้อง · OpenStreetMap (BBBike)</li>
-        <li>กฎห้ามรถบรรทุก · PDF สนข. + ราชกิจจานุเบกษา</li>
-      </ul>
-    </div>
+    <div class="col"><h2><img class="ic" src="img/icons/chart-column.svg" alt="">Coverage: ภาพต่อชั่วโมง × วัน</h2><div class="fig"><img src="img/real_eda_coverage.png" alt=""></div></div>
+    <div class="col" style="flex:.75"><h2><img class="ic" src="img/icons/triangle-alert.svg" alt="">Data quality flags</h2><div class="fig"><img src="img/real_eda_quality.png" alt=""></div>
+      <ul class="small" style="margin-top:12px"><li>ติดธงไว้ ไม่ลบทิ้ง · ใช้ได้ 60,782 ภาพ</li><li>21:00 มีภาพน้อย เพราะเก็บถึง 21:00 พอดี</li></ul></div>
   </div>
 </section>
 
 <!-- 4 -->
 <section class="s" data-topic="Web scraping" data-sec="0">
   <div class="kicker">Required task · Web scraping</div>
-  <h1>4 แหล่ง ทุกแหล่งมีสคริปต์รันซ้ำได้</h1>
-  <table>
+  <h1 class="kw">External Data Collection</h1>
+  <p class="takeaway">4 แหล่งภายนอก ทุกแหล่งมีสคริปต์รันซ้ำได้ และเชื่อมกับภาพด้วย camera_id + ชั่วโมง</p>
+  <table class="tight">
     <tr><th>แหล่ง</th><th>วิธีเก็บ</th><th>ได้อะไร</th><th>ไฟล์</th></tr>
-    <tr><td>OSM Nominatim</td><td>API ค้นชื่อแยก/จุดสังเกต 1 req/วินาที + cache</td><td>พิกัดกล้อง, ขอบเขตวงแหวน</td><td><code>cameras_geo.csv</code></td></tr>
-    <tr><td>Open-Meteo (ECMWF IFS)</td><td>Historical API เป็นชุดตามพิกัดกล้อง</td><td>ฝน อุณหภูมิ เมฆ รายชั่วโมง</td><td><code>rain_hourly.csv</code></td></tr>
-    <tr><td>OpenStreetMap (BBBike)</td><td>ดาวน์โหลด GeoJSON 62 MB วัดระยะถึงถนน</td><td>ชื่อถนนใกล้กล้อง ≤100 ม.</td><td><code>cameras.csv</code></td></tr>
-    <tr><td>สนข. + ราชกิจจาฯ</td><td>ดาวน์โหลด PDF, <code>pypdf</code> ดึงตาราง, ตรวจ SHA-256</td><td>กฎห้าม: พื้นที่ เวลา ประเภทรถ</td><td><code>truck_rules.csv</code></td></tr>
+    <tr><td>OSM Nominatim</td><td>API ค้นชื่อแยก 1 req/วินาที + cache</td><td>พิกัดกล้อง, ขอบเขตวงแหวน</td><td><code>cameras_geo.csv</code></td></tr>
+    <tr><td>Open-Meteo (ECMWF IFS)</td><td>Historical API ตามพิกัดกล้อง</td><td>ฝน อุณหภูมิ เมฆ รายชั่วโมง</td><td><code>rain_hourly.csv</code></td></tr>
+    <tr><td>OpenStreetMap (BBBike)</td><td>GeoJSON 62 MB วัดระยะถึงถนน</td><td>ชื่อถนนใกล้กล้อง ≤100 ม.</td><td><code>cameras.csv</code></td></tr>
+    <tr><td>สนข. + ราชกิจจาฯ</td><td>PDF → <code>pypdf</code> + ตรวจ SHA-256</td><td>กฎห้าม: พื้นที่ เวลา ประเภทรถ</td><td><code>truck_rules.csv</code></td></tr>
   </table>
-  <p class="small muted" style="margin-top:32px">ทั้งหมดเชื่อมกับผลตรวจจับด้วย <code>camera_id</code> และชั่วโมง (เขตเวลา Asia/Bangkok) ใน <code>join_scraped.py</code></p>
+  <div class="row" style="margin-top:22px">
+    <div class="col"><div class="fig"><img src="img/real_map_cameras.png" alt="" style="border-radius:12px"></div><p class="cap">พิกัดกล้อง 100 จุด + ขอบเขตห้ามที่สร้างจากจุดบนวงแหวน (Nominatim)</p></div>
+    <div class="col"><div class="fig"><img src="img/real_rain_week.png" alt=""></div><p class="cap">ฝนรายชั่วโมงทั้งสัปดาห์ (Open-Meteo)</p></div>
+  </div>
 </section>
 
 <!-- 5 -->
 <section class="s" data-topic="Architecture" data-sec="1">
   <div class="kicker">Architecture · 4 components + web scraping</div>
-  <h1>จากภาพดิบถึง dashboard ในคำสั่งเดียว: <code>make all</code></h1>
+  <h1 class="kw">System Architecture</h1>
+  <p class="takeaway">จากภาพดิบถึง dashboard ในคำสั่งเดียว: <code>make all</code> หรือ Prefect flow</p>
   <div class="fig" style="flex:1;min-height:0"><img src="img/flow_system.png" alt="pipeline flow"></div>
   <div class="stack">
     <div class="grp"><b>Web scraping</b><div class="items"><span class="it"><img src="img/logos/python.svg" alt="">Python</span><span class="it"><img src="img/logos/openstreetmap.svg" alt="">OpenStreetMap</span><span class="it">Open-Meteo</span><span class="it">pypdf</span></div></div>
@@ -248,77 +260,69 @@
 <!-- 6 -->
 <section class="s" data-topic="Data engineering" data-sec="1">
   <div class="kicker">Component 1 · Data engineering</div>
-  <h1>Pipeline รันซ้ำได้ ตรวจคุณภาพทุกขั้น</h1>
-  <div class="cards">
-    <div class="card"><img class="ci" src="img/icons/filter.svg" alt=""><b>60,782</b><span>ภาพใช้ได้หลัง cleaning (ตัด 537)</span></div>
-    <div class="card"><img class="ci" src="img/icons/scan-search.svg" alt=""><b>526,748</b><span>กรอบรถจาก YOLO11s</span></div>
-    <div class="card"><img class="ci" src="img/icons/truck.svg" alt=""><b>13,177</b><span>รถหนักหลังตัดกรอบอยู่กับที่ 503</span></div>
-    <div class="card hot"><img class="ci" src="img/icons/triangle-alert.svg" alt=""><b>3,028</b><span>ในเขต · วันธรรมดา · ช่วงห้าม 6 ล้อ</span></div>
-  </div>
+  <h1 class="kw">Data Pipeline & Vehicle Detection</h1>
+  <p class="takeaway">Pipeline รันซ้ำได้ ตรวจคุณภาพทุกขั้น · YOLO11 บน Neural Engine 294 ภาพ/วินาที</p>
   <div class="row">
-    <div class="col"><ul class="small">
-      <li><code>make all</code> หรือ Prefect <code>flow.py</code> ขั้นที่เสร็จแล้วข้ามได้ (checkpoint)</li>
-      <li>YOLO แปลงเป็น CoreML fp16 ผลตรงกับ PyTorch 98% ของกรอบ (±2 px)</li>
-      <li>ทั้งชุด 61k ภาพตรวจจับเสร็จใน ~3.5 นาที บน M4 Pro</li>
-    </ul></div>
-    <div class="col"><ul class="small">
-      <li><code>validate.py</code>: schema, null, key ซ้ำ, ช่วงเวลา, จำนวนแถว · ผิดแล้วหยุด</li>
-      <li>path แบบพกพา <code>data/cctv_images/&lt;camera&gt;/&lt;file&gt;</code></li>
-      <li>สภาพแวดล้อม pin ไว้ใน <code>requirements.lock</code> · คู่มือ <code>SETUP.md</code></li>
-    </ul></div>
+    <div class="col" style="flex:1.15"><div class="fig"><img src="img/real_detection.jpg" alt="" style="border-radius:12px"></div></div>
+    <div class="col">
+      <div class="cards mini" style="grid-template-columns:1fr 1fr">
+        <div class="card"><img class="ci" src="img/icons/filter.svg" alt=""><b>60,782</b><span>ภาพหลัง cleaning</span></div>
+        <div class="card"><img class="ci" src="img/icons/scan-search.svg" alt=""><b>526,748</b><span>กรอบรถจาก YOLO11</span></div>
+        <div class="card"><img class="ci" src="img/icons/truck.svg" alt=""><b>13,177</b><span>รถหนัก (ตัดกรอบอยู่กับที่ 503)</span></div>
+        <div class="card hot"><img class="ci" src="img/icons/triangle-alert.svg" alt=""><b>3,028</b><span>ในเขต · ธรรมดา · ช่วงห้าม</span></div>
+      </div>
+      <ul class="small">
+        <li>Checkpoint ทุกขั้น · <code>validate.py</code> ตรวจ schema / null / key</li>
+        <li>CoreML fp16 ตรงกับ PyTorch 98% ของกรอบ · ทั้งชุด ~3.5 นาที</li>
+      </ul>
+    </div>
   </div>
 </section>
 
 <!-- 7 -->
 <section class="s" data-topic="โมเดล" data-sec="2">
-  <div class="kicker">Component 2 · Data science: โมเดล</div>
-  <h1 style="font-size:54px;margin-bottom:20px">YOLO เรียกกระบะและรถตู้ว่า “truck” ด้วย จึงต้องมีตัวแยกรถหนักอีกชั้น</h1>
-  <div class="fig" style="flex:0 0 440px;margin-bottom:22px"><img src="img/flow_model.png" alt="model training flow"></div>
-  <table class="tight">
-    <tr><th>ตัวแยกรถหนัก (ชุดทดสอบเดียวกัน 90 กรอบ, รถหนัก 29)</th><th>Precision</th><th>Recall</th>
-        <th>ตัวแยกรถหนัก</th><th>Precision</th><th>Recall</th></tr>
-    <tr><td>Zero-shot CLIP</td><td>0.39</td><td>–</td><td>EfficientNet-B0 fine-tuned</td><td>0.60</td><td>0.52</td></tr>
-    <tr><td>YOLOE open-vocabulary</td><td>0.45–0.50</td><td>–</td><td>CLIP / DINOv2 linear probe</td><td>0.64</td><td>0.55</td></tr>
-    <tr><td>ConvNeXt-V2-T fine-tuned</td><td>0.58</td><td>0.62</td>
-        <td class="pickc">CLIP ViT-B/16 fine-tuned ← ใช้</td><td class="pickc">0.65</td><td class="pickc">0.69</td></tr>
-  </table>
+  <div class="kicker">Component 2 · Data science</div>
+  <h1 class="kw">Heavy-Truck Classifier</h1>
+  <p class="takeaway">YOLO เรียกกระบะและรถตู้ว่า “truck” ด้วย จึงต้องมีตัวแยกรถหนักอีกชั้น</p>
+  <div class="fig" style="flex:0 0 300px;margin-bottom:18px"><img src="img/flow_model.png" alt="model training flow"></div>
+  <div class="fig"><img src="img/real_crops.png" alt="labelled crops by class"></div>
+  <p class="cap" style="text-align:center">ตัวอย่างกรอบจริงจากชุดป้ายมือ 450 กรอบ แยก 4 คลาส</p>
 </section>
 
 <!-- 8 -->
 <section class="s" data-topic="ความน่าเชื่อถือ" data-sec="2">
-  <div class="kicker">Component 2 · Data science: ความน่าเชื่อถือ</div>
-  <h1>ราว 1 ใน 3 ที่โมเดลบอกว่าเป็นรถหนักไม่ใช่<br>ใช้จัดลำดับได้ ใช้เป็นหลักฐานรายคันไม่ได้</h1>
-  <div class="cards">
-    <div class="card hot"><img class="ci" src="img/icons/target.svg" alt=""><b>0.65</b><span>Precision รถหนัก · ชุดทดสอบ 90 กรอบ</span></div>
-    <div class="card hot"><img class="ci" src="img/icons/scan-search.svg" alt=""><b>0.69</b><span>Recall รถหนัก · ชุดเดียวกัน</span></div>
-    <div class="card"><img class="ci" src="img/icons/truck.svg" alt=""><b>29</b><span>รถหนักในชุดทดสอบ · ตัวเลขยังแกว่งได้</span></div>
-    <div class="card"><img class="ci" src="img/icons/chart-column.svg" alt=""><b>61.6%</b><span>Accuracy 4 คลาส · 5-fold แยกกล้อง (CLIP + linear)</span></div>
-  </div>
+  <div class="kicker">Component 2 · Data science</div>
+  <h1 class="kw">Model Evaluation</h1>
+  <p class="takeaway">ราว 1 ใน 3 ที่โมเดลบอกว่าเป็นรถหนักไม่ใช่ จึงใช้จัดลำดับกล้องและเวลา ไม่ใช่หลักฐานรายคัน</p>
   <div class="row">
-    <div class="col"><h2><img class="ic" src="img/icons/circle-x.svg" alt="">พลาดบ่อยกับอะไร</h2><ul class="small">
-      <li>รถตู้ กระบะ รถเก๋ง/แท็กซี่ ถูกนับเป็นรถหนัก</li>
-      <li>รถบัสกับรถหนักสลับกันสองทาง</li>
-      <li>รถไกล 20–30 px นับล้อไม่ได้ จึงแยก 6/10 ล้อไม่ได้</li>
-    </ul></div>
-    <div class="col"><h2><img class="ic" src="img/icons/shield-check.svg" alt="">เราจึงใช้ผลแบบนี้</h2><ul class="small">
-      <li>เทียบ “กล้อง × ชั่วโมง” ไม่ใช่ตัดสินรายคัน</li>
-      <li>ใช้หน้าต่างห้ามของ 6 ล้อ (แคบกว่า ปลอดภัยกว่า)</li>
-      <li>เช็กว่าข้อสรุปไม่เปลี่ยน เมื่อนับ 3 แบบ: ทั้งหมด / ตัดซ้อน / แบบเข้ม</li>
-    </ul></div>
+    <div class="col" style="flex:.95">
+      <table class="tight">
+        <tr><th>Classifier (holdout 90 กรอบ · heavy 29)</th><th>Precision</th><th>Recall</th></tr>
+        <tr><td>Zero-shot CLIP</td><td>0.39</td><td>–</td></tr>
+        <tr><td>YOLOE open-vocabulary</td><td>0.45–0.50</td><td>–</td></tr>
+        <tr><td>ConvNeXt-V2-T fine-tuned</td><td>0.58</td><td>0.62</td></tr>
+        <tr><td>EfficientNet-B0 fine-tuned</td><td>0.60</td><td>0.52</td></tr>
+        <tr><td>CLIP / DINOv2 linear probe</td><td>0.64</td><td>0.55</td></tr>
+        <tr class="pick"><td>CLIP ViT-B/16 fine-tuned ← ใช้</td><td>0.65</td><td>0.69</td></tr>
+      </table>
+      <p class="cap">5-fold แยกกล้อง (CLIP + linear): accuracy 61.6% · heavy P 58% / R 67%</p>
+    </div>
+    <div class="col"><div class="fig"><img src="img/real_errors.png" alt="correct vs wrong examples"></div><p class="cap">บน: จับถูก · ล่าง: ความมั่นใจ ≥ 0.98 แต่ไม่ใช่รถบรรทุก</p></div>
   </div>
 </section>
 
 <!-- 9 -->
 <section class="s" data-topic="เมื่อไหร่" data-sec="3">
-  <div class="kicker">Component 4 · Insight 1 · เมื่อไหร่</div>
-  <h1>73% ของการฝ่าฝืนอยู่ใน 4 ชั่วโมง:<br>07–09 น. และ 16–18 น.</h1>
+  <div class="kicker">Component 4 · Insight 1</div>
+  <h1 class="kw">Temporal Pattern</h1>
+  <p class="takeaway">73% ของการฝ่าฝืนอยู่ใน 4 ชั่วโมง: 07–09 น. และ 16–18 น.</p>
   <div class="row">
     <div class="col fig" style="flex:1.6"><img src="img/by_hour.png"></div>
     <div class="col" style="justify-content:center">
       <ul class="small">
         <li>เย็นมากกว่าเช้า: 16 น. สูงสุด 707 ครั้ง</li>
         <li>ชั่วโมงแรกของช่วงห้ามเย็นยังเจอเกือบเท่า 15 น. ที่ยังไม่ห้าม</li>
-        <li>19 น. ต่ำ ส่วนหนึ่งเพราะภาพมืด จับได้น้อยลง</li>
+        <li>19 น. ต่ำ ส่วนหนึ่งเพราะภาพมืด</li>
       </ul>
     </div>
   </div>
@@ -327,25 +331,27 @@
 
 <!-- 10 -->
 <section class="s" data-topic="ที่ไหน" data-sec="3">
-  <div class="kicker">Component 4 · Insight 2 · ที่ไหน</div>
-  <h1>20 จาก 94 กล้องในเขต ให้ครึ่งหนึ่งของการฝ่าฝืนทั้งหมด</h1>
+  <div class="kicker">Component 4 · Insight 2</div>
+  <h1 class="kw">Spatial Hotspots</h1>
+  <p class="takeaway">20 จาก 94 กล้องในเขต ให้ครึ่งหนึ่งของการฝ่าฝืนทั้งหมด</p>
   <div class="row">
     <div class="col fig" style="flex:1.15"><img src="img/top_cameras.png"></div>
     <div class="col fig"><img src="img/concentration.png"></div>
   </div>
-  <div class="foot"><span>อัตราต่อภาพ: กล้อง 11 = 0.95 เทียบค่ากลางทุกกล้อง 0.12 · กล้อง 11 มีรถตู้ปน ต้องดูภาพก่อน · ถนนอันดับต้น: ราชวิถี, วรจักร, พระราม 3</span><span>insights_figs/stats.json</span></div>
+  <div class="foot"><span>อัตราต่อภาพ: กล้อง 11 = 0.95 เทียบค่ากลาง 0.12 · กล้อง 11 มีรถตู้ปน ต้องดูภาพก่อน</span><span>insights_figs/stats.json</span></div>
 </section>
 
 <!-- 11 -->
 <section class="s" data-topic="ช่วงห้ามได้ผลไหม" data-sec="3">
-  <div class="kicker">Component 2 → 4 · Insight 3 · ช่วงห้ามได้ผลไหม</div>
-  <h1>ไม่เห็นว่าช่วงห้ามลดรถบรรทุกได้ชัดเจน</h1>
+  <div class="kicker">Component 2 → 4 · Insight 3</div>
+  <h1 class="kw">Ban Effectiveness (Difference-in-Differences)</h1>
+  <p class="takeaway">ไม่เห็นว่าช่วงห้ามลดรถบรรทุกได้ชัดเจน</p>
   <div class="row">
     <div class="col fig" style="flex:1.7"><img src="img/ban_profile.png"></div>
     <div class="col" style="justify-content:center">
       <div class="callout" style="margin-bottom:28px"><p>DiD ratio <span class="num">0.95</span><br><span class="small">95% CI 0.81–1.10</span></p></div>
       <ul class="small">
-        <li>เทียบ (ช่วงห้าม ÷ 10–14 น.) วันธรรมดา กับวันหยุดที่ไม่มีห้าม</li>
+        <li>(ช่วงห้าม ÷ 10–14 น.) วันธรรมดา เทียบวันหยุด</li>
         <li>1.0 = ไม่มีผล · CI คร่อม 1</li>
         <li>วันหยุดมีแค่ 2 วัน หลักฐานอ่อนทั้งสองทาง</li>
       </ul>
@@ -356,60 +362,56 @@
 
 <!-- 12 -->
 <section class="s" data-topic="ฝนและกลางคืน" data-sec="3">
-  <div class="kicker">Component 2 → 4 · Insight 4 · ฝนและกลางคืน</div>
-  <h1>ฝนไม่เปลี่ยนจำนวนรถบรรทุก<br>ส่วนกลางคืนข้อมูลยังไม่พอจะสรุป</h1>
+  <div class="kicker">Component 2 → 4 · Insight 4</div>
+  <h1 class="kw">External Factors: Rain & Night</h1>
+  <p class="takeaway">ฝนไม่เปลี่ยนจำนวนรถบรรทุก ส่วนกลางคืนข้อมูลยังไม่พอจะสรุป</p>
   <div class="row">
     <div class="col">
-      <h2><img class="ic" src="img/icons/cloud-rain.svg" alt="">ฝน (Open-Meteo รายชั่วโมงต่อกล้อง)</h2>
-      <div class="cards" style="grid-template-columns:1fr 1fr;margin-bottom:28px">
+      <h2><img class="ic" src="img/icons/cloud-rain.svg" alt="">Rain (Open-Meteo รายชั่วโมงต่อกล้อง)</h2>
+      <div class="cards mini" style="grid-template-columns:1fr 1fr">
         <div class="card"><img class="ci" src="img/icons/sun.svg" alt=""><b>21.1</b><span>ครั้ง/100 ภาพ · ไม่มีฝน</span></div>
         <div class="card"><img class="ci" src="img/icons/cloud-rain.svg" alt=""><b>22.3</b><span>ครั้ง/100 ภาพ · ฝนตก</span></div>
       </div>
-      <ul class="small">
-        <li>เทียบในกล้อง/ชั่วโมง/วันเดียวกัน 2,193 กลุ่ม ต่างแค่ +0.09</li>
-        <li>ฝนมาจากกริด ~9 กม. บอกได้แค่แนวโน้ม</li>
-      </ul>
+      <ul class="small"><li>เทียบในกล้อง/ชั่วโมง/วันเดียวกัน 2,193 กลุ่ม ต่างแค่ +0.09</li><li>ฝนจากกริด ~9 กม. บอกได้แค่แนวโน้ม</li></ul>
     </div>
     <div class="col">
-      <h2><img class="ic" src="img/icons/moon.svg" alt="">กลางคืน (หลัง 18:30)</h2>
-      <div class="cards" style="grid-template-columns:1fr 1fr;margin-bottom:28px">
+      <h2><img class="ic" src="img/icons/moon.svg" alt="">Night (หลัง 18:30)</h2>
+      <div class="cards mini" style="grid-template-columns:1fr 1fr">
         <div class="card"><img class="ci" src="img/icons/moon.svg" alt=""><b>33</b><span>จาก 450 ป้ายเป็นภาพกลางคืน</span></div>
         <div class="card"><img class="ci" src="img/icons/truck.svg" alt=""><b>4</b><span>รถหนักกลางคืนในชุดป้าย</span></div>
       </div>
-      <ul class="small">
-        <li>ภาพมืด ไฟหน้ารถจ้า วัดความแม่นยำกลางคืนได้ไม่พอ</li>
-        <li>ตัวเลขหลัง 19:00 ใช้ด้วยความระวัง</li>
-      </ul>
+      <ul class="small"><li>ภาพมืด ไฟหน้ารถจ้า วัดความแม่นยำกลางคืนได้ไม่พอ</li><li>ตัวเลขหลัง 19:00 ใช้ด้วยความระวัง</li></ul>
     </div>
   </div>
 </section>
 
 <!-- 13 -->
 <section class="s" data-topic="ภาพหลักฐาน" data-sec="3">
-  <div class="kicker">Component 4 · ภาพหลักฐาน</div>
-  <h1>ตัวอย่างจากกล้อง: ถูกส่วนใหญ่ แต่ p สูงก็ยังผิดได้</h1>
+  <div class="kicker">Component 4 · Evidence</div>
+  <h1 class="kw">Evidence Review</h1>
+  <p class="takeaway">ส่วนใหญ่ถูก แต่ความมั่นใจสูงก็ยังผิดได้ จึงต้องให้คนตรวจก่อนลงโทษ</p>
   <div class="ev">
     <figure><img src="img/cam75_20260825_0625.jpg"><figcaption>กล้อง 75 แยกรัชดา–นราธิวาส<br>อ. 06:25 · รถ 6 ล้อ</figcaption></figure>
     <figure><img src="img/cam26_20260828_1745.jpg"><figcaption>กล้อง 26 แยกบุคคโล<br>ศ. 17:45 · รถโม่ปูน</figcaption></figure>
     <figure><img src="img/cam188_20260826_1831.jpg"><figcaption>กล้อง 188 พระราม 3<br>พ. 18:31 · รถบรรทุก</figcaption></figure>
     <figure class="bad"><img src="img/cam32_20260831_0645.jpg"><figcaption>กล้อง 32 แยกบางยี่เรือ<br>p ≥ 0.98 แต่เป็นรถเก๋ง ✗</figcaption></figure>
   </div>
-  <p class="small" style="margin-top:20px">ตรวจ 49 ภาพที่ p ≥ 0.95: ดูเป็นรถบรรทุกจริง <b>34</b> · ผิด <b>4</b> · ไม่แน่ใจ <b>11</b> → ต้องให้คนตรวจก่อนลงโทษ</p>
+  <p class="small" style="margin-top:16px">ตรวจ 49 ภาพที่ p ≥ 0.95: ดูเป็นรถบรรทุกจริง <b>34</b> · ผิด <b>4</b> · ไม่แน่ใจ <b>11</b></p>
 </section>
 
 <!-- 14 -->
 <section class="s" data-topic="Dashboard" data-sec="4">
   <div class="kicker">Component 3 · BI dashboard + demo</div>
-  <h1>Dashboard ให้เจ้าหน้าที่เลือกกล้องและเวลาได้เอง</h1>
+  <h1 class="kw">BI Dashboard</h1>
+  <p class="takeaway">เจ้าหน้าที่เลือกกล้อง วัน เวลา และระดับความมั่นใจของโมเดลได้เอง</p>
   <div class="row">
     <div class="col fig" style="flex:1.9"><img src="img/dashboard.png" style="border-radius:12px;border:2px solid var(--faint)"></div>
     <div class="col" style="justify-content:center">
       <ul class="small">
         <li>แผนที่เขตห้าม + slider ทุก 10 นาที</li>
-        <li>กรองวัน กล้อง วันธรรมดา/หยุด ในเขต/นอกเขต ความมั่นใจโมเดล</li>
+        <li>กรองวัน กล้อง วันธรรมดา/หยุด ในเขต/นอกเขต ความมั่นใจ</li>
         <li>กราฟรายชั่วโมงพร้อมฝน, heatmap กล้อง × ชั่วโมง</li>
-        <li>แกลเลอรีภาพหลักฐาน</li>
-        <li>คลิป time-lapse 40 วินาที เฉพาะการฝ่าฝืน</li>
+        <li>แกลเลอรีภาพหลักฐาน · คลิป time-lapse 40 วินาที</li>
       </ul>
     </div>
   </div>
@@ -418,34 +420,40 @@
 
 <!-- 15 -->
 <section class="s" data-topic="ข้อเสนอ" data-sec="5">
-  <div class="kicker">Component 4 · ข้อเสนอ</div>
-  <h1>ตรวจเข้ม 5 จุด 2 ช่วงเวลา แล้วใช้ AI คัดภาพให้คนตรวจ</h1>
-  <table>
-    <tr><th style="width:26%">เรื่อง</th><th>ข้อเสนอ</th></tr>
-    <tr><td><img class="ic" src="img/icons/map-pin.svg" alt="">Tier 1: กล้อง 11, 75, 68, 26, 119/1112</td><td>จุดตรวจ/ลาดตระเวน 07–09 และ 16–18 น. ตามชั่วโมงสูงสุดของแต่ละกล้อง</td></tr>
-    <tr><td><img class="ic" src="img/icons/clock.svg" alt="">ต้นช่วงห้ามเย็น 16:00</td><td>ตรวจเข้ม 30–60 นาทีแรก รถยังวิ่งเกือบเท่าก่อนห้าม</td></tr>
-    <tr><td><img class="ic" src="img/icons/map.svg" alt="">ขอบเขต (รัชดาฯ, ฝั่งธนฯ)</td><td>ป้ายเตือนแปรผัน และจุดพักรถนอกเขต</td></tr>
-    <tr><td><img class="ic" src="img/icons/scan-search.svg" alt="">ระบบตรวจอัตโนมัติ</td><td>ใช้โมเดลคัดภาพ แล้วให้คนยืนยัน · โซน “ไม่แน่ใจ” p 0.5–0.7 ส่งคนดู</td></tr>
-    <tr><td><img class="ic" src="img/icons/camera.svg" alt="">ข้อมูลที่ดีกว่า</td><td>กล้องอ่านป้ายทะเบียน/ความละเอียดสูงที่ Tier 1 · เก็บหลายสัปดาห์ · ติดป้ายเพิ่ม 1,000+ กรอบ</td></tr>
-  </table>
+  <div class="kicker">Component 4 · Recommendations</div>
+  <h1 class="kw">Recommendations</h1>
+  <p class="takeaway">ตรวจเข้ม 5 จุด 2 ช่วงเวลา แล้วใช้ AI คัดภาพให้คนยืนยัน</p>
+  <div class="row">
+    <div class="col" style="flex:1.1">
+      <table class="tight">
+        <tr><th style="width:38%">เรื่อง</th><th>ข้อเสนอ</th></tr>
+        <tr><td><img class="ic" src="img/icons/map-pin.svg" alt="">Tier 1: 11, 75, 68, 26, 119/1112</td><td>ตรวจ 07–09 และ 16–18 น. ตามชั่วโมงสูงสุดของแต่ละกล้อง</td></tr>
+        <tr><td><img class="ic" src="img/icons/clock.svg" alt="">ต้นช่วงห้ามเย็น 16:00</td><td>ตรวจเข้ม 30–60 นาทีแรก</td></tr>
+        <tr><td><img class="ic" src="img/icons/map.svg" alt="">ขอบเขตห้าม</td><td>ป้ายเตือนแปรผัน + จุดพักรถนอกเขต</td></tr>
+        <tr><td><img class="ic" src="img/icons/scan-search.svg" alt="">ระบบอัตโนมัติ</td><td>โมเดลคัดภาพ · คนยืนยัน · p 0.5–0.7 ส่งคนดู</td></tr>
+        <tr><td><img class="ic" src="img/icons/camera.svg" alt="">ข้อมูลที่ดีกว่า</td><td>กล้องอ่านป้ายที่ Tier 1 · เก็บหลายสัปดาห์</td></tr>
+      </table>
+    </div>
+    <div class="col"><div class="fig"><img src="img/real_map_tier1.png" alt="" style="border-radius:12px"></div><p class="cap">ขนาดวง = ครั้งที่พบในช่วงห้าม · แดงเข้ม = Tier 1</p></div>
+  </div>
 </section>
 
 <!-- 16 -->
 <section class="s" data-topic="ข้อจำกัด" data-sec="5">
   <div class="kicker">ข้อจำกัด</div>
-  <h1>สิ่งที่ผลนี้ยังบอกไม่ได้</h1>
+  <h1 class="kw">Limitations</h1>
+  <p class="takeaway">สิ่งที่ผลนี้ยังบอกไม่ได้</p>
+  <div class="fig" style="flex:0 0 330px;margin-bottom:22px"><img src="img/real_limits.jpg" alt="" style="border-radius:12px"></div>
   <div class="row">
     <div class="col"><ul class="small">
-      <li>ข้อมูล 7 วัน มีวันหยุดแค่ 2 วัน · 06:00–21:00 · ภาพละ ~10 นาที</li>
-      <li>Precision ≈ 0.65 / recall ≈ 0.69 จากชุดทดสอบเล็ก (รถหนัก 29)</li>
-      <li>แยก 6/10 ล้อไม่ได้ · นับเป็น “ครั้งที่พบ” ไม่ใช่คัน</li>
-      <li>รถที่ได้รับยกเว้นตามประกาศ แยกไม่ได้จากภาพ</li>
+      <li>ข้อมูล 7 วัน มีวันหยุดแค่ 2 วัน · 06:00–21:00</li>
+      <li>Precision ≈ 0.65 จากชุดทดสอบเล็ก (รถหนัก 29)</li>
+      <li>แยก 6/10 ล้อไม่ได้ · นับ “ครั้งที่พบ” ไม่ใช่คัน</li>
     </ul></div>
     <div class="col"><ul class="small">
       <li>ขอบเขตห้ามเป็นค่าประมาณจากวงแหวนรัชดาภิเษก</li>
-      <li>หน้าต่างห้าม 6 ล้อยังไม่มีเอกสารทางการยืนยันใน scrape</li>
-      <li>ระบบล่มเช้า 27 ส.ค. · กลางคืนจับได้น้อยลง</li>
-      <li>ภาพ evidence คัดมาจากกล้องอันดับต้น ไม่ใช่สุ่ม</li>
+      <li>รถที่ได้รับยกเว้นตามประกาศ แยกไม่ได้จากภาพ</li>
+      <li>ภาพ evidence คัดจากกล้องอันดับต้น ไม่ใช่สุ่ม</li>
     </ul></div>
   </div>
 </section>
