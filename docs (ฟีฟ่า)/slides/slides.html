@@ -74,8 +74,8 @@
   .s .foot { right: 112px; }
   .s:not(.title)::before { content: ""; position: absolute; right: 150px; top: 52px; width: 34px; height: 34px;
          background: url(img/logo.svg) center/contain no-repeat; }
-  .hero { display: grid; grid-template-columns: 1fr 760px; gap: 72px; align-items: center; height: 100%; }
-  .hero img.map { width: 760px; border-radius: 20px; box-shadow: 0 0 0 1px #2c3036; }
+  .hero { display: grid; grid-template-columns: 1fr 690px; gap: 72px; align-items: center; height: 100%; }
+  .hero img.map { width: 690px; border-radius: 20px; box-shadow: 0 0 0 1px #2c3036; }
   .hero .team { grid-template-columns: repeat(3, 1fr); row-gap: 28px; }
   .brand { display: flex; align-items: center; gap: 18px; margin-bottom: 36px; }
   .brand img { width: 64px; height: 64px; }
@@ -102,6 +102,21 @@
   table.tight td { padding: 13px 14px; }
   table.tight td:nth-child(4) { border-left: 2px solid var(--faint); }
   td.pickc { background: var(--red-bg); font-weight: 600; }
+  .members { grid-template-columns: repeat(3, 1fr) !important; gap: 30px 26px !important; }
+  .members .m { display: flex; gap: 16px; align-items: center; border-top: 0 !important; padding-top: 0 !important; }
+  .members .av { position: relative; flex: 0 0 86px; height: 86px; }
+  .members .av img.face { width: 86px; height: 86px; border-radius: 50%; box-shadow: 0 0 0 3px var(--red); }
+  .members .av .badge { position: absolute; right: -4px; bottom: -4px; width: 32px; height: 32px; border-radius: 50%;
+         background: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 3px var(--ink); }
+  .members .av .badge img { width: 19px; height: 19px; }
+  .members .m b { font-size: 27px; line-height: 1.2; }
+  .members .m .nm { font-size: 16px; }
+  .members .m .id { font-size: 14px; }
+  .members .m .rl { font-size: 16px; }
+  .members .m div { border-top: 0 !important; padding-top: 0 !important; }
+  .members .m .nm { white-space: nowrap; }
+  .members .av { flex: 0 0 76px !important; height: 76px !important; }
+  .members .av img.face { width: 76px !important; height: 76px !important; }
 </style>
 </head>
 <body>
@@ -114,12 +129,12 @@
       <h1 style="font-size:66px">ใช้กล้อง CCTV ที่มีอยู่<br>ตรวจรถบรรทุกฝ่าฝืน<br>เวลาห้ามในกรุงเทพฯ</h1>
       <div class="sub" style="margin-bottom:44px">61,319 ภาพ · 100 กล้อง · 25–31 สิงหาคม 2569</div>
       <div class="members">
-        <div><b>ฟีฟ่า</b><span class="nm">Pattaradanai Akkharat</span><span class="id">6833211521</span><span class="rl">PM</span></div>
-        <div><b>เพา</b><span class="nm">Narawin Chotivit</span><span class="id">6833141221</span><span class="rl">Web scraping</span></div>
-        <div><b>เก้อ</b><span class="nm">Sorawat Srisakhon</span><span class="id">6833249421</span><span class="rl">Data engineering</span></div>
-        <div><b>พัท</b><span class="nm">Chayakorn Sanoosit</span><span class="id">6833039021</span><span class="rl">Data science</span></div>
-        <div><b>เต้</b><span class="nm">Nattapong Lumphutta</span><span class="id">6833065221</span><span class="rl">BI dashboard</span></div>
-        <div><b>ม่อน</b><span class="nm">Phumsith Sirichotevanich</span><span class="id">6833222421</span><span class="rl">Insights</span></div>
+        <div class="m"><div class="av"><img class="face" src="img/avatars/pm.svg" alt=""><span class="badge"><img src="img/icons/target.svg" alt=""></span></div><div><b>ฟีฟ่า</b><span class="nm">Pattaradanai Akkharat</span><span class="id">6833211521</span><span class="rl">PM</span></div></div>
+        <div class="m"><div class="av"><img class="face" src="img/avatars/scraping.svg" alt=""><span class="badge"><img src="img/icons/globe.svg" alt=""></span></div><div><b>เพา</b><span class="nm">Narawin Chotivit</span><span class="id">6833141221</span><span class="rl">Web scraping</span></div></div>
+        <div class="m"><div class="av"><img class="face" src="img/avatars/dataeng.svg" alt=""><span class="badge"><img src="img/icons/database.svg" alt=""></span></div><div><b>เก้อ</b><span class="nm">Sorawat Srisakhon</span><span class="id">6833249421</span><span class="rl">Data engineering</span></div></div>
+        <div class="m"><div class="av"><img class="face" src="img/avatars/datasci.svg" alt=""><span class="badge"><img src="img/icons/chart-column.svg" alt=""></span></div><div><b>พัท</b><span class="nm">Chayakorn Sanoosit</span><span class="id">6833039021</span><span class="rl">Data science</span></div></div>
+        <div class="m"><div class="av"><img class="face" src="img/avatars/bi.svg" alt=""><span class="badge"><img src="img/icons/layout-dashboard.svg" alt=""></span></div><div><b>เต้</b><span class="nm">Nattapong Lumphutta</span><span class="id">6833065221</span><span class="rl">BI dashboard</span></div></div>
+        <div class="m"><div class="av"><img class="face" src="img/avatars/insights.svg" alt=""><span class="badge"><img src="img/icons/lightbulb.svg" alt=""></span></div><div><b>ม่อน</b><span class="nm">Phumsith Sirichotevanich</span><span class="id">6833222421</span><span class="rl">Insights</span></div></div>
       </div>
     </div>
     <img class="map" src="img/zone_map.jpg" alt="แผนที่เขตห้ามและจุดที่พบรถบรรทุก">
