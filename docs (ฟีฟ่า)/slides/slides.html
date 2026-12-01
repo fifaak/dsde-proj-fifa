@@ -81,6 +81,12 @@
   .brand img { width: 64px; height: 64px; }
   .brand span { font-size: 24px; font-weight: 600; color: #b9bbc6; letter-spacing: .02em; }
   .qr { background: #fff; border-radius: 18px; padding: 18px; width: 300px; }
+  .stack { display: grid; grid-template-columns: 1fr 1.3fr 1.6fr .9fr .8fr; gap: 22px; margin-top: 44px; }
+  .stack .grp { border-top: 3px solid var(--faint); padding-top: 14px; }
+  .stack .grp > b { display: block; font-size: 18px; color: var(--red); font-weight: 600; margin-bottom: 12px; }
+  .stack .items { display: flex; flex-wrap: wrap; gap: 14px 20px; }
+  .stack .it { display: flex; align-items: center; gap: 9px; font-size: 20px; color: var(--ink); }
+  .stack .it img { width: 30px; height: 30px; }
 </style>
 </head>
 <body>
@@ -196,7 +202,14 @@
     <div class="stage"><span class="tag">C2 Data science</span><h3>Training</h3><p>450 ป้ายมือ + Thailand-vehicles-2024 · RTX 3090 → <code>truck_clipvitb.pt</code></p></div>
     <div class="stage"><span class="tag">C1 Data eng.</span><h3>Quality</h3><p><code>validate.py</code> ตรวจ schema/null/key ระหว่างทุกขั้น · Prefect flow · lock files</p></div>
   </div>
-  <p class="small muted" style="margin-top:26px">โมเดลและภาพดิบอยู่ใน GitHub Release <code>models-v1</code> · <code>bash models/download.sh --data</code></p>
+  <div class="stack">
+    <div class="grp"><b>Web scraping</b><div class="items"><span class="it"><img src="img/logos/python.svg" alt="">Python</span><span class="it"><img src="img/logos/openstreetmap.svg" alt="">OpenStreetMap</span><span class="it">Open-Meteo</span><span class="it">pypdf</span></div></div>
+    <div class="grp"><b>C1 Data engineering</b><div class="items"><span class="it"><img src="img/logos/prefect.svg" alt="">Prefect</span><span class="it"><img src="img/logos/pandas.svg" alt="">pandas</span><span class="it"><img src="img/logos/ultralytics.svg" alt="">YOLO11</span><span class="it"><img src="img/logos/apple.svg" alt="">Core ML</span><span class="it"><img src="img/logos/ffmpeg.svg" alt="">FFmpeg</span></div></div>
+    <div class="grp"><b>C2 Data science</b><div class="items"><span class="it"><img src="img/logos/pytorch.svg" alt="">PyTorch</span><span class="it"><img src="img/logos/huggingface.svg" alt="">timm / CLIP</span><span class="it"><img src="img/logos/scikitlearn.svg" alt="">scikit-learn</span><span class="it"><img src="img/logos/nvidia.svg" alt="">RTX 3090</span><span class="it"><img src="img/logos/roboflow.svg" alt="">Roboflow</span><span class="it"><img src="img/logos/jupyter.svg" alt="">Jupyter</span></div></div>
+    <div class="grp"><b>C3 BI dashboard</b><div class="items"><span class="it"><img src="img/logos/streamlit.svg" alt="">Streamlit</span><span class="it"><img src="img/logos/plotly.svg" alt="">Plotly</span></div></div>
+    <div class="grp"><b>เครื่องมือ</b><div class="items"><span class="it"><img src="img/logos/github.svg" alt="">GitHub</span><span class="it"><img src="img/logos/uv.svg" alt="">uv</span></div></div>
+  </div>
+
 </section>
 
 <!-- 6 -->

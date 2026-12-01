@@ -52,6 +52,7 @@
 ทั้งระบบรันได้ด้วยคำสั่งเดียว make all หรือ Prefect flow ภาพดิบผ่าน 4 ขั้น: cleaning, detect ด้วย YOLO, classify ด้วยโมเดลของพัท
 และ rules ที่เอาเขตห้าม ช่วงห้าม ฝนและถนนมารวม ผลสุดท้ายป้อน dashboard, สถิติ และ insights
 ระหว่างทุกขั้นมี validate.py ตรวจข้อมูล ส่วนโมเดลและภาพดิบเก็บใน GitHub Release ดาวน์โหลดได้ด้วยคำสั่งเดียว
+แถวล่างคือ tech stack แยกตาม component: Prefect กับ pandas ฝั่ง data engineering, YOLO11 บน Core ML, PyTorch กับ timm ฝั่ง data science, Streamlit กับ Plotly ฝั่ง dashboard
 
 ### 6 · Data engineering (เก้อ, 1:00)
 หลัง cleaning เหลือ 60,782 ภาพ YOLO หากรอบรถได้ 526,748 กรอบ หลังจำแนกและตัดกรอบที่อยู่กับที่ เช่นรถจอดหรือป้าย เหลือรถหนัก 13,177 ครั้ง
