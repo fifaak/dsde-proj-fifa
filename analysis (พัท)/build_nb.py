@@ -168,7 +168,7 @@ def show(rows, title, n=8):
     fig, axes = plt.subplots(1, len(rows), figsize=(3 * len(rows), 2.8))
     axes = np.atleast_1d(axes)
     for a, (_, r) in zip(axes, rows.iterrows()):
-        a.imshow(Image.open(r.path)); a.axis("off"); a.set_title(f"cam {r.camera_id}\\n{r.timestamp:%m-%d %H:%M}", fontsize=8)
+        a.imshow(Image.open(ROOT / r.path)); a.axis("off"); a.set_title(f"cam {r.camera_id}\\n{r.timestamp:%m-%d %H:%M}", fontsize=8)
     fig.suptitle(title); plt.tight_layout()
 
 show(df[df.placeholder_white], "Placeholder (white) frames", 4)

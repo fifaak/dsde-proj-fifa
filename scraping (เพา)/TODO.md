@@ -15,9 +15,10 @@
 - [x] Scripts, re-run steps, join keys and licences documented in `external_data/README.md`
 - [x] Joined into the pipeline by เก้อ (`pipeline (เก้อ)/join_scraped.py`, `official_rules.py`)
 
-## Remaining
+- [x] Video: slide 5 explains how each source was collected
 
-- [ ] Video: 1–2 min on how each source was collected (the 3 steps at the end of `external_data/README.md`)
-- [ ] Official source for the 6-wheel area windows (06–09, 16–20 are not in `truck_rules.csv`); otherwise state it
-      as an assumption on the limitations slide
-- [ ] Optional: BMA Traffic camera list via Playwright (needs a Thai IP); public-holiday calendar
+## Left open
+
+- No area-level source was found for the 6-wheel windows (06–09, 16–20); they come from the expressway announcement
+  and are stated as an assumption on the limitations slide.
+- Optional, not done: BMA Traffic camera list via Playwright (needs a Thai IP); public-holiday calendar.

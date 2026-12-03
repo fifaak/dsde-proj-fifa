@@ -8,11 +8,12 @@
 - [x] Evaluation (`evaluation/`): camera-grouped 5-fold CV, day vs night, rain vs sightings and detection quality,
       road hotspots (`road_ranking.csv`, `road_hotspots.png`)
 - [x] Ban effect, reproducible (`ban_effect.py` → `ban_effect/`): weekday-vs-weekend difference-in-differences,
-      ratio 0.95 (95% CI 0.81–1.10, cluster bootstrap by camera); hourly profile figure; per-camera ban vs midday
+      ratio 0.84 (95% CI 0.67–1.04, cluster bootstrap by camera; 0.95 with the previous classifier); hourly profile figure; per-camera ban vs midday
       rates (`by_camera.csv`)
 
-## Remaining
+- [x] `eda_cctv.ipynb` re-run end to end from `analysis (พัท)/` after the folder rename (4 Dec 2026)
+- [x] Figures on the slides (EDA heatmap, quality issues, ban profile, hourly and camera charts) and the video script
 
-- [ ] Re-run `eda_cctv.ipynb` from `analysis (พัท)/` to confirm the paths after the folder rename
-- [ ] Pick 4–6 figures for the slides (suggested: `ban_effect/hourly_profile.png`, `evaluation/road_hotspots.png`,
-      `evaluation/rain_sightings.png`, `evaluation/day_night.png`) and 1–2 min of video script
+## Left open
+
+- Only 2 weekend days, so the ban-effect interval stays wide; more weeks of data would settle it.

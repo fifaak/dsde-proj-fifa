@@ -2,25 +2,31 @@
 
 Turns 61,319 raw BMA CCTV snapshots (100 cameras, 25–31 Aug 2026, 06:00–21:00, ~10 min interval) into
 heavy-truck sightings, checks them against the inner-Bangkok truck-ban windows, and shows the result in a dashboard.
+2110403 DSDE-CEDT (2026/1) final project, group **DSDEisveryhard**. Submitted on MyCourseVille on 4 Dec 2026.
+
+| Deliverable | Link |
+|---|---|
+| Presentation video (14:51) | https://youtu.be/2LC4xQts3Xg |
+| Drive folder (video, slides PDF, code zip) | https://drive.google.com/drive/folders/1PqnHKBxhaa-sw1vaXVnsiyxEb67wzlDr |
+| Slides | [`docs (ฟีฟ่า)/slides.pdf`](docs%20(ฟีฟ่า)/slides.pdf) (19 slides) |
+| Model weights + raw images | GitHub Release [`models-v1`](https://github.com/fifaak/dsde-proj-fifa/releases/tag/models-v1) |
 
 ## Repository layout (one folder per role)
 
 | Folder | Role / owner | Contents |
 |---|---|---|
-| `scraping (เพา)/` | Web scraping — เพา | geocoding, ban zone, (TODO) weather, official rules, BMA camera list — see `scraping (เพา)/README.md` |
+| `scraping (เพา)/` | Web scraping — เพา | 4 sources: Nominatim geocoding + ban zone, Open-Meteo rain, OSM roads (BBBike), official truck rules (PDF) — see `external_data/README.md` |
 | `pipeline (เก้อ)/` | Data engineering — เก้อ | clean → detect → classify → ban rules |
 | `config/` | Data engineering | `ban_rules.json`, `ban_zone.geojson` |
-| `modeling (พัท)/` | Data science — พัท | hand labels, training (`train_gpu.py` on CUDA GPU), model evaluation |
-| `analysis (พัท)/` | Data science — พัท | EDA notebook (`eda_cctv.ipynb` / `.html`) |
+| `modeling (พัท)/` | Data science — พัท | 500-crop labels (`eval500/`), DINOv2-S classifier search (`small500/`), precision check (`eval150/`), model card `MODEL.md` |
+| `analysis (พัท)/` | Data science — พัท | EDA notebook (`eda_cctv.ipynb` / `.html`), ban effect (`ban_effect.py`), evaluation |
 | `dashboard (เต้)/` | BI — เต้ | Streamlit app, violation time-lapse clip |
-| `insights (ม่อน)/` | Insights — ม่อน | findings + limitations write-up |
-| `docs (ฟีฟ่า)/` | PM — ฟีฟ่า | architecture diagram + data contracts (`docs (ฟีฟ่า)/architecture.md`), slides, video |
+| `insights (ม่อน)/` | Insights — ม่อน | findings, recommendations, limitations (`insights_README.md`), figures, evidence pack |
+| `docs (ฟีฟ่า)/` | PM — ฟีฟ่า | architecture + data contracts (`architecture.md`), slides (`slides/`), voice-over script, video recorder/builder (`recorder/`) |
 | `data_out/` | shared | stage outputs = contracts between folders (see `docs (ฟีฟ่า)/architecture.md`) |
 
-Owners are listed in `.github/CODEOWNERS` (fill in GitHub usernames). Work on a branch and open a PR.
-
-**Remaining work:** each role folder has a `TODO.md` checklist mapped to the course criteria; timeline and
-submission checklist are in `docs (ฟีฟ่า)/TODO.md` (deadline Sun 6 Dec 2026).
+Each role folder has a `TODO.md` with its course criterion, what was done and what was left open (open items are
+stated as limitations on the slides). The submission checklist is in `docs (ฟีฟ่า)/TODO.md`.
 
 ## Pipeline
 
@@ -81,7 +87,7 @@ dataset zip (get it from Roboflow, Thailand-vehicles-2024).
 - Main confusions: passenger vans/minibuses, box-body pickups (4-wheel), partially visible buses.
 - Use the numbers to compare hours and cameras, **not** as evidence against individual vehicles (no plates readable).
 
-## First results (DINOv2-S classifier, ban zone applied)
+## Results (DINOv2-S classifier, ban zone applied)
 
 - 8,781 heavy boxes after the classifier, 8,445 sightings after removing 336 static boxes (parked trucks, on-screen
   labels); **1,782** fall inside the ban zone during weekday 6-wheel ban windows (3,028 with the previous classifier,
@@ -94,8 +100,12 @@ dataset zip (get it from Roboflow, Thailand-vehicles-2024).
 - 73–75% of sightings fall in 07–09 and 16–18 h whichever way they are counted; 18 of 94 cameras give half of them.
 - Cameras with most in-zone ban-window sightings: 26, 75, 11, 188, 68, 112, 119 (camera 11 still mixes in passenger vans).
 
-## Next
+## Limitations and future work
 
-- `scraping (เพา)/`: weather, official ban rules/zone, BMA camera list (required: ≥3 sources or 1 with Playwright).
-- `pipeline (เก้อ)/`: re-run `make all` when scraped files land (`data_out/weather_hourly.csv`, official `config/ban_zone.geojson` / `config/ban_rules.json`, BMA `data_out/cameras_geo.csv`).
-- `insights (ม่อน)/` + `docs (ฟีฟ่า)/`: findings, slides, 15-min video, submission by Sun 6 Dec 2026.
+- One week of data (2 weekend days); the ban-effect ratio's interval still includes 1.
+- Labels for training and evaluation are AI-made (Claude Sonnet 5.5) and not human-verified; recall is not measured.
+- The 6-wheel windows (06–09, 16–20) come from the expressway announcement, not an area-level one; the ban zone is an
+  approximate ring-road polygon.
+- Sightings are counted per frame, not per vehicle; exempt vehicles and 6- vs 10-wheel cannot be told apart.
+- Next steps: human-checked labels at larger scale, licence-plate cameras at the Tier 1 sites, several weeks of data,
+  a deployed dashboard (it runs locally with `make dashboard`).

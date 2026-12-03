@@ -26,7 +26,9 @@ Scraping does **not** count here.
       rain per camera-hour (`rain_hourly.csv`), temperature/cloud (`data_out/weather_hourly.csv`), official 10-wheel
       area rule + 10:00–15:00 ring-road exemption (`truck_rules.csv` → `official_rules.py` → `config/ban_rules.json`)
 
-## Remaining
+## Left open
 
-- [ ] Official source for the 6-wheel area windows (not in `truck_rules.csv`; `rules.truck6` keeps 06–09, 16–20)
-- [ ] Confirm `ring_roads` in `config/ban_rules.json` with the สนข. report (section 2.3.1.13)
+- The 6-wheel area windows have no area-level source (not in `truck_rules.csv`); `rules.truck6` keeps 06–09, 16–20
+  from the expressway announcement. Stated on the limitations slide.
+- `ring_roads` in `config/ban_rules.json` was not cross-checked line by line with the สนข. report (§2.3.1.13); it only
+  affects the 10:00–15:00 exemption, not the 6-wheel counts used in the results.

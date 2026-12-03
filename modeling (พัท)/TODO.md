@@ -15,7 +15,7 @@
 - [x] Camera-grouped 5-fold CV and day/night split for the baseline and frozen CLIP + linear classifier
       (`analysis (พัท)/evaluation/`)
 
-## Remaining
+## Left open (optional)
 
 - [ ] Optional: 5-fold CV of the full fine-tuning recipe (`analysis (พัท)/evaluation/train_clip_folds.py`, needs a
       CUDA GPU); until then quote the holdout numbers with the caveat in `MODEL.md`

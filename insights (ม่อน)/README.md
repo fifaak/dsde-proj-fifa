@@ -1,7 +1,7 @@
 # insights (ม่อน)/ — findings
 
 Write-up of what the analysis shows, for the slides and the video. Raw numbers are in the root `README.md`
-("First results"); figures can be exported from the dashboard or `analysis (พัท)/`.
+("Results"); figures can be exported from the dashboard or `analysis (พัท)/`.
 
 ## Evidence images
 
@@ -12,7 +12,7 @@ Regenerate with `python "insights (ม่อน)/make_evidence.py"` (needs the r
 These are model detections, not verified violations: check each image before using it as an example.
 The full list of 1,782 sightings is `data_out/heavy_sightings.parquet` (rows with `in_ban6 == True`).
 
-## Draft findings (to refine)
+## Findings (summary)
 
 1. **A possible modest drop, not a clear one.** In-zone weekday ban hours vs 10–14h, compared with the weekend:
    ratio 0.84 (95% CI 0.67–1.04, `analysis (พัท)/ban_effect.py`); the interval still includes 1, and there are only 2 weekend days.
@@ -29,7 +29,4 @@ The full write-up, with figures and recommendations, is `insights_README.md`.
 - The ban zone is approximate (ring-road polygon); camera positions come from the course data.
 - System outage 27 Aug 06:00–08:50; fewer labelled night crops (24 of 328) after ~19:00.
 
-## TODO
-
-- Join weather (rain) and official rules once `scraping (เพา)/` delivers them.
-- 3–5 headline insights + recommendations (where/when to enforce).
+Rain and the official rules are joined (`pipeline (เก้อ)/join_scraped.py`); the rain finding is in `insights_README.md`.

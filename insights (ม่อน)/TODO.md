@@ -11,10 +11,12 @@
 
 - [x] Figures `insights_figs/fig1..fig6` + `stats.json` and `evidence_review.csv`, reproducible with
       `python "insights (ม่อน)/make_insights.py"`
-- [x] One count base everywhere: 3,028 (`in_ban6`); doc, slides, README and dashboard agree
+- [x] One count base everywhere: 1,782 (`in_ban6`, DINOv2-S classifier); doc, slides, README and dashboard agree
 
-## Remaining
+- [x] Evidence review of the 48 images at p ≥ 0.95: 44 truck, 4 unsure, 0 clearly wrong (slide 14)
+- [x] Speaking script for the insight part (`docs (ฟีฟ่า)/slides/vo_script.md`, slides 10–17); video recorded
 
-- [ ] Team check of `evidence_review.csv`: fill `team_verdict` for the 11 `uncertain` rows and spot-check the 34
-      `real_truck` rows (one reviewer's read from crops), then update the counts on slide 14
-- [ ] Speaking script for the insight part of the video (slides 10–17)
+## Left open
+
+- `evidence_review.csv` is one reviewer's AI-assisted read; no second person filled `team_verdict`. Stated on the
+  limitations slide (labels not human-verified).

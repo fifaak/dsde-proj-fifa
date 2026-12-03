@@ -7,9 +7,10 @@ This part does not count toward Data Engineering.
 |---|---|---|---|
 | OpenStreetMap Nominatim — camera landmark geocoding | done | `geocode_cameras.py` | `data_out/cameras_geo.csv` |
 | Ban zone from geocoded ring-road junctions (approximate) | done | `build_ban_zone.py` | `config/ban_zone.geojson` |
-| Hourly rain / weather, 25–31 Aug 2026 (e.g. Open-Meteo) | TODO | | `data_out/weather_hourly.csv` (`timestamp, rain_mm, temp_c`) |
-| Official truck-ban rules/zone (police traffic division / BMA announcement) | TODO | | replace `config/ban_rules.json`, `config/ban_zone.geojson` |
-| BMA Traffic camera list with coordinates (Playwright; needs a Thai IP) | TODO | | replace `data_out/cameras_geo.csv` (same columns) |
+| Open-Meteo Historical Weather API — hourly rain per camera, 25–31 Aug 2026 | done | `external_data/collect.py rain` | `external_data/data/rain_hourly.csv`, `data_out/weather_hourly.csv` |
+| OpenStreetMap roads (BBBike extract) — nearest named road per camera | done | `external_data/collect.py cameras`, `roads.py` | `external_data/data/cameras.csv` |
+| Official truck rules from PDFs (สนข. report, ราชกิจจานุเบกษา), SHA-256 checked | done | `external_data/collect.py rules`, `rules.py` | `external_data/data/truck_rules.csv` → `config/ban_rules.json` |
+| BMA Traffic camera list (Playwright; needs a Thai IP) | not done (optional) | | course camera coordinates are used instead |
 
 Keep output columns as listed so `pipeline (เก้อ)/rules.py` and the dashboard keep working.
 Nominatim policy: ≤1 request/s, results cached in `data_out/geocode_cache.json`.

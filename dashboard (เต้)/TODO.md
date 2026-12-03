@@ -35,8 +35,8 @@ The map uses the approximate study boundary. Its 1,782 sightings are counted usi
 6-wheel reference windows. The rules file also records the sourced 10-wheel area rule and the exemption
 applied by the pipeline.
 
-## Remaining
+## Left open
 
-- [x] Publish the tested updates to GitHub for deployment.
-- [ ] Deploy from `fifaak/dsde-proj-fifa`, branch `main`, entry point `dashboard (เต้)/app.py`, then verify the
-      public URL in a viewer session. Streamlit Community Cloud requires a repository admin to deploy the app.
+- Not deployed: Streamlit Community Cloud needs a repository admin to deploy from `fifaak/dsde-proj-fifa`, branch
+  `main`, entry point `dashboard (เต้)/app.py`. The app runs locally (`make dashboard`) and is shown in the video
+  (slide 15, recorded with `docs (ฟีฟ่า)/recorder/record_dashboard.mjs`).
