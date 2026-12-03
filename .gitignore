@@ -31,3 +31,8 @@ data_out/*
 node_modules
 !models/truck_dinov2s_lr.joblib
 !data_out/vehicles_vitb_old.parquet
+
+# VO recorder: takes and build output stay local
+docs (ฟีฟ่า)/recorder/audio/
+docs (ฟีฟ่า)/recorder/build/
+docs (ฟีฟ่า)/recorder/slides/

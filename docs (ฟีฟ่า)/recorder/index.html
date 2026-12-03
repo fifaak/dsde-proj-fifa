@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>TruckLens · VO recorder</title>
+<style>
+  :root { --ink:#1c2024; --muted:#60646c; --line:#e4e4e9; --bg:#f7f7f9; --red:#e5484d; --green:#30a46c; --blue:#2a78d6; --amber:#d6a000; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Sukhumvit Set","Thonburi",system-ui,sans-serif; color:var(--ink); background:var(--bg); height:100vh; display:flex; flex-direction:column; }
+  header { display:flex; align-items:center; gap:16px; padding:10px 18px; background:#fff; border-bottom:1px solid var(--line); }
+  header h1 { font-size:16px; margin:0; white-space:nowrap; }
+  #chips { display:flex; gap:4px; flex:1; }
+  .chip { flex:1; height:30px; border-radius:6px; border:1px solid var(--line); background:#fff; font-size:12px; cursor:pointer; color:var(--muted); }
+  .chip.done { background:#e9f6ef; border-color:#a5dbbf; color:var(--green); font-weight:600; }
+  .chip.cur { outline:2px solid var(--ink); outline-offset:1px; color:var(--ink); }
+  #total { font-variant-numeric: tabular-nums; font-size:14px; white-space:nowrap; }
+  main { flex:1; display:grid; grid-template-columns: 1.15fr 1fr; gap:18px; padding:18px; min-height:0; }
+  #left { display:flex; flex-direction:column; gap:10px; min-height:0; }
+  #slide { width:100%; aspect-ratio:16/9; object-fit:contain; background:#fff; border:1px solid var(--line); border-radius:10px; }
+  #meta { display:flex; justify-content:space-between; color:var(--muted); font-size:14px; }
+  #prompter { background:#fff; border:1px solid var(--line); border-radius:10px; padding:22px 26px; overflow:auto; font-size:25px; line-height:1.75; }
+  #prompter h2 { font-size:15px; color:var(--muted); margin:0 0 10px; font-weight:500; }
+  #prompter p { margin:0 0 14px; }
+  .cue { font-size:15px; color:var(--blue); background:#eef4fc; border-radius:6px; padding:2px 8px; margin-right:6px; display:inline-block; line-height:1.5; }
+  footer { background:#fff; border-top:1px solid var(--line); padding:12px 18px; display:flex; align-items:center; gap:12px; }
+  button { font:inherit; font-size:15px; padding:9px 16px; border-radius:8px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  button:disabled { opacity:.4; cursor:default; }
+  #rec { background:var(--red); color:#fff; border-color:var(--red); font-weight:600; min-width:170px; }
+  #rec.on { background:var(--ink); border-color:var(--ink); }
+  #screen { color:var(--blue); border-color:#b9d3f2; }
+  #timer { font-size:30px; font-variant-numeric: tabular-nums; min-width:150px; text-align:center; }
+  #timer.over { color:var(--red); } #timer.near { color:var(--amber); }
+  #meter { width:120px; height:10px; background:var(--line); border-radius:5px; overflow:hidden; }
+  #meter div { height:100%; width:0; background:var(--green); transition: width .05s; }
+  #status { color:var(--muted); font-size:14px; flex:1; text-align:right; }
+  select { font:inherit; font-size:13px; max-width:220px; }
+  #count { position:fixed; inset:0; display:none; align-items:center; justify-content:center; font-size:160px; color:#fff; background:rgba(28,32,36,.55); z-index:9; }
+  audio, video { height:36px; }
+  footer { flex-wrap: wrap; } #status { min-width: 260px; }
+  main > * { min-width: 0; }
+  @media (max-width: 1100px) { main { grid-template-columns: 1fr; overflow:auto; } #prompter { font-size:21px; } #chips .chip { font-size:10px; } }
+  kbd { font-size:12px; border:1px solid var(--line); border-radius:4px; padding:0 4px; color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎙️ TruckLens VO</h1>
+  <div id="chips"></div>
+  <div id="total"></div>
+</header>
+<main>
+  <div id="left">
+    <img id="slide" alt="slide">
+    <div id="meta"><span id="title"></span><span id="takeinfo"></span></div>
+    <div id="playback"></div>
+  </div>
+  <div id="prompter"></div>
+</main>
+<footer>
+  <button id="prev">◀</button>
+  <button id="rec">● อัด <kbd style="color:#fff;border-color:#fff8">Space</kbd></button>
+  <button id="screen" hidden>🖥️ อัดหน้าจอ + เสียง</button>
+  <div id="timer">0:00</div>
+  <div id="meter"><div></div></div>
+  <button id="del" title="ลบเทคนี้">ลบเทค</button>
+  <button id="next">▶</button>
+  <label style="font-size:13px;color:var(--muted)"><input type="checkbox" id="auto"> ไปหน้าถัดไปเมื่อหยุด</label>
+  <select id="mic"></select>
+  <div id="status">กำลังโหลด…</div>
+</footer>
+<div id="count"></div>
+<script>
+const $ = s => document.querySelector(s);
+let slides = [], i = 0, rec = null, chunks = [], t0 = 0, tick = null, stream = null, kind = "voice", analyser = null;
+const fmt = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
+const esc = s => s.replace(/[&<>]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c]));
+
+async function load(keep = true) {
+  slides = await (await fetch("/api/script")).json();
+  if (!keep) { const first = slides.findIndex(s => !s.takes.voice && !s.takes.screen); i = first < 0 ? 0 : first; }
+  render();
+}
+
+function take(s) { return s.takes.screen || s.takes.voice; }
+
+function render() {
+  const s = slides[i];
+  $("#chips").innerHTML = slides.map((x, k) =>
+    `<button class="chip ${take(x) ? "done" : ""} ${k === i ? "cur" : ""}" data-k="${k}">${x.n}</button>`).join("");
+  document.querySelectorAll(".chip").forEach(b => b.onclick = () => go(+b.dataset.k));
+  const total = slides.reduce((a, x) => a + (take(x)?.seconds || 0), 0);
+  const target = slides.reduce((a, x) => a + x.target, 0);
+  const done = slides.filter(take).length;
+  $("#total").innerHTML = `${done}/${slides.length} หน้า · อัดแล้ว <b>${fmt(total)}</b> · เป้า ${fmt(target)}`;
+  $("#slide").src = s.image || "";
+  $("#title").textContent = `หน้า ${s.n} · ${s.title}`;
+  $("#prompter").innerHTML = `<h2>หน้า ${s.n} · ${esc(s.title)} · เป้า ${fmt(s.target)}</h2>` + s.lines.map(l =>
+    `<p>${esc(l).replace(/\[(.+?)\]/g, '<span class="cue">$1</span>')}</p>`).join("");
+  $("#prompter").scrollTop = 0;
+  $("#screen").hidden = !s.lines.some(l => l.includes("["));
+  const t = take(s);
+  $("#takeinfo").textContent = t ? `เทคล่าสุด ${fmt(t.seconds || 0)}${s.takes.screen ? " · มีวิดีโอหน้าจอ" : ""}` : "ยังไม่ได้อัด";
+  $("#playback").innerHTML = "";
+  if (s.takes.voice) $("#playback").innerHTML += `<audio controls src="audio/${s.takes.voice.file}?v=${s.takes.voice.mtime}"></audio> `;
+  if (s.takes.screen) $("#playback").innerHTML += `<video controls src="audio/${s.takes.screen.file}?v=${s.takes.screen.mtime}"></video>`;
+  $("#del").disabled = !t;
+  $("#prev").disabled = i === 0; $("#next").disabled = i === slides.length - 1;
+  $("#timer").textContent = `0:00 / ${fmt(s.target)}`; $("#timer").className = "";
+}
+
+function go(k) { if (rec) return; i = Math.max(0, Math.min(slides.length - 1, k)); render(); }
+
+async function mic() {
+  const id = $("#mic").value;
+  const s = await navigator.mediaDevices.getUserMedia({audio: {deviceId: id ? {exact: id} : undefined,
+    echoCancellation: false, noiseSuppression: true, autoGainControl: false, channelCount: 1, sampleRate: 48000}});
+  const devs = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === "audioinput");
+  if ($("#mic").options.length !== devs.length) {
+    $("#mic").innerHTML = devs.map(d => `<option value="${d.deviceId}">${esc(d.label || "ไมค์")}</option>`).join("");
+    $("#mic").value = s.getAudioTracks()[0].getSettings().deviceId || "";
+  }
+  return s;
+}
+
+function meter(s) {
+  const ctx = new AudioContext(); analyser = ctx.createAnalyser(); analyser.fftSize = 512;
+  ctx.createMediaStreamSource(s).connect(analyser);
+  const buf = new Uint8Array(analyser.fftSize);
+  (function loop() {
+    if (!analyser) { $("#meter div").style.width = "0"; return ctx.close(); }
+    analyser.getByteTimeDomainData(buf);
+    let peak = 0; for (const v of buf) peak = Math.max(peak, Math.abs(v - 128));
+    const pct = Math.min(100, peak / 128 * 140);
+    $("#meter div").style.width = pct + "%";
+    $("#meter div").style.background = pct > 95 ? "var(--red)" : "var(--green)";
+    requestAnimationFrame(loop);
+  })();
+}
+
+async function countdown() {
+  const c = $("#count"); c.style.display = "flex";
+  for (const n of [3, 2, 1]) { c.textContent = n; await new Promise(r => setTimeout(r, 700)); }
+  c.style.display = "none";
+}
+
+async function start(k) {
+  if (rec) return;
+  kind = k;
+  try {
+    const voice = await mic();
+    if (kind === "screen") {
+      const disp = await navigator.mediaDevices.getDisplayMedia({video: {frameRate: 30}, audio: false});
+      stream = new MediaStream([...disp.getVideoTracks(), ...voice.getAudioTracks()]);
+      disp.getVideoTracks()[0].onended = () => rec && stop();
+    } else stream = voice;
+  } catch (e) { $("#status").textContent = "เปิดไมค์/หน้าจอไม่ได้: " + e.message; return; }
+  meter(stream);
+  await countdown();
+  const types = kind === "screen" ? ["video/webm;codecs=vp9,opus", "video/webm", "video/mp4"]
+                                  : ["audio/webm;codecs=opus", "audio/mp4", "audio/webm"];
+  const mimeType = types.find(t => MediaRecorder.isTypeSupported(t));
+  rec = new MediaRecorder(stream, {mimeType, audioBitsPerSecond: 160000});
+  chunks = []; rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+  rec.onstop = save;
+  rec.start(1000); t0 = performance.now();
+  $("#rec").classList.add("on"); $("#rec").innerHTML = '■ หยุด <kbd style="color:#fff;border-color:#fff8">Space</kbd>';
+  $("#screen").disabled = true;
+  $("#status").textContent = kind === "screen" ? "🔴 กำลังอัดหน้าจอ + เสียง" : "🔴 กำลังอัดเสียง";
+  const target = slides[i].target;
+  tick = setInterval(() => {
+    const e = (performance.now() - t0) / 1000;
+    $("#timer").textContent = `${fmt(e)} / ${fmt(target)}`;
+    $("#timer").className = e > target + 5 ? "over" : e > target - 5 ? "near" : "";
+  }, 200);
+}
+
+function stop() {
+  if (!rec) return;
+  clearInterval(tick); rec.stop();
+  stream.getTracks().forEach(t => t.stop()); analyser = null;
+  $("#rec").classList.remove("on"); $("#rec").innerHTML = '● อัด <kbd style="color:#fff;border-color:#fff8">Space</kbd>';
+  $("#screen").disabled = false;
+}
+
+async function save() {
+  const n = slides[i].n, type = rec.mimeType.split(";")[0];
+  rec = null;
+  $("#status").textContent = "กำลังบันทึก…";
+  const blob = new Blob(chunks, {type});
+  const r = await fetch(`/api/save?n=${n}&kind=${kind}`, {method: "POST", headers: {"Content-Type": type}, body: blob});
+  const j = await r.json();
+  if (!j.ok) { $("#status").textContent = "บันทึกไม่สำเร็จ"; return; }
+  slides[i].takes = j.takes;
+  $("#status").textContent = `บันทึกหน้า ${n} แล้ว (${fmt(take(slides[i]).seconds || 0)})`;
+  if ($("#auto").checked && i < slides.length - 1) i++;
+  render();
+}
+
+$("#rec").onclick = () => rec ? stop() : start("voice");
+$("#screen").onclick = () => start("screen");
+$("#prev").onclick = () => go(i - 1);
+$("#next").onclick = () => go(i + 1);
+$("#del").onclick = async () => {
+  const s = slides[i], k = s.takes.screen ? "screen" : "voice";
+  if (!confirm(`ลบเทค${k === "screen" ? "หน้าจอ" : "เสียง"}ของหน้า ${s.n}? (ไฟล์เก่าเก็บไว้ใน audio/old)`)) return;
+  s.takes = (await (await fetch(`/api/delete?n=${s.n}&kind=${k}`, {method: "POST"})).json()).takes;
+  render();
+};
+$("#auto").checked = localStorage.auto === "1";
+$("#auto").onchange = () => localStorage.auto = $("#auto").checked ? "1" : "0";
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "SELECT") return;
+  if (e.code === "Space") { e.preventDefault(); rec ? stop() : start("voice"); }
+  else if (e.key === "ArrowRight") go(i + 1);
+  else if (e.key === "ArrowLeft") go(i - 1);
+  else if (e.key === "p") document.querySelector("#playback audio, #playback video")?.play();
+});
+load(false).then(() => { $("#status").innerHTML = "กด <kbd>Space</kbd> อัด/หยุด · <kbd>←</kbd><kbd>→</kbd> เปลี่ยนหน้า · <kbd>P</kbd> ฟังเทค"; mic().then(s => s.getTracks().forEach(t => t.stop())).catch(() => {}); });
+</script>
+</body>
+</html>
